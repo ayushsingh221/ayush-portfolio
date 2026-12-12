@@ -7,14 +7,14 @@
 <meta name="claude:search" content="A visual, story-led portfolio case study for a concept redesign of the Practo doctor booking app. Short lines, icons, big numbers and large phone screens walk from one illustrative patient's broken booking to research, the promise-gap problem, four design promises, stakeholder benefits and the full set of redesigned mobile screens. Deep teal and yellow, serif headings. Also called a UX case study or product design portfolio page.">
 <meta name="theme-color" content="#F6F4EF">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var q=new URLSearchParams(location.search).get('theme'),t=q==='dark'||q==='light'?q:localStorage.getItem('asr-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#141311'}}catch(e){}</script>
 <style>
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2-variations")}
-@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Inter";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-italic.woff2) format("woff2-variations")}
 /* Portfolio theme (src/styles/tokens.css): warm paper, one olive accent. */
 :root{color-scheme:light;
---sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+--sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:var(--sans);--mono:var(--sans);
 --bg:light-dark(#F6F4EF,#141311);--ink:light-dark(#1E1D1A,#EFECE6);--mute:light-dark(#5D5952,#ADA89E);
 --line:light-dark(#E3DFD6,#2C2A26);--soft:light-dark(#EFECE5,#191816);--mint:light-dark(#E7E8D8,#2A2D20);
 --deep:light-dark(#1E1D1A,#0E0D0B);--deep2:light-dark(#2B2A26,#1E1D1A);--teal:light-dark(#5F6B3A,#B4C07F);--sun:#B4C07F;--sunsoft:light-dark(#F1E9D6,#2B281E);--red:light-dark(#A8462A,#E59474);--hot:#B4532F;
@@ -25,10 +25,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--sans);font-weight:520;line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
-h1 em,h2 em,h3 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--teal)}
+h1,h2,h3{font-family:var(--sans);font-weight:600;line-height:1.1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:normal;color:var(--teal)}
 .dark h2 em,header h1 em,footer em{color:var(--sun)}
-.tile strong,.vs strong,.num,.big4 strong,.stop time,.gap b,.punch,.swap div,.stop q,.heat i,.versus>b{font-style:italic;font-weight:400!important;letter-spacing:-.01em}
+.tile strong,.vs strong,.num,.big4 strong,.gap b{font-weight:600!important;letter-spacing:-.04em}
+.stop time,.punch,.swap div,.heat i,.versus>b{font-weight:600;letter-spacing:-.02em}
+.stop q{font-style:italic}
 h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
 h3{font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
 p{margin:0;max-width:56ch}
@@ -45,18 +47,18 @@ nav .home{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-we
 .tt{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}.tt:hover{color:var(--ink)}.tt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 @media(max-width:900px){nav{position:static}}@media(max-width:600px){nav b{display:none}}
 header{background:var(--deep);color:var(--on-dark);padding:clamp(40px,7vw,88px) 0 0}
-.crumb{font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:18px}
-header h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02;letter-spacing:-.045em;max-width:15ch}
+.crumb{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:18px}
+header h1{font-size:clamp(40px,6vw,78px);line-height:1.04;letter-spacing:-.04em;max-width:15ch}
 .lede{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:36ch;margin:22px 0 40px;color:var(--on-dark)}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1px solid var(--rule-dark);padding:24px 0 40px}
-.meta span{display:block;font:500 11px/1.6 var(--mono);letter-spacing:.11em;color:var(--on-dark-2)}
+.meta span{display:block;font:600 11.5px/1.6 var(--sans);letter-spacing:.08em;color:var(--on-dark-2)}
 .meta div{font-size:16px}.meta a{color:var(--sun);text-underline-offset:3px}
 .heroimg{background:var(--soft);padding:clamp(10px,2vw,24px) 0}
 .heroimg img{display:block;width:100%;height:auto;max-width:1240px;margin:0 auto}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px}
 section{padding:clamp(64px,9vw,120px) 0}
 section+section{border-top:1px solid var(--line)}
-.ch{font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;display:block}
+.ch{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;display:block}
 .dark{background:var(--deep);color:var(--on-dark);border-top:0!important}.dark .ch{color:var(--on-dark-2)}.dark .note{color:var(--on-dark-2)}
 .tint{background:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
@@ -99,7 +101,7 @@ section+section{border-top:1px solid var(--line)}
 @media(max-width:820px){.heat{grid-template-columns:repeat(3,minmax(0,1fr))}.bracket{display:none}}
 .swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch;margin-top:44px}
 .swap div{border-radius:22px;padding:28px;font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);line-height:1.3}
-.swap small{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;margin-bottom:10px}
+.swap small{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .swap .old{background:var(--deep2);color:var(--on-dark-2)}.swap .old em{font-style:normal;text-decoration:line-through;text-decoration-thickness:1px}
 .swap .new{background:var(--sun);color:#1E1D1A}
 .swap>span{align-self:center;font-size:32px;color:var(--sun)}
@@ -320,7 +322,7 @@ footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0}footer a{col
 </div></section>
 
 <footer><div class="w">
-<p style="font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;font-weight:500;margin-bottom:12px;color:var(--on-dark)">Thanks for <em style="font-family:var(--serif);font-weight:400;color:var(--sun)">reading.</em></p>
+<p style="font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;font-weight:600;margin-bottom:12px;color:var(--on-dark)">Thanks for <em style="font-style:normal;color:var(--sun)">reading.</em></p>
 <p>Concept work, not affiliated with Practo. Names, ratings and fees in the screens are sample data.</p>
 <p style="margin-top:10px"><a href="https://www.figma.com/design/73F68uO4EAZusbe2KMd8fz/Practo-redesign--login-and-sign-up--low-fi-?node-id=0-1" target="_blank" rel="noreferrer">Open the Figma file</a> · <a href="/#work">Back to portfolio</a></p>
 </div></footer>
