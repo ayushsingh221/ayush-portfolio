@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.netlify/
+*.local
+.checks/
+
+# Local archives and backups
+*.zip
+backup/
+output/

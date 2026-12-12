@@ -1,0 +1,35 @@
+{
+  "name": "Ayush Singh Rathore",
+  "role": "Product Designer",
+  "location": "Bengaluru, India",
+  "email": "ayushsinghrathore7777@gmail.com",
+  "phone": "+91 9509555809",
+  "phoneHref": "tel:+919509555809",
+  "linkedin": "https://www.linkedin.com/in/ayush-singh-rathore-884aab309/",
+  "behance": "https://www.behance.net/ayushsingh343",
+  "resume": "/ayush-singh-rathore-resume.pdf",
+  "education": "B.Tech in Computer Science",
+  "experience": "1.5 years",
+  "roles": [
+    {
+      "organization": "Freelance · Remote",
+      "title": "Product Designer / UI/UX Designer",
+      "dates": "[ Freelance ]",
+      "description": "End-to-end web and mobile product experiences: turning client goals and user needs into flows, wireframes, interactive prototypes and high-fidelity UI in Figma, with reusable components and AI-assisted prototyping for developer handoff."
+    },
+    {
+      "organization": "Achara Design · Pune, India",
+      "title": "UI/UX Design Intern",
+      "dates": "[ Internship ]",
+      "description": "Wireframes, interface explorations and visual concepts for digital products, iterated through design reviews and stakeholder feedback."
+    },
+    {
+      "organization": "Austin Legacy Corporate",
+      "title": "Product Designer (Enterprise UX)",
+      "dates": "[ Enterprise ]",
+      "description": "CRM and ERP interface concepts — structured workflows, data-heavy dashboards, clear information architecture and role-based access patterns."
+    }
+  ],
+  "college": "Aryabhat College of Research and Engineering, Ajmer",
+  "graduation": "2026"
+}
