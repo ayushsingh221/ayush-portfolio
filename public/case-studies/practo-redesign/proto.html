@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practo redesign HTML prototype</title>
+<meta name="claude:search" content="A working HTML prototype of a doctor-booking mobile app redesign, built as real screens rather than images. You can log in with a phone number and a 6-digit code, sign up, chat with a symptom helper, filter doctors, pick a time, book, cancel, reschedule and rate a visit. It sits in a phone frame with a side panel listing every screen, like a clickable app mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e4eded,#071a1d);--teal:#0e6e76;--deep:#0b3a3f;--ink:#13282b;--mute:#55706f;--line:#d5e0df;--soft:#f0f4f4;--tint:#e6f1f1;--ai:#5b4bd8;--aisoft:#efecfb;--red:#c62828;--amber:#fff0c8;--amberInk:#7a4a00;--warn:#fdeedf;--ok:#1e7a3e;--oksoft:#e4f3e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #f6c445;outline-offset:2px}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}
+aside{background:var(--deep);color:#e6f1f1;padding:26px 18px;display:flex;flex-direction:column;gap:16px;max-height:100vh;position:sticky;top:0;overflow-y:auto}
+aside h1{font:700 30px/1.05 Fraunces,serif;margin:0}
+aside p{margin:0;color:#a9c6c4;font-size:14px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{background:#14545b;border-radius:999px;padding:9px 15px;min-height:42px;color:#fff;font-weight:600;font-size:14px}
+.grp h2{font-size:13px;font-weight:600;color:#8fb3b0;margin:4px 0}
+.jl{display:grid;gap:1px}
+.jl button{display:flex;gap:10px;align-items:center;text-align:left;border-radius:10px;padding:7px 10px;min-height:38px;color:#d7e8e7;font-size:14.5px}
+.jl button span{color:#7fa5a2;font-size:12px;width:26px;flex:none}
+.jl button:hover{background:#13464c}
+.jl button.cur{background:#f6c445;color:#0b2a2e}.jl button.cur span{color:#0b2a2e}
+.tips{background:#0f4a50;border-radius:14px;padding:12px 14px;font-size:13.5px;color:#cfe3e1}
+.tips b{color:#fff}
+main{display:grid;place-items:center;padding:24px 16px}
+.phone{width:410px;height:min(864px,calc(100vh - 48px));border-radius:52px;background:#0b1416;padding:10px;box-shadow:0 30px 80px -20px rgba(4,30,33,.55)}
+#scr{width:390px;height:100%;border-radius:42px;overflow:hidden;background:#fff;position:relative;color:var(--ink);color-scheme:light}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.in-r{animation:inr .26s ease}.in-l{animation:inl .26s ease}
+@keyframes inr{from{transform:translateX(36px);opacity:.4}}@keyframes inl{from{transform:translateX(-36px);opacity:.4}}
+.body{flex:1;overflow-y:auto;padding:4px 20px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.nopad{padding:0}
+.foot{padding:12px 20px 22px;background:#fff;box-shadow:0 -10px 24px -12px rgba(11,58,63,.18);display:grid;gap:10px;border-radius:24px 24px 0 0}
+.foot.plain{box-shadow:none}
+.sumrow{display:flex;justify-content:space-between;font-size:15px}.sumrow b{font-weight:700}
+.bar{display:flex;align-items:center;gap:6px;min-height:60px;padding:6px 10px 6px 8px;flex:none}
+.bar h2{font:600 21px/1.1 Fraunces,serif;margin:0;flex:1}
+.bar.line{border-bottom:1px solid #e3ebea}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.ib:hover{background:var(--soft)}
+.logo{font:700 24px Fraunces,serif;color:var(--ink);padding-left:12px;flex:1}
+.link{color:var(--teal);font-weight:700;min-height:44px;padding:0 6px}
+.link.u{text-decoration:underline;min-height:0;padding:0;font-weight:600}
+.link.c{display:block;margin:0 auto}
+h1.t{font:700 30px/1.1 Fraunces,serif;margin:14px 0 10px;letter-spacing:-.01em}
+h1.big{font-size:34px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:17px}
+.eyebrow{color:var(--teal);font-weight:700;margin:0;font-size:15px}
+h3{font-size:18px;margin:24px 0 12px}
+.lb{display:block;font-weight:700;font-size:15px;margin:18px 0 8px}
+.field{border:1.5px solid #6b7f80;border-radius:16px;min-height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;background:#fff}
+.field:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,110,118,.15)}
+.field input,.field textarea{border:0;outline:0;flex:1;font-size:17px;background:none;width:100%}
+.field.err{border-color:var(--red)}
+.cc{display:flex;align-items:center;gap:6px;padding-right:12px;border-right:1.5px solid var(--line);height:34px;font-size:17px}
+.hint{color:var(--mute);font-size:15px;margin:8px 0 0}
+.errt{color:var(--red);font-size:15px;margin:8px 0 0;display:flex;gap:6px;align-items:center}
+.dob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.btn{width:100%;min-height:56px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;font-size:17px;box-shadow:0 8px 20px -8px rgba(14,110,118,.6);display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid #6b7f80;box-shadow:none}
+.btn.ghost.t2{border-color:var(--teal);color:var(--teal)}
+.btn.ai{background:var(--ai);box-shadow:0 8px 20px -8px rgba(91,75,216,.6)}
+.btn.red{background:var(--red);box-shadow:none}
+.btn.redo{background:#fff;color:var(--red);border:1.5px solid var(--red);box-shadow:none}
+.btn.white{background:#fff;color:var(--deep);box-shadow:none}
+.btn.sm{min-height:46px;font-size:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:18px 0}.or::before,.or::after{content:"";height:1px;background:var(--line);flex:1}
+.stack{display:grid;gap:12px}
+.note{background:#f1f5f5;border-radius:16px;padding:14px 16px;display:flex;gap:12px;font-size:15px;margin-top:20px}
+.note svg{flex:none;color:var(--teal);margin-top:1px}
+.note.info{background:var(--tint)}
+.note.warn{background:var(--warn)}.note.warn svg{color:#a05a00}
+.note.red{background:#fdecec}.note.red svg{color:var(--red)}
+.note.okn{background:var(--oksoft)}.note.okn svg{color:var(--ok)}
+.terms{font-size:13.5px;color:var(--mute);text-align:center;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:44px;border-radius:999px;background:var(--soft);padding:0 18px;font-weight:600;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip.on{background:var(--deep);color:#fff}
+.hs{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.card{border-radius:20px;background:#fff;box-shadow:0 2px 14px rgba(11,58,63,.09);padding:18px}
+.opt{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:14px;text-align:left;width:100%;align-items:flex-start}
+.opt.on{border-color:var(--teal);background:var(--tint);border-width:2px}
+.opt b{display:block;font-size:17px}.opt small{color:var(--mute);font-size:15px;display:block}
+.opt .ic2{margin-left:auto;color:var(--mute)}
+.radio{width:26px;height:26px;border-radius:50%;border:2px solid #6b7f80;flex:none;display:grid;place-items:center;margin-top:1px}
+.on .radio{border-color:var(--teal)}.on .radio::after{content:"";width:13px;height:13px;border-radius:50%;background:var(--teal)}
+.box{width:26px;height:26px;border-radius:7px;border:2px solid #6b7f80;flex:none;display:grid;place-items:center;color:#fff;margin-top:1px}
+.on .box,.box.on{background:var(--teal);border-color:var(--teal)}
+.av{width:52px;height:52px;border-radius:14px;background:#dcedec;color:var(--teal);font:700 21px Fraunces,serif;display:grid;place-items:center;flex:none}
+.av.lg{width:88px;height:88px;border-radius:24px;background:#ffe7a8;color:#7a4a00;font-size:36px}
+.dh{display:flex;gap:14px;align-items:center}
+.dh b{font-size:18px;display:block}.dh p{margin:0;color:var(--mute);font-size:15px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:14px 0;font-size:15px}
+.facts span,.facts button{display:flex;gap:6px;align-items:center;text-align:left}
+.facts svg{color:var(--mute);flex:none}
+.star{color:#9a5200}
+.next{background:var(--amber);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--amberInk);font-size:15px;margin-bottom:12px}
+.pill{margin-left:auto;background:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.day{flex:none;width:66px;min-height:82px;border-radius:16px;border:1.5px solid var(--line);display:grid;place-items:center;padding:6px 0;line-height:1.1}
+.day small{font-size:13px;color:var(--mute);font-weight:600}
+.day b{font:700 26px Fraunces,serif}
+.day i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--teal)}
+.day.on{background:var(--deep);border-color:var(--deep);color:#fff}.day.on small{color:#cfe3e1}.day.on i{color:#f6c445}
+.day:disabled{background:var(--soft);border-color:var(--soft);color:#8aa09f}.day:disabled i{color:#8aa09f}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.slot{min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-weight:700;font-size:16px}
+.slot.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px -6px rgba(14,110,118,.6)}
+.slot:disabled{background:var(--soft);border-color:var(--soft);color:#8aa09f;text-decoration:line-through}
+.glabel{color:var(--mute);font-weight:700;margin:16px 0 10px;font-size:15px}
+.otp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.otp input{height:60px;border-radius:14px;border:1.5px solid #6b7f80;text-align:center;font:700 26px Fraunces,serif;outline:0;width:100%}
+.otp input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,110,118,.15)}
+.otp.err input{border-color:var(--red)}
+.tm{display:flex;gap:10px;align-items:center;color:var(--mute);min-height:44px}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}.prog i{height:6px;border-radius:3px;background:var(--line)}.prog i.on{background:var(--teal)}
+.art{background:radial-gradient(circle at 18% 14%,#326c70 0,transparent 42%),radial-gradient(circle at 82% 88%,#5a7048 0,transparent 36%),var(--deep);border-radius:26px;min-height:330px;display:grid;place-items:center;padding:22px;margin:6px 0 26px}
+.art .in{background:#fff;border-radius:22px;padding:18px;width:100%;display:grid;gap:12px}
+.art .row{display:flex;gap:10px;align-items:center;font-size:15px}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
+.dots button{width:10px;height:10px;border-radius:5px;background:#d3dfde;transition:width .2s}
+.dots button.on{width:26px;background:var(--teal)}
+.hero{background:radial-gradient(circle at 85% 10%,#24585c 0,transparent 45%),var(--deep);color:#fff;padding:12px 20px 70px}
+.hero .top{display:flex;align-items:center;gap:8px}
+.hero p{margin:14px 0 2px;color:#a9d2cf}
+.hero h1{font:700 28px/1.1 Fraunces,serif;margin:0 0 16px}
+.search{display:flex;align-items:center;gap:12px;background:#fff;color:var(--mute);border-radius:999px;height:56px;padding:0 20px;width:100%;font-size:17px}
+.lift{margin:-50px 20px 0;position:relative}
+.upc{display:flex;gap:14px;align-items:center;text-align:left;width:100%}
+.dbox{background:var(--amber);border-radius:14px;width:68px;padding:10px 0;text-align:center;color:var(--amberInk);line-height:1.1;flex:none}
+.dbox b{display:block;font:700 28px Fraunces,serif;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.tag.ok{background:var(--oksoft);color:var(--ok)}.tag.am{background:var(--warn);color:#9a5200}.tag.gr{background:var(--soft);color:var(--mute)}.tag.rd{background:#fdecec;color:var(--red)}
+.aicard{display:flex;gap:14px;align-items:center;background:var(--aisoft);border:1.5px solid #ddd7f7;border-radius:20px;padding:16px;text-align:left;width:100%;margin-top:16px}
+.aicard .orb{width:48px;height:48px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;flex:none}
+.aicard small{display:block;color:var(--mute);font-size:15px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
+.sec h2{font:700 22px Fraunces,serif;margin:0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cats button{background:var(--soft);border-radius:18px;padding:14px 16px;text-align:left;min-height:68px}
+.cats b{display:block;font-size:17px}.cats small{color:var(--mute);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e3ebea;padding:6px 6px 10px;flex:none;background:#fff}
+.tabs button{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--mute);padding:4px 0}
+.tabs button i{width:62px;height:32px;border-radius:16px;display:grid;place-items:center}
+.tabs button.on{color:var(--ink)}.tabs button.on i{background:var(--deep);color:#fff}
+.chat{display:flex;flex-direction:column;gap:12px;padding-top:10px}
+.disc{text-align:center;color:var(--mute);font-size:14px;margin:0}
+.msg{max-width:82%;padding:12px 16px;border-radius:20px;font-size:16.5px}
+.msg.bot{background:var(--aisoft);align-self:flex-start;border-top-left-radius:6px}
+.msg.me{background:var(--deep);color:#fff;align-self:flex-end;border-top-right-radius:6px}
+.typing{display:flex;gap:4px}.typing i{width:7px;height:7px;border-radius:50%;background:#8b80dd;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.qr{display:flex;gap:8px;align-self:flex-end;flex-wrap:wrap;justify-content:flex-end}
+.qr button{border:1.5px solid var(--ai);color:var(--ai);border-radius:999px;padding:0 18px;min-height:42px;font-weight:700}
+.sug{border:1.5px solid var(--ai);border-radius:22px;padding:18px;display:grid;gap:12px}
+.sug .k{color:var(--ai);font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
+.sug h4{font:700 26px Fraunces,serif;margin:0}.sug h4 small{font:400 17px Figtree,sans-serif;color:var(--mute)}
+.sug p{margin:0;color:var(--mute)}
+.chk{display:flex;gap:12px;text-align:left;align-items:flex-start;font-size:15.5px}
+.composer{display:flex;gap:10px;padding:10px 16px 16px;border-top:1px solid #e3ebea;align-items:center}
+.composer .field{flex:1;min-height:50px;padding-right:4px}
+.send{width:50px;height:50px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;flex:none}
+.aitag{background:var(--aisoft);color:var(--ai);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;display:flex;gap:4px;align-items:center;margin-right:6px}
+.sugchip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ai);background:var(--aisoft);color:var(--ai);border-radius:999px;padding:0 6px 0 16px;min-height:44px;font-weight:700}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px;border-top:1px solid #e3ebea;padding-top:8px;margin-bottom:8px}
+.skel{background:linear-gradient(90deg,#eef3f3 0,#f8fafa 50%,#eef3f3 100%);background-size:200% 100%;animation:sh 1.1s infinite linear;border-radius:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.phero{background:radial-gradient(circle at 85% 10%,#24585c 0,transparent 45%),var(--deep);color:#fff;padding:8px 20px 24px}
+.phero h1{font:700 30px/1.05 Fraunces,serif;margin:0}
+.phero p{margin:4px 0 0;color:#b7d3d1;font-size:15px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;margin:16px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats>*{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;text-align:left;color:#fff}
+.stats b{font:700 24px Fraunces,serif;display:block}.stats small{color:#b7d3d1;font-size:13.5px}
+.dist{display:grid;gap:6px;flex:1}.dist div{display:flex;gap:10px;align-items:center;font-size:14px}.dist i{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.dist i::after{content:"";display:block;height:100%;width:var(--w);background:#9a5200;border-radius:4px}
+.ontime{display:flex;gap:6px;margin:12px 0}.ontime span{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center}.ontime span.late{background:#fff;color:#9a5200;box-shadow:inset 0 0 0 2px #9a5200}
+.rev{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.rev p{margin:6px 0 0}
+.kv{display:flex;gap:14px;padding:14px 0;border-top:1px solid #e3ebea;align-items:flex-start}
+.kv:first-child{border-top:0}
+.kv svg{color:var(--mute);flex:none;margin-top:2px}
+.kv small{color:var(--mute);display:block}.kv b{font-size:17px;display:block}
+.fee{display:flex;justify-content:space-between;padding:6px 0;font-size:16px}
+.fee.tot{border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-weight:800;font-size:19px}
+.dark{background:radial-gradient(circle at 85% 10%,#24585c 0,transparent 45%),var(--deep);color:#fff}
+.dark .body{padding-top:10px}
+.tick{width:48px;height:48px;border-radius:50%;background:#f6c445;color:var(--deep);display:grid;place-items:center;flex:none}
+.ticket{background:#fff;color:var(--ink);border-radius:26px;overflow:hidden;margin-top:20px}
+.ticket .tp{background:var(--amber);padding:18px 20px}
+.ticket .tp b{font:700 46px/1 Fraunces,serif;display:block;margin-top:8px}
+.ticket .bt{padding:18px 20px;display:grid;gap:12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button{background:var(--soft);border-radius:999px;min-height:42px;padding:0 14px;font-weight:700;display:flex;gap:6px;align-items:center;font-size:15px}
+.tabbar2{display:flex;gap:26px;border-bottom:1px solid #e3ebea;margin:0 -20px 16px;padding:0 20px}
+.tabbar2 button{min-height:48px;font-weight:700;font-size:18px;color:var(--mute);border-bottom:3px solid transparent}
+.tabbar2 button.on{color:var(--teal);border-color:var(--teal)}
+.vc{display:grid;gap:12px;text-align:left;width:100%}
+.vrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tl{display:grid;gap:0;margin-top:6px}
+.tl div{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.tl div::before{content:"";position:absolute;left:12px;top:28px;bottom:2px;width:2px;background:var(--line)}
+.tl div.done::before{background:var(--teal)}
+.tl div:last-child::before{display:none}
+.tl span{width:26px;height:26px;border-radius:50%;border:2px solid #6b7f80;flex:none;display:grid;place-items:center;background:#fff;z-index:1}
+.tl .done span{background:var(--teal);border-color:var(--teal);color:#fff}
+.tl .now span{border:7px solid var(--teal)}
+.tl b{display:block}.tl small{color:var(--mute);font-size:15px}
+.dim{position:absolute;inset:0;background:rgba(11,26,28,.5);z-index:3;animation:fd .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 22px 22px;z-index:4;max-height:88%;overflow-y:auto;animation:up .26s ease}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+@keyframes up{from{transform:translateY(40%)}}@keyframes fd{from{opacity:0}}
+.vtile{background:#13282b;border-radius:24px;height:300px;position:relative;display:grid;place-items:center;color:#fff}
+.vtile .me{width:110px;height:110px;border-radius:28px;background:#24413f;font:700 40px Fraunces,serif;display:grid;place-items:center}
+.vtile .lbl{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.35);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:600}
+.vtile .ctr{position:absolute;bottom:16px;display:flex;gap:14px}
+.vtile .ctr button{width:52px;height:52px;border-radius:50%;background:#24413f;display:grid;place-items:center}
+.vtile .ctr button.off{background:#fff;color:var(--red)}
+.stars{display:flex;justify-content:center;gap:18px;margin:20px 0 4px}
+.stars button{color:#9a5200;width:44px;height:44px;display:grid;place-items:center}
+.stars button.off{color:#8aa09f}
+.center{text-align:center}
+.empty{text-align:center;padding:30px 10px}
+.empty .ring{width:72px;height:72px;border-radius:50%;background:var(--tint);color:var(--teal);display:grid;place-items:center;margin:0 auto 16px}
+.empty h4{font:700 24px/1.15 Fraunces,serif;margin:0 0 8px}
+.alt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;padding:16px;border-radius:18px;box-shadow:0 2px 14px rgba(11,58,63,.09);margin-top:10px;background:#fff}
+.alt small{display:block;color:var(--mute);font-size:14.5px}.alt>svg:last-child{margin-left:auto;color:var(--mute)}
+.res{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #e3ebea}
+.res small{display:block;color:var(--mute);font-size:14.5px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,10px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;width:max-content;max-width:330px;text-align:center;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;animation:rt .7s linear infinite}
+@keyframes rt{to{transform:rotate(1turn)}}
+.small{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:static;max-height:none;order:2}
+ main{padding:0;order:1}
+ .phone{width:100%;height:100svh;border-radius:0;padding:0;box-shadow:none}
+ #scr{width:100%;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <h1>Practo redesign</h1>
+ <p>Working HTML prototype of all 27 screens. Type, tap and book as you would in the app.</p>
+ <div class="ctl"><button id="restart">Restart</button><button id="pback">Back</button></div>
+ <div class="tips"><b>Try this:</b> any 10-digit mobile starting 6 to 9 works. Any 6-digit code works; <b>000000</b> shows the wrong-code state. In the symptom helper, describe a rash, a toothache or a fever.</div>
+ <div class="grp"><h2>Simulate events</h2><div class="jl">
+  <button id="evLate"><span>R5</span>Doctor is running late</button>
+  <button id="evVideo"><span>R4</span>Video doctor hasn't joined</button>
+ </div></div>
+ <div id="jump"></div>
+</aside>
+<main><div class="phone"><div id="scr"></div></div></main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+star:'<path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',staro:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+check:'<path d="m5 12 5 5 9-10"/>',chev:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+video:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',spark:'<path d="M12 3c.5 4.5 4.5 8.5 9 9-4.5.5-8.5 4.5-9 9-.5-4.5-4.5-8.5-9-9 4.5-.5 8.5-4.5 9-9z"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',micoff:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/>',
+videooff:'<rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3M3 3l18 18"/>',
+send:'<path d="M5 12h14M13 6l6 6-6 6"/>',home:'<path d="m4 10 8-6 8 6v10H4z"/><path d="M10 20v-5h4v5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+file:'<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>',rupee:'<path d="M7 4h10M7 9h10M8 4c6 0 6 10 0 10h-1l8 7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+alert:'<path d="M12 4 21 20H3z"/><path d="M12 10v4M12 17h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',
+refresh:'<path d="M20 11a8 8 0 0 0-14-5L4 8M4 13a8 8 0 0 0 14 5l2-2"/><path d="M4 4v4h4M20 20v-4h-4"/>',google:'<path d="M20 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.5a4 4 0 0 1-1.7 2.5v2h2.8c1.6-1.5 2.4-3.6 2.4-6.1z"/><path d="M12 20c2.3 0 4.2-.8 5.6-2.1l-2.8-2c-.8.5-1.7.8-2.8.8-2.2 0-4-1.5-4.7-3.4H4.5v2.1A8 8 0 0 0 12 20z"/><path d="M7.3 13.3a4.8 4.8 0 0 1 0-3V8.2H4.5a8 8 0 0 0 0 7.2z"/><path d="M12 7.2c1.2 0 2.3.4 3.2 1.3l2.4-2.4A8 8 0 0 0 4.5 8.2l2.8 2.1C8 8.7 9.8 7.2 12 7.2z"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>'};
+const ic=(n,s=22,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* sample data for the prototype */
+const D=[
+ {id:'ar',n:'Dr. Asha Rao',i:'AR',sp:'Dermatologist',deg:'MBBS, MD',exp:12,r:4.6,rc:212,area:'Indiranagar',km:2.1,fee:600,vfee:450,today:1,video:1,g:'F',langs:['English','Hindi','Kannada'],ot:9,next:'Today, 5:30 PM',open:4,clinic:'Skin and Hair Clinic',addr:'100 Feet Rd, Indiranagar',o:1},
+ {id:'vm',n:'Dr. Vikram Menon',i:'VM',sp:'Dermatologist',deg:'MBBS, DVD',exp:8,r:4.4,rc:96,area:'Domlur',km:3.4,fee:500,vfee:450,today:1,video:1,g:'M',langs:['English','Malayalam','Hindi'],ot:7,next:'Today, 7:00 PM',open:2,clinic:'ClearSkin Clinic',addr:'Old Airport Rd, Domlur',o:2},
+ {id:'sk',n:'Dr. Sneha Kulkarni',i:'SK',sp:'Dermatologist',deg:'MBBS, DDVL',exp:15,r:4.8,rc:340,area:'Koramangala',km:4.8,fee:750,vfee:600,today:0,video:1,g:'F',langs:['English','Kannada','Marathi'],ot:9,next:'Sun, 10:30 AM',open:9,clinic:'Derma Care Koramangala',addr:'80 Feet Rd, Koramangala',o:3},
+ {id:'ri',n:'Dr. Rahul Iyer',i:'RI',sp:'General physician',deg:'MBBS',exp:10,r:4.5,rc:418,area:'Indiranagar',km:1.2,fee:400,vfee:300,today:1,video:1,g:'M',langs:['English','Tamil','Kannada'],ot:8,next:'Today, 5:00 PM',open:5,clinic:'Family Health Clinic',addr:'CMH Rd, Indiranagar',o:1},
+ {id:'pd',n:'Dr. Priya Desai',i:'PD',sp:'Paediatrician',deg:'MBBS, DCH',exp:9,r:4.7,rc:205,area:'HAL 2nd Stage',km:2.6,fee:650,vfee:500,today:1,video:0,g:'F',langs:['English','Hindi'],ot:9,next:'Today, 6:30 PM',open:3,clinic:'Little Steps Clinic',addr:'HAL 2nd Stage',o:2},
+ {id:'kg',n:'Dr. Kavya Gowda',i:'KG',sp:'Gynaecologist',deg:'MBBS, MS',exp:14,r:4.6,rc:280,area:'Indiranagar',km:1.9,fee:800,vfee:600,today:0,video:1,g:'F',langs:['English','Kannada'],ot:8,next:'Sun, 11:00 AM',open:6,clinic:"Women's Health Centre",addr:'12th Main, Indiranagar',o:3},
+ {id:'mn',n:'Dr. Meera Nair',i:'MN',sp:'Dentist',deg:'BDS, MDS',exp:11,r:4.7,rc:190,area:'Domlur',km:3.0,fee:500,vfee:0,today:1,video:0,g:'F',langs:['English','Malayalam'],ot:9,next:'Today, 7:30 PM',open:2,clinic:'Bright Smile Dental',addr:'Domlur Layout',o:2},
+ {id:'as',n:'Dr. Arjun Shetty',i:'AS',sp:'ENT specialist',deg:'MBBS, MS (ENT)',exp:7,r:4.3,rc:88,area:'Indiranagar',km:2.4,fee:600,vfee:450,today:1,video:1,g:'M',langs:['English','Kannada','Tulu'],ot:7,next:'Today, 6:30 PM',open:3,clinic:'ENT Care',addr:'Double Rd, Indiranagar',o:2}];
+const doc=id=>D.find(d=>d.id===id);
+const SP={Dermatologist:['Dermatologists','skin doctor','Rashes that last for weeks are usually looked at by a skin doctor. They can tell you what it is.'],
+ 'General physician':['General physicians','family doctor','Most fevers, colds and everyday problems are checked by a general physician, who can refer you on if needed.'],
+ Dentist:['Dentists','teeth and gums','Tooth and gum pain is best checked by a dentist.'],
+ 'ENT specialist':['ENT specialists','ear, nose and throat','Problems with your ears, nose, throat or sinuses are looked at by an ENT specialist.'],
+ Paediatrician:['Paediatricians','child doctor','For children under 18, a paediatrician is usually the right first doctor.'],
+ Gynaecologist:['Gynaecologists',"women's health",'Periods, pregnancy and other women\'s health concerns are looked at by a gynaecologist.']};
+const CATS=[['Skin','Dermatologist'],['Child','Paediatrician'],['Fever and cold','General physician'],["Women's health",'Gynaecologist'],['Teeth','Dentist'],['Ear, nose, throat','ENT specialist']];
+const DAYS=[['Today','Sat',12,4],['Sun','Sun',13,9],['Mon','Mon',14,0],['Tue','Tue',15,6],['Wed','Wed',16,7]];
+const dlabel=i=>i===0?'Today, Sat 12 Dec':`${DAYS[i][1]} ${DAYS[i][2]} Dec`;
+const dshort=i=>i===0?'Today':`${DAYS[i][1]} ${DAYS[i][2]} Dec`;
+const dayFull=(d,i)=>!DAYS[i][3]||(i===0&&!d.today);
+const slots=i=>i===0?[['5:00 PM',0],['5:30 PM',0],['6:00 PM',1],['6:30 PM',0],['7:00 PM',1],['7:30 PM',0]]:[['10:00 AM',i===1],['10:30 AM',0],['11:00 AM',0],['11:30 AM',0],['12:00 PM',1],['12:30 PM',0],['5:00 PM',0],['5:30 PM',0],['6:00 PM',1],['6:30 PM',0],['7:00 PM',0],['7:30 PM',0]];
+const addMin=(t,m)=>{let[h,rest]=t.split(':');let[mm,ap]=rest.split(' ');let x=(+h%12+(ap==='PM'?12:0))*60+ +mm+m;let H=Math.floor(x/60)%24,M=x%60;return `${H%12||12}:${String(M).padStart(2,'0')} ${H>=12?'PM':'AM'}`};
+
+const fresh=()=>({r:'onb',ob:0,stack:[],sheet:null,guest:false,pending:false,lm:'phone',phone:'',email:'',code:'',otpErr:false,tEnd:0,name:'',dob:['','',''],
+ who:{me:1,child:0,parent:1,else:0},seenHelper:false,chat:[],cstep:0,sym:'',addNote:true,spec:null,sugg:false,sort:0,loading:false,
+ f:{when:'Any day',meet:'Either',fee:'Any fee',doc:'No preference',lang:[],also:[]},
+ d:'ar',mode:'clinic',day:0,time:'5:30 PM',forWho:'Me',adding:false,newp:'',extra:[],holdEnd:0,busy:false,
+ visits:[{id:1,d:'ri',date:'Tue 15 Dec',time:'10:00 AM',mode:'clinic',who:'Mum',st:'confirmed'},
+  {id:2,d:'mn',date:'Fri 28 Nov',time:'11:30 AM',mode:'clinic',who:'Me',st:'completed',past:1},
+  {id:3,d:'vm',date:'Today, Sat 12 Dec',time:'11:00 AM',mode:'video',who:'Me',st:'refunded',past:1}],
+ vid:null,vtab:'up',reason:null,rday:1,rtime:'11:00 AM',late:0,mic:1,cam:1,rate:{s:4,a:'Within 15 min',b:'Yes',c:'Yes',t:''},rf:'Most recent'});
+let S=fresh();
+const first=()=>(S.name.trim().split(/\s+/)[0])||'';
+const people=()=>['Me',...(S.who.parent?['Mum']:[]),...(S.who.child?['My child']:[]),...S.extra];
+
+const scr=$('#scr');
+function toast(m){let t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
+function go(r,dir='r'){S.stack.push(S.r);S.r=r;S.sheet=null;render(dir)}
+function back(){if(S.sheet){S.sheet=null;return render()}if(S.stack.length){S.r=S.stack.pop();render('l')}}
+function tab(r){S.stack=[];S.sheet=null;S.r=r;render('r')}
+function replace(r){S.r=r;S.sheet=null;render('r')}
+const bar=(t,l='back',right='',cls='')=>`<div class="bar ${cls}">${l?`<button class="ib" data-a="back" aria-label="${l==='close'?'Close':'Back'}">${ic(l==='close'?'close':'back')}</button>`:''}<h2>${t}</h2>${right}</div>`;
+const tabs=c=>`<nav class="tabs">${[['home','Home','home'],['visits','Visits','cal'],['records','Records','file'],['profile','Profile','user']].map(([k,l,i])=>`<button class="${c===k?'on':''}" data-a="tab" data-v="${k}"><i>${ic(i)}</i>${l}</button>`).join('')}</nav>`;
+
+/* ---------- screens ---------- */
+const OB=[
+ ['Why patients trust it',"Know who you're seeing",'Every doctor shows a checked registration, years in practice and reviews only from people who actually visited.',
+  `<div class="in"><div class="dh"><div class="av">AR</div><div><b>Dr. Asha Rao</b><p>Dermatologist · MBBS, MD</p></div></div>
+  <div class="row" style="color:var(--ok)">${ic('shield')}<span style="color:var(--ink)">Medical registration checked</span></div>
+  <div class="row" style="color:var(--teal)">${ic('clock')}<span style="color:var(--ink)">12 years in practice</span></div>
+  <div class="row star">${ic('star')}<span style="color:var(--ink)">4.6 from 212 patients who visited</span></div></div>`],
+ ['No more guessing','See real open times','Pick a day and a time that is actually free. Taken times stay visible but crossed out, so nothing changes after you book.',
+  `<div class="in"><div class="days">${DAYS.slice(0,4).map((d,i)=>`<span class="day ${i===0?'on':''}" style="width:auto;flex:1;${i===2?'background:var(--soft);border-color:var(--soft);color:#8aa09f':''}"><small>${d[0]}</small><b>${d[2]}</b><i>${d[3]?d[3]+' slots':'Full'}</i></span>`).join('')}</div>
+  <div class="slots"><span class="slot" style="display:grid;place-items:center">5:00 PM</span><span class="slot on" style="display:grid;place-items:center">5:30 PM</span><span class="slot" style="display:grid;place-items:center;background:var(--soft);color:#8aa09f;text-decoration:line-through;border-color:var(--soft)">6:00 PM</span></div></div>`],
+ ['Your choice, your records','Clinic or video, notes kept for you','Choose how you meet the doctor before you pay. Prescriptions and reports from each visit stay in Records.',
+  `<div style="display:grid;gap:12px;width:100%"><div class="opt on" style="background:#e8f2f2"><span class="radio"></span><div><b>Visit the clinic</b><small>₹600 · pay at the clinic</small></div><span class="ic2">${ic('pin')}</span></div>
+  <div class="opt" style="background:#fff"><span class="radio"></span><div><b>Video consult</b><small>₹450 · refund if the doctor can't join</small></div><span class="ic2">${ic('video')}</span></div>
+  <div class="opt" style="background:#fff;border-color:#fff;align-items:center"><span style="color:var(--teal)">${ic('file')}</span><div><b style="font-size:16px">Prescription · Dr. Asha Rao</b><small>Saved in Records</small></div><span class="ic2">${ic('chev')}</span></div></div>`]];
+const V={};
+V.onb=()=>{const[e,t,b,art]=OB[S.ob];return `<div class="screen"><div class="bar"><span class="logo">Practo</span><button class="link" data-a="guest">Skip</button></div>
+<div class="body" id="swipe"><div class="art">${art}</div><p class="eyebrow">${e}</p><h1 class="t big">${t}</h1><p class="sub">${b}</p></div>
+<div class="foot plain"><div class="dots">${OB.map((_,i)=>`<button class="${i===S.ob?'on':''}" data-a="ob" data-v="${i}" aria-label="Slide ${i+1}"></button>`).join('')}</div>
+<button class="btn" data-a="obnext">${S.ob<2?'Next':'Get started'}</button><button class="link c" data-a="go" data-v="login">I have an account · Log in</button></div></div>`};
+
+const phoneOk=()=>/^[6-9]\d{9}$/.test(S.phone),emailOk=()=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email);
+const fmtPhone=p=>p.length>5?p.slice(0,5)+' '+p.slice(5):p;
+const phoneField=()=>`<div class="field" id="phf"><span class="cc">+91 ${ic('down',18)}</span><input id="ph" data-in="phone" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile" aria-label="Mobile number" value="${fmtPhone(S.phone)}"></div>`;
+V.login=()=>{const em=S.lm==='email';return `<div class="screen"><div class="bar"><span class="logo">Practo</span><button class="link" data-a="guest">Skip, browse doctors</button></div>
+<div class="body"><h1 class="t big" style="margin-top:28px">Log in or sign up</h1><p class="sub">One account for your visits, reports and family bookings.</p>
+<label class="lb" for="${em?'em':'ph'}">${em?'Email':'Mobile number'}</label>
+${em?`<div class="field" id="phf"><input id="em" data-in="email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.email)}"></div>`:phoneField()}
+<p class="hint" id="hint">We'll ${em?'email':'text'} you a 6-digit code. No password to remember.</p>
+<div style="margin-top:22px"><button class="btn" id="getcode" data-a="getcode" ${(em?emailOk():phoneOk())?'':'disabled'}>Get code</button></div>
+<div class="or">or</div><div class="stack">
+<button class="btn ghost" data-a="google">${ic('google',20,1.6)} Continue with Google</button>
+<button class="btn ghost" data-a="email">${ic(em?'phone':'mail',20)} Continue with ${em?'mobile number':'email'}</button></div>
+<div class="note">${ic('shield')}<span>Your health details stay private. A doctor sees only what you add to a booking.</span></div>
+<p class="terms">By continuing you agree to our <span class="link u">Terms</span> and <span class="link u">Privacy Policy</span>.</p></div></div>`};
+
+V.otp=()=>{const dest=S.lm==='email'?S.email:'+91 '+fmtPhone(S.phone);return `<div class="screen">${bar(S.lm==='email'?'Verify your email':'Verify your number')}
+<div class="body"><h1 class="t">Enter the 6-digit code</h1><p class="sub">Sent by ${S.lm==='email'?'email':'SMS'} to ${esc(dest)}. <button class="link u" data-a="back">Change ${S.lm==='email'?'email':'number'}</button></p>
+<div class="otp ${S.otpErr?'err':''}">${[0,1,2,3,4,5].map(i=>`<input data-in="otp" inputmode="numeric" ${i===0?'autocomplete="one-time-code"':''} aria-label="Digit ${i+1}">`).join('')}</div>
+${S.otpErr?`<p class="errt">${ic('alert',18)} That code didn't match. 2 tries left.</p>`:''}
+<div class="tm" id="tm"></div>
+${S.pending?'':`<div class="note info" style="margin-top:60px">${ic('info')}<span><b>New here?</b><br>We'll ask two quick questions next. If you already have an account, you'll go straight to Home.</span></div>`}</div>
+<div class="foot plain"><button class="btn" id="vbtn" data-a="verify" disabled>Verify and continue</button></div></div>`};
+
+const dobErr=()=>{const[d,m,y]=S.dob.map(Number);if(S.dob[2].length<4||!S.dob[0]||!S.dob[1])return null;const dt=new Date(y,m-1,d);if(m<1||m>12||d<1||dt.getDate()!==d||y<1900||dt>new Date())return 'Check the date. Use day, month, year.';return ''};
+const aboutOk=()=>S.name.trim().length>=2&&dobErr()==='';
+V.about=()=>`<div class="screen">${bar('About you')}<div class="body"><div class="prog"><i class="on"></i><i class="${S.pending?'':''}"></i></div>
+<p class="eyebrow">Step 1 of ${S.pending?1:2}</p><h1 class="t big">What should doctors call you?</h1><p class="sub">Only what a clinic needs to find your booking.</p>
+<label class="lb" for="nm">Full name</label><div class="field"><input id="nm" data-in="name" autocomplete="name" placeholder="As on your ID card" value="${esc(S.name)}"></div><p class="hint">As on your ID card.</p>
+<span class="lb">Date of birth</span><div class="dob">${['DD','MM','YYYY'].map((p,i)=>`<div class="field"><input data-in="dob" data-i="${i}" inputmode="numeric" maxlength="${i<2?2:4}" placeholder="${p}" aria-label="${['Day','Month','Year'][i]}" value="${S.dob[i]}"></div>`).join('')}</div>
+<p class="hint" id="dobh">Day, month, year. Some doctors only see certain age groups.</p>
+<div class="note">${ic('shield')}<span>We don't ask for your address, gender or health history here. You add those only if a booking needs them.</span></div></div>
+<div class="foot plain"><button class="btn" id="abtn" data-a="about" ${aboutOk()?'':'disabled'}>${S.pending?'Continue to booking':'Continue'}</button></div></div>`;
+
+V.who=()=>{const o=[['me','Myself',esc(S.name)||'You','user'],['child','My child','Under 18: their visits and records sit under your account','user'],['parent','My parent','Get their reminders and reports too','user'],['else','Someone else','A partner, friend or relative','plus']];
+return `<div class="screen">${bar('Who you book for')}<div class="body"><div class="prog"><i class="on"></i><i class="on"></i></div>
+<p class="eyebrow">Step 2 of 2</p><h1 class="t big">Who will you book for?</h1><p class="sub">Pick all that apply. You add their details only when you book for them.</p>
+<div class="stack">${o.map(([k,t,s,i])=>`<button class="opt ${S.who[k]?'on':''}" data-a="who" data-v="${k}" aria-pressed="${!!S.who[k]}"><span class="box">${S.who[k]?ic('check',18,3):''}</span><div><b>${t}</b><small>${s}</small></div><span class="ic2">${ic(i)}</span></button>`).join('')}</div></div>
+<div class="foot plain"><button class="btn" data-a="whonext">Continue</button><button class="link c" data-a="whonext">Skip for now</button></div></div>`};
+
+V.helper=()=>`<div class="screen"><div class="bar"><span style="flex:1"></span><button class="link" data-a="tab" data-v="home">Maybe later</button></div>
+<div class="body"><div class="dh"><div class="aicard" style="all:unset"><span class="orb" style="width:84px;height:84px;border-radius:50%;background:var(--ai);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 10px var(--aisoft)">${ic('spark',30)}</span></div><div><p class="eyebrow" style="color:var(--ai)">Optional helper</p><h1 class="t" style="margin:2px 0">Not sure who to see?</h1></div></div>
+<p class="sub" style="margin-top:18px">Describe what's bothering you in your own words. The helper suggests which kind of doctor to look for. You still choose the doctor.</p>
+<div class="card" style="box-shadow:none;border:1.5px solid var(--line)"><b>It can</b>${['Suggest a type of specialist','Explain medical words simply','Open the matching doctor list'].map(x=>`<div style="display:flex;gap:12px;align-items:center;margin-top:12px;color:var(--ok)">${ic('check')}<span style="color:var(--ink)">${x}</span></div>`).join('')}
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><b>It won't</b>${['Diagnose or prescribe','Pick or book a doctor for you','Share what you type without asking'].map(x=>`<div style="display:flex;gap:12px;align-items:center;margin-top:12px;color:var(--mute)">${ic('close')}<span style="color:var(--ink)">${x}</span></div>`).join('')}</div>
+<div class="note red">${ic('phone')}<span><b>Emergency?</b> Don't wait for the app. Call 112.</span></div></div>
+<div class="foot plain"><button class="btn ai" data-a="go" data-v="chat">${ic('spark')} Try the helper</button></div></div>`;
+
+const upcoming=()=>S.visits.filter(v=>!v.past&&v.st!=='cancelled');
+V.home=()=>{const u=S.guest?null:upcoming()[0];const h=new Date().getHours();const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+return `<div class="screen"><div class="body nopad"><div class="hero"><div class="top">${ic('pin')}<button style="font-weight:700;font-size:17px;display:flex;gap:6px;align-items:center;flex:1" data-a="toast" data-v="Changing location isn't in this prototype">Indiranagar, Bengaluru ${ic('down',20)}</button><button class="ib" style="background:rgba(255,255,255,.1)" data-a="toast" data-v="No new notifications" aria-label="Notifications">${ic('bell')}</button></div>
+<p>${g}${first()?', '+esc(first()):''}</p><h1>Who do you need to see?</h1><button class="search" data-a="go" data-v="search">${ic('search')} Doctor, specialty or clinic</button></div>
+<div class="lift">${u?(()=>{const d=doc(u.d);const[dd,dn]=u.date.replace('Today, ','').split(' ');return `<button class="card upc" data-a="visit" data-v="${u.id}"><span class="dbox">${u.date.startsWith('Today')?'Today':dd}<b>${dn}</b>Dec</span><span style="flex:1;display:grid;gap:4px"><span style="color:var(--teal);font-weight:700;font-size:14.5px">Upcoming · ${u.time}</span><b style="font-size:18px">${d.n}</b><span style="color:var(--mute);font-size:15px">${d.sp} · for ${u.who==='Me'?'you':esc(u.who)}</span>${stTag(u)}</span>${ic('chev')}</button>`})():S.guest?`<div class="card"><b>Browsing as a guest</b><p style="margin:4px 0 12px;color:var(--mute)">Log in to see your visits and book for family.</p><button class="btn sm" data-a="go" data-v="login">Log in or sign up</button></div>`:''}
+<button class="aicard" data-a="go" data-v="chat"><span class="orb">${ic('spark')}</span><span style="flex:1"><b style="font-size:18px">Not sure who to see?</b><small>Describe how you feel. We suggest a specialty.</small></span><span style="color:var(--ai)">${ic('chev')}</span></button>
+<div class="sec"><h2>Book by what you need</h2><button class="link u" data-a="spec" data-v="">All</button></div>
+<div class="cats" style="margin-bottom:20px">${CATS.map(([a,b])=>`<button data-a="spec" data-v="${b}"><b>${a}</b><small>${b==='ENT specialist'?'ENT specialist':b}</small></button>`).join('')}</div></div></div>${tabs('home')}</div>`};
+
+const stTag=v=>({confirmed:`<span class="tag ok">${ic('check',14,3)} Confirmed</span>`,confirming:`<span class="tag am">${ic('clock',14)} Clinic confirming</span>`,late:`<span class="tag am">${ic('alert',14)} About 20 min late</span>`,completed:`<span class="tag gr">${ic('check',14,3)} Completed</span>`,cancelled:`<span class="tag rd">Cancelled</span>`,refunded:`<span class="tag ok">${ic('refresh',14)} Refund started</span>`}[v.st]||'');
+
+/* search */
+function sres(q){q=q.trim().toLowerCase();
+ if(!q)return `<p class="glabel">Popular</p><div class="chips">${CATS.map(([a,b])=>`<button class="chip" data-a="spec" data-v="${b}">${a}</button>`).join('')}</div>`;
+ if(/video/.test(q)&&/sun/.test(q))return noRes('No skin doctors free for video on Sunday');
+ const sp=Object.keys(SP).filter(s=>s.toLowerCase().includes(q)||SP[s][1].includes(q)||CATS.some(([a,b])=>b===s&&a.toLowerCase().includes(q)));
+ const ds=D.filter(d=>(d.n+' '+d.sp+' '+d.area+' '+d.clinic).toLowerCase().includes(q));
+ if(!sp.length&&!ds.length)return noRes(`Nothing found for "${esc(q)}"`);
+ return `${sp.map(s=>`<button class="res" data-a="spec" data-v="${s}"><span class="av" style="width:44px;height:44px">${ic('search',20)}</span><span><b>${s}</b><small>Specialty · ${D.filter(d=>d.sp===s).length} near you</small></span></button>`).join('')}
+ ${ds.map(d=>`<button class="res" data-a="prof" data-v="${d.id}"><span class="av" style="width:44px;height:44px;font-size:17px">${d.i}</span><span><b>${d.n}</b><small>${d.sp} · ${d.area} · Next ${d.next}</small></span></button>`).join('')}`}
+const noRes=t=>`<div class="empty"><div class="ring">${ic('cal',30)}</div><h4>${t}</h4><p class="sub">That doesn't mean no one can help. Try one of these:</p></div>
+<button class="alt" data-a="nr" data-v="mon"><span style="color:var(--mute)">${ic('cal')}</span><span><b style="font-weight:500">Monday instead</b><small>6 dermatologists have video slots</small></span>${ic('chev')}</button>
+<button class="alt" data-a="nr" data-v="clinic"><span style="color:var(--mute)">${ic('pin')}</span><span><b style="font-weight:500">Clinic visit on Sunday</b><small>2 clinics open within 5 km</small></span>${ic('chev')}</button>
+<button class="alt" data-a="nr" data-v="gp"><span style="color:var(--mute)">${ic('user')}</span><span><b style="font-weight:500">A general physician today</b><small>They can treat many skin problems</small></span>${ic('chev')}</button>
+<p class="center small" style="margin-top:18px">We'll never show a doctor as available unless the clinic has confirmed the slot.</p>`;
+V.search=()=>`<div class="screen">${bar('Search')}<div style="padding:4px 20px 12px;border-bottom:1px solid #e3ebea"><div class="field">${ic('search')}<input id="q" data-in="q" placeholder="Doctor, specialty or clinic" value="${esc(S.q||'')}" aria-label="Search"><button class="ib" data-a="clearq" aria-label="Clear">${ic('close')}</button></div></div>
+<div class="body" id="sres">${sres(S.q||'')}</div></div>`;
+
+/* chat */
+function guess(t){t=t.toLowerCase();if(/skin|rash|itch|patch|acne|pimple|spot|eczema|hair/.test(t))return 'Dermatologist';if(/tooth|teeth|gum|dent|jaw/.test(t))return 'Dentist';if(/ear|nose|throat|sinus|tonsil|hearing/.test(t))return 'ENT specialist';if(/period|pregnan|vagin|pcos|breast/.test(t))return 'Gynaecologist';if(/child|baby|son|daughter|kid|infant/.test(t))return 'Paediatrician';return 'General physician'}
+const msgHtml=m=>m.typing?`<div class="msg bot"><span class="typing"><i></i><i></i><i></i></span></div>`:m.qr?`<div class="qr">${m.qr.map(q=>`<button data-a="cq" data-v="${q}">${q}</button>`).join('')}</div>`:m.sug?(()=>{const s=SP[m.sug];return `<div class="sug"><span class="k">${ic('spark',18)} Suggested specialty</span><h4>${m.sug} <small>(${s[1]})</small></h4><p>${s[2]}</p>
+<button class="chk" data-a="tognote"><span class="box ${S.addNote?'on':''}">${S.addNote?ic('check',18,3):''}</span>Add my description to the booking so the doctor can read it first</button>
+<button class="btn ai" data-a="seespec" data-v="${m.sug}">See ${s[0].toLowerCase()} near you</button><button class="link c" data-a="tab" data-v="home">I'll choose a specialty myself</button></div>`})():m.em?`<div class="note red" style="margin:0">${ic('phone')}<span><b>Please get help now.</b> Swelling of the face or trouble breathing can be serious. Call 112 or go to the nearest emergency room.</span></div>`:`<div class="msg ${m.me?'me':'bot'}">${esc(m.t)}</div>`;
+V.chat=()=>{if(!S.chat.length)S.chat=[{t:`Hi${first()?' '+first():''}. What's bothering you, and since when?`}];return `<div class="screen">${bar('Symptom helper','close',`<span class="aitag">${ic('spark',16)} AI</span>`,'line')}
+<div class="body chat" id="chatb"><p class="disc">Not a diagnosis. Emergency? Call 112.</p>${S.chat.map(msgHtml).join('')}</div>
+<div class="composer"><div class="field"><input id="cin" placeholder="Type or speak" aria-label="Describe your symptoms" enterkeyhint="send"><button class="ib" data-a="toast" data-v="Voice input isn't in this prototype" aria-label="Speak">${ic('mic')}</button></div><button class="send" data-a="csend" aria-label="Send">${ic('send')}</button></div></div>`};
+function bot(msgs){S.chat=S.chat.filter(m=>!m.qr);S.chat.push({typing:1});render();setTimeout(()=>{S.chat=S.chat.filter(m=>!m.typing);S.chat.push(...msgs);if(S.r==='chat')render()},900)}
+function userSay(t){if(!t.trim())return;S.chat=S.chat.filter(m=>!m.qr);S.chat.push({me:1,t});
+ if(S.cstep===0){S.sym=t;S.cstep=1;bot([{t:'Thanks. Any fever, swelling of the face or trouble breathing?'},{qr:['No','Yes']}])}
+ else if(S.cstep===1){S.cstep=2;if(/^y/i.test(t))bot([{em:1},{t:'If it is not urgent after all, I can still suggest a doctor.'},{qr:['Suggest a doctor','Start over']}]);else bot([{sug:guess(S.sym)}])}
+ else{if(/start/i.test(t)){S.chat=[];S.cstep=0;S.sym='';render();return}if(/suggest/i.test(t))return bot([{sug:guess(S.sym)}]);bot([{t:'I can only help pick a type of doctor. Want to start over?'},{qr:['Start over']}])}}
+
+/* list + filters */
+const FD={when:'Any day',meet:'Either',fee:'Any fee',doc:'No preference'};
+const fcount=()=>['fee','doc'].filter(k=>S.f[k]!==FD[k]).length+S.f.lang.length+S.f.also.length+(S.f.when!=='Any day'&&S.f.when!=='Today'?1:0)+(S.f.meet==='Clinic visit'?1:0);
+function match(d){const f=S.f;if(S.spec&&d.sp!==S.spec)return false;if(f.when==='Today'&&!d.today)return false;if(f.when==='Tomorrow'&&/Today/.test(d.next)&&false)return false;
+ if(f.meet==='Video consult'&&!d.video)return false;if(f.fee==='Under ₹500'&&d.fee>=500)return false;if(f.fee==='Under ₹800'&&d.fee>=800)return false;
+ if(f.doc==='Female doctor'&&d.g!=='F')return false;if(f.doc==='Male doctor'&&d.g!=='M')return false;if(f.lang.some(l=>!d.langs.includes(l)))return false;
+ if(f.also.includes('10+ years experience')&&d.exp<10)return false;if(f.also.includes('Rated 4 and above')&&d.r<4)return false;if(f.also.includes('Usually on time')&&d.ot<8)return false;return true}
+const SORTS=['soonest slot first','highest rated first','lowest fee first'];
+const results=()=>D.filter(match).sort([(a,b)=>a.o-b.o||a.km-b.km,(a,b)=>b.r-a.r,(a,b)=>a.fee-b.fee][S.sort]);
+const docCard=d=>`<div class="card" style="margin-bottom:14px"><div class="dh"><div class="av lg" style="width:60px;height:60px;font-size:24px;border-radius:16px;background:#dcedec;color:var(--teal)">${d.i}</div><div><b>${d.n}</b><p>${d.sp} · ${d.deg}</p></div></div>
+<div class="facts"><span>${ic('shield',18)} ${d.exp} yrs experience</span><button data-a="reviews" data-v="${d.id}"><span class="star">${ic('star',18)}</span> ${d.r} (${d.rc})</button><span>${ic('pin',18)} ${d.area} · ${d.km} km</span><span>${ic('rupee',18)} ₹${d.fee} at clinic</span></div>
+<div class="next">${ic('clock',20)} Next: ${d.next}<span class="pill">${d.open} open</span></div>
+<div class="row2"><button class="btn ghost t2 sm" data-a="prof" data-v="${d.id}">View profile</button><button class="btn sm" data-a="book" data-v="${d.id}">Book visit</button></div></div>`;
+V.list=()=>{const r=results(),n=fcount();const t=S.spec?SP[S.spec][0]+' near you':'Doctors near you';
+return `<div class="screen">${bar(t,'back',`<button class="ib" data-a="go" data-v="search" aria-label="Search">${ic('search')}</button>`)}
+<div class="body" style="padding-top:0">${S.spec?`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">${S.sugg?`<span class="sugchip">${ic('spark',18)} Suggested: ${S.spec}<button class="ib" style="width:34px;height:34px" data-a="unspec" aria-label="Remove">${ic('close',18)}</button></span>`:`<span class="chip on">${S.spec}<button data-a="unspec" aria-label="Remove" style="display:grid">${ic('close',18)}</button></span>`}</div>`:''}
+<div class="hs"><button class="chip" data-a="go" data-v="filters">${ic('filter',18)} Filters${n?' · '+n:''}</button><button class="chip ${S.f.when==='Today'?'on':''}" data-a="qf" data-v="today">${S.f.when==='Today'?ic('check',18):''} Available today</button><button class="chip ${S.f.meet==='Video consult'?'on':''}" data-a="qf" data-v="video">${S.f.meet==='Video consult'?ic('check',18):''} Video consult</button><button class="chip ${S.f.doc==='Female doctor'?'on':''}" data-a="qf" data-v="female">${S.f.doc==='Female doctor'?ic('check',18):''} Female doctor</button></div>
+<div class="meta"><span>${S.loading?'Finding doctors…':`${r.length} doctor${r.length===1?'':'s'} · ${SORTS[S.sort]}`}</span><button class="link" data-a="sort">Sort ${ic('down',18)}</button></div>
+${S.loading?[1,2].map(()=>`<div class="card" style="margin-bottom:14px;display:grid;gap:12px"><div class="dh"><div class="skel" style="width:60px;height:60px;border-radius:16px"></div><div style="flex:1;display:grid;gap:8px"><div class="skel" style="height:16px;width:70%"></div><div class="skel" style="height:12px;width:50%"></div></div></div><div class="skel" style="height:12px"></div><div class="skel" style="height:44px;border-radius:14px"></div></div>`).join('')
+:r.length?r.map(docCard).join(''):`<div class="empty"><div class="ring">${ic('filter',30)}</div><h4>No doctors match all your filters</h4><p class="sub">Loosen a filter to see more. We only show slots the clinic has confirmed.</p><button class="btn ghost t2" data-a="resetf">Clear filters</button></div>`}</div></div>`};
+const FG=[['When','when',['Today','Tomorrow','This week','Any day']],["How you'll meet",'meet',['Clinic visit','Video consult','Either']],['Full fee','fee',['Under ₹500','Under ₹800','Any fee']],['Doctor','doc',['Female doctor','Male doctor','No preference']],['Speaks','lang',['English','Hindi','Kannada','Tamil','Telugu']],['Also','also',['10+ years experience','Rated 4 and above','Usually on time']]];
+V.filters=()=>{const c=results().length;return `<div class="screen">${bar('Filters','close',`<button class="link" data-a="resetf">Reset</button>`,'line')}
+<div class="body">${FG.map(([t,k,o])=>`<h3>${t}</h3><div class="chips">${o.map(x=>{const on=Array.isArray(S.f[k])?S.f[k].includes(x):S.f[k]===x;return `<button class="chip ${on?'on':''}" data-a="fchip" data-v="${k}|${x}" aria-pressed="${on}">${on?ic('check',18):''}${x}</button>`}).join('')}</div>`).join('')}</div>
+<div class="foot"><button class="btn" data-a="back" ${c?'':'disabled'}>${c?`Show ${c} doctor${c===1?'':'s'}`:'No doctors match'}</button></div></div>`};
+
+/* profile */
+const slotGroups=(d,day,sel,act)=>{if(dayFull(d,day))return `<p class="hint">No open times this day. Pick another day.</p>`;const s=slots(day);const am=s.filter(x=>/AM/.test(x[0])||x[0].startsWith('12')),pm=s.filter(x=>!am.includes(x));
+ return [['Morning',am],['Evening',pm]].filter(g=>g[1].length).map(([l,g])=>`<p class="glabel">${l} · ${g.filter(x=>!x[1]).length} open</p><div class="slots">${g.map(([t,tk])=>`<button class="slot ${sel===t?'on':''}" data-a="${act}" data-v="${t}" ${tk?'disabled aria-label="'+t+', taken"':''}>${t}</button>`).join('')}</div>`).join('')};
+const dayRow=(d,sel,act)=>`<div class="days">${DAYS.map((x,i)=>{const full=dayFull(d,i);return `<button class="day ${sel===i?'on':''}" data-a="${act}" data-v="${i}" ${full?'disabled':''}><small>${x[0]}</small><b>${x[2]}</b><i>${full?'Full':(i===0?d.open:x[3])+' slots'}</i></button>`}).join('')}</div>`;
+V.profile=()=>{const d=doc(S.d);const fee=S.mode==='video'?d.vfee:d.fee;return `<div class="screen"><div class="body nopad"><div class="phero">
+<button class="ib" style="background:rgba(255,255,255,.12);margin:0 0 8px -4px" data-a="back" aria-label="Back">${ic('back')}</button>
+<div class="dh"><div class="av lg">${d.i}</div><div><h1>${d.n}</h1><p>${d.sp} · ${d.deg}</p><p>Speaks ${d.langs.join(', ')}</p></div></div>
+<span class="badge">${ic('shield',18)} Medical registration checked</span>
+<div class="stats"><div><b>${d.exp} yrs</b><small>Experience</small></div><button data-a="reviews" data-v="${d.id}"><b>${d.r} <span style="color:#f6c445">★</span></b><small>${d.rc} reviews</small></button><button data-a="reviews" data-v="${d.id}"><b>${d.ot} of 10</b><small>Started on time</small></button></div></div>
+<div style="padding:4px 20px 24px"><h3>How do you want to meet?</h3><div class="stack">
+<button class="opt ${S.mode==='clinic'?'on':''}" data-a="mode" data-v="clinic"><span class="radio"></span><div><b>Clinic visit · ₹${d.fee}</b><small>Pay at the clinic. ${d.clinic}, ${d.addr}</small></div></button>
+${d.video?`<button class="opt ${S.mode==='video'?'on':''}" data-a="mode" data-v="video"><span class="radio"></span><div><b>Video consult · ₹${d.vfee}</b><small>Pay now. Full refund if the doctor can't join.</small></div></button>`:`<p class="hint">${d.n.split(' ').slice(0,2).join(' ')} sees patients at the clinic only.</p>`}</div>
+<h3>Choose a time</h3>${dayRow(d,S.day,'pday')}${slotGroups(d,S.day,S.time,'ptime')}</div></div>
+<div class="foot"><div class="sumrow"><span>${S.time?`${dshort(S.day)}, ${S.time} · ${S.mode==='video'?'Video':'Clinic'}`:'Pick a time'}</span><b>₹${fee} ${S.mode==='video'?'online':'at clinic'}</b></div><button class="btn" data-a="go" data-v="confirm" ${S.time?'':'disabled'}>Continue</button></div></div>`};
+
+const REV=[['Nov 2026',5,'Skin rash','Explained what the rash was and what to avoid. Started on time.'],['Oct 2026',4,'Mentions waiting','Good advice, though I waited about 20 minutes past my slot.'],['Oct 2026',5,'Skin rash','Clear about the cream and how long to use it. Follow-up was easy to book.'],['Sep 2026',4,'Most recent','Friendly and quick. The clinic was easy to find.']];
+V.reviews=()=>{const d=doc(S.d);const her=d.g==='F'?'her':'his';return `<div class="screen">${bar('Reviews · '+d.n,'back','','line')}<div class="body">
+<div class="card" style="display:flex;gap:20px;align-items:center;margin-top:12px"><div class="center"><b style="font:700 44px Fraunces,serif">${d.r}</b><div class="small" style="font-size:15px">${d.rc} reviews</div></div>
+<div class="dist">${[[5,68],[4,20],[3,7],[2,3],[1,2]].map(([s,w])=>`<div>${s}<i style="--w:${w}%"></i></div>`).join('')}</div></div>
+<p style="display:flex;gap:10px;align-items:center;color:var(--mute)"><span style="color:var(--ok)">${ic('shield')}</span>Only patients who booked and visited can review.</p>
+<div class="card"><b style="font-size:19px">Started on time in ${d.ot} of ${her} last 10 visits</b><div class="ontime">${Array.from({length:10},(_,i)=>i===6&&d.ot<10||i>=d.ot+1?`<span class="late">${ic('clock',16)}</span>`:`<span>${ic('check',16,3)}</span>`).join('')}</div><p class="small" style="font-size:15px;margin:0">On time means the visit started within 15 minutes of the booked slot.</p></div>
+<div class="chips" style="margin-top:18px">${['Most recent','Mentions waiting','Skin rash'].map(x=>`<button class="chip ${S.rf===x?'on':''}" data-a="rf" data-v="${x}">${S.rf===x?ic('check',18):''}${x}</button>`).join('')}</div>
+${REV.filter(r=>S.rf==='Most recent'||r[2]===S.rf).map(([dt,s,v,t])=>`<div class="rev"><div class="vrow"><b>Verified patient</b><span class="small" style="font-size:15px">${dt}</span></div><div class="star" style="display:flex;gap:4px;margin:6px 0">${Array.from({length:5},(_,i)=>ic(i<s?'star':'staro',20)).join('')}</div><p>${t}</p></div>`).join('')}
+<p class="small" style="margin-top:12px">Sample reviews for the prototype.</p></div>
+<div class="foot"><button class="btn" data-a="revtime">Choose a time</button></div></div>`};
+
+V.confirm=()=>{const d=doc(S.d),vid=S.mode==='video',fee=vid?d.vfee:d.fee,ps=people();return `<div class="screen">${bar('Review and confirm','back','','line')}<div class="body">
+<div class="card" style="margin-top:14px;padding-top:8px"><div class="kv"><div class="av">${d.i}</div><div><b>${d.n}</b><small>${d.sp}</small></div></div>
+<div class="kv">${ic('cal')}<div style="flex:1"><small>When</small><b>${dlabel(S.day)} · ${S.time}</b></div><button class="link u" data-a="back">Change</button></div>
+<div class="kv">${ic(vid?'video':'pin')}<div><small>Where</small><b>${vid?'Video consult':'Clinic visit'}</b><small>${vid?'Join from the app. We remind you 10 minutes before.':d.clinic+', '+d.area}</small></div></div>
+<div class="kv" style="display:block"><small style="color:var(--mute);margin-bottom:10px">Who is the visit for?</small><div class="chips">${(S.guest?['Me']:ps).map(p=>`<button class="chip ${S.forWho===p?'on':''}" data-a="forwho" data-v="${esc(p)}">${S.forWho===p?ic('check',18):''}${esc(p)}</button>`).join('')}
+${S.adding?`<div class="field" style="width:100%;min-height:48px"><input id="np" data-in="newp" placeholder="Their name" aria-label="Their name"><button class="link" data-a="addp">Add</button></div>`:`<button class="chip" data-a="adding">${ic('plus',18)} Add someone</button>`}</div></div></div>
+${S.sym&&S.addNote?`<div class="note" style="background:var(--aisoft);border:1.5px solid #ddd7f7;display:block"><div class="vrow"><span style="color:var(--ai);font-weight:700;display:flex;gap:6px;align-items:center">${ic('spark',20)} Note for the doctor</span><button class="link" style="color:var(--ai)" data-a="rmnote">Remove</button></div><p style="margin:6px 0 0">${esc(S.sym)}</p></div>`:''}
+<div style="margin-top:18px"><div class="fee"><span>Consultation fee</span><span>₹${fee}</span></div><div class="fee"><span>Booking fee</span><span>₹0</span></div><div class="fee tot"><span>${vid?'Pay now':'Pay at the clinic'}</span><span>₹${fee}</span></div></div>
+<div class="note info">${ic('shield')}<span>Free to cancel up to 2 hours before. If the doctor cancels or runs 30+ minutes late, you can cancel free${vid?' and get the full ₹'+fee+' back':''}.</span></div></div>
+<div class="foot"><button class="btn" data-a="confirm" ${S.busy?'disabled':''}>${S.busy?'<span class="spin"></span> Booking…':vid?`Pay ₹${fee} and book`:'Confirm booking'}</button></div>
+${S.sheet==='guest'?guestSheet():''}</div>`};
+const guestSheet=()=>{const d=doc(S.d);return `<div class="dim" data-a="back"></div><div class="sheet" role="dialog" aria-label="Sign in to book"><div class="grab"></div><div class="vrow"><h1 class="t" style="margin:6px 0">Sign in to book</h1><button class="ib" data-a="back" aria-label="Close">${ic('close')}</button></div>
+<div class="note info" style="margin-top:8px">${ic('clock')}<span>We're holding <b>${dshort(S.day)}, ${S.time}</b> with ${d.n} for <b id="hold">10:00</b> minutes.</span></div>
+<label class="lb" for="ph">Mobile number</label>${phoneField()}<p class="hint">New here? This creates your account. We'll only ask your name and date of birth.</p>
+<div style="margin-top:18px"><button class="btn" id="getcode" data-a="getcode" ${phoneOk()?'':'disabled'}>Get code</button></div><button class="link c" style="margin-top:8px" data-a="keepbrowse">Keep browsing</button></div>`};
+
+V.booked=()=>{const v=S.visits.find(x=>x.id===S.vid),d=doc(v.d),vid=v.mode==='video';return `<div class="screen dark"><div class="bar"><span style="flex:1"></span><button class="ib" style="background:rgba(255,255,255,.12)" data-a="tab" data-v="home" aria-label="Close">${ic('close')}</button></div>
+<div class="body"><div class="dh"><span class="tick">${ic('check',26,3)}</span><h1 class="t big" style="margin:0;color:#fff">You're booked</h1></div><p style="color:#a9d2cf;margin:12px 0 0">We sent the details to ${S.lm==='email'?esc(S.email):'+91 '+fmtPhone(S.phone||'9845012345')}.</p>
+<div class="ticket"><div class="tp"><div class="vrow"><b style="font:700 15px Figtree;color:var(--amberInk);margin:0">${v.date.replace(', ',' · ')}</b>${v.st==='confirmed'?`<span class="tag ok" style="background:#fff">${ic('check',14,3)} Confirmed</span>`:`<span class="tag" style="background:#fff;color:var(--teal)">${ic('clock',14)} Clinic confirming</span>`}</div><b>${v.time}</b></div>
+<div class="bt"><div class="dh"><div class="av" style="width:60px;height:60px">${d.i}</div><div><b>${d.n}</b><p>${d.sp} · ${vid?'Video consult':'Clinic visit'}</p></div></div>
+<div style="display:flex;gap:10px;color:var(--mute)">${ic(vid?'video':'pin')}<span style="color:var(--ink)">${vid?'Join from Visits. We remind you 10 minutes before.':d.clinic+', '+d.addr}</span></div>
+<div style="display:flex;gap:10px;color:var(--mute)">${ic('rupee')}<span style="color:var(--ink)"><b>₹${vid?d.vfee:d.fee}</b>, ${vid?'paid':'pay at the clinic'}${v.who!=='Me'?' · for '+esc(v.who):''}</span></div>
+<div class="acts"><button data-a="toast" data-v="Added to your calendar">${ic('cal',18)} Calendar</button>${vid?'':`<button data-a="toast" data-v="Opening maps isn't in this prototype">${ic('pin',18)} Directions</button>`}<button data-a="toast" data-v="Calling isn't in this prototype">${ic('phone',18)} Call</button></div></div></div>
+<p style="display:flex;gap:10px;color:#a9d2cf;margin-top:18px">${ic('info')}<span>The clinic usually confirms within 15 minutes. We text you 2 hours before, with any known delay.</span></p></div>
+<div class="foot plain" style="background:none"><button class="btn white" data-a="visit" data-v="${v.id}">View visit</button><button class="link c" style="color:#fff" data-a="tab" data-v="home">Back to Home</button></div></div>`};
+
+const vcard=v=>{const d=doc(v.d);return `<div class="card" style="margin-bottom:14px"><button class="vc" data-a="visit" data-v="${v.id}"><span class="dh"><span class="av">${d.i}</span><span style="flex:1"><b>${d.n}</b><p>${d.sp} · ${v.mode==='video'?'Video consult':'Clinic visit'}${v.who!=='Me'?' · for '+esc(v.who):''}</p></span>${ic('chev')}</span>
+<span class="vrow"><span style="display:flex;gap:8px;align-items:center">${ic('cal')} ${v.date}, ${v.time}</span>${stTag(v)}</span></button>
+${v.st==='completed'&&!v.rated?`<button class="btn ghost t2 sm" style="margin-top:14px" data-a="rate" data-v="${v.id}">Rate this visit</button>`:''}${v.st==='refunded'?`<button class="btn ghost t2 sm" style="margin-top:14px" data-a="go" data-v="refund">Track refund</button>`:''}</div>`};
+V.visits=()=>{if(S.guest)return `<div class="screen"><div class="body"><h1 class="t big" style="margin-top:20px">My visits</h1><div class="empty"><div class="ring">${ic('cal',30)}</div><h4>Log in to see your visits</h4><p class="sub">Your bookings, reminders and family visits live here.</p><button class="btn" data-a="go" data-v="login">Log in or sign up</button></div></div>${tabs('visits')}</div>`;
+ const up=S.visits.filter(v=>!v.past),past=S.visits.filter(v=>v.past),late=up.find(v=>v.st==='late');
+ return `<div class="screen"><div class="body"><h1 class="t big" style="margin-top:20px">My visits</h1><div class="tabbar2"><button class="${S.vtab==='up'?'on':''}" data-a="vtab" data-v="up">Upcoming · ${up.filter(v=>v.st!=='cancelled').length}</button><button class="${S.vtab==='past'?'on':''}" data-a="vtab" data-v="past">Past</button></div>
+ ${S.vtab==='up'?`${late?`<div class="note warn" style="margin:0 0 16px">${ic('clock')}<span><b>${doc(late.d).n} is running about 20 min late</b><br>Your choices are ready: wait, rebook or cancel free.<br><button class="link u" style="color:#9a5200;margin-top:8px" data-a="late" data-v="${late.id}">See your options</button></span></div>`:''}
+ ${up.length?up.map(vcard).join(''):`<div class="empty"><h4>No upcoming visits</h4><button class="btn" data-a="tab" data-v="home">Find a doctor</button></div>`}
+ ${past.filter(v=>v.st==='completed'&&!v.rated).length?`<p class="glabel">Recently completed</p>${past.filter(v=>v.st==='completed'&&!v.rated).map(vcard).join('')}`:''}`:past.map(vcard).join('')}</div>${tabs('visits')}</div>`};
+
+V.visit=()=>{const v=S.visits.find(x=>x.id===S.vid),d=doc(v.d),vid=v.mode==='video',done=['confirmed','late'].includes(v.st);
+return `<div class="screen">${bar('Your visit','back',`<button class="ib" data-a="toast" data-v="Chat with the clinic isn't in this prototype" aria-label="Chat">${ic('chat')}</button>`,'line')}<div class="body">
+${v.st==='late'?`<div class="note warn">${ic('clock')}<span><b>Running about 20 min late.</b> <button class="link u" style="color:#9a5200" data-a="late" data-v="${v.id}">See your options</button></span></div>`:''}
+<div class="card" style="margin-top:14px;display:grid;gap:14px"><div class="dh"><div class="av" style="width:60px;height:60px">${d.i}</div><div><b>${d.n}</b><p>${d.sp} · for ${v.who==='Me'?'you':esc(v.who)}</p></div></div><div>${v.st==='confirmed'?`<span class="tag ok">${ic('check',14,3)} Confirmed by clinic</span>`:stTag(v)}</div>
+<div style="display:flex;gap:12px">${ic('cal')}<span>${v.date} · ${v.time}</span></div>
+<div style="display:flex;gap:12px">${ic(vid?'video':'pin')}<span>${vid?'Video consult<br><span class="small" style="font-size:15px">Join here 10 minutes before</span>':`${d.clinic}<br><span class="small" style="font-size:15px">${d.addr} · ${d.km} km</span>`}</span></div>
+<div style="display:flex;gap:12px">${ic('rupee')}<span>₹${vid?d.vfee:d.fee}, ${vid?'paid':'pay at the clinic'}</span></div>
+${v.past?'':vid?`<button class="btn" data-a="go" data-v="video">${ic('video')} Join video</button>`:`<div class="row2"><button class="btn ghost t2 sm" data-a="toast" data-v="Opening maps isn't in this prototype">${ic('pin',20)} Directions</button><button class="btn ghost t2 sm" data-a="toast" data-v="Calling isn't in this prototype">${ic('phone',20)} Call clinic</button></div>`}</div>
+${v.st==='cancelled'?`<div class="note">${ic('info')}<span>This visit was cancelled. Nothing to pay.</span></div>`:v.past?'':`<div class="card" style="margin-top:16px"><h3 style="margin-top:4px">Status</h3><div class="tl">
+<div class="done"><span>${ic('check',16,3)}</span><p style="margin:0"><b>Booked</b><small>2:14 PM</small></p></div>
+<div class="${done?'done':'now'}"><span>${done?ic('check',16,3):''}</span><p style="margin:0"><b>${done?'Clinic confirmed':'Clinic confirming'}</b><small>${done?'2:20 PM':'Usually within 15 minutes'}</small></p></div>
+<div class="${done?'now':''}"><span></span><p style="margin:0"><b>Reminder 2 hours before</b><small>With any delay the clinic tells us</small></p></div>
+<div><span></span><p style="margin:0"><b>Your visit</b><small>${v.time}</small></p></div></div></div>`}</div>
+${v.past?(v.st==='completed'&&!v.rated?`<div class="foot"><button class="btn" data-a="rate" data-v="${v.id}">Rate this visit</button></div>`:''):v.st==='cancelled'?'':`<div class="foot"><div class="row2"><button class="btn ghost t2" data-a="resched">Reschedule</button><button class="btn redo" data-a="cancelsheet">Cancel visit</button></div></div>`}
+${S.sheet==='cancel'?cancelSheet(v):''}</div>`};
+const cancelSheet=v=>{const d=doc(v.d),vid=v.mode==='video';return `<div class="dim" data-a="back"></div><div class="sheet" role="dialog" aria-label="Cancel this visit"><div class="grab"></div><h1 class="t" style="margin:10px 0 6px">Cancel this visit?</h1><p class="sub" style="margin:0">${d.n} · ${v.date}, ${v.time}</p>
+<div class="note okn">${ic('check')}<span><b>${vid?`Free to cancel. ₹${d.vfee} comes back to you`:'Free to cancel, nothing to refund'}</b><br>${vid?'Back to the UPI account you paid from.':'You were going to pay at the clinic.'} The slot opens up for someone else.</span></div>
+<p style="font-weight:700;margin:20px 0 10px">Why are you cancelling? <span style="color:var(--mute);font-weight:400">Optional</span></p>
+<div class="chips">${["Feeling better","The time doesn't work","Booked another doctor","Other reason"].map(x=>`<button class="chip ${S.reason===x?'on':''}" data-a="reason" data-v="${x}">${S.reason===x?ic('check',18):''}${x}</button>`).join('')}</div>
+<p style="color:var(--mute);margin:18px 0">Need a different time instead? <button class="link u" data-a="resched">Reschedule</button></p>
+<button class="btn red" data-a="docancel">Cancel visit</button><button class="link c" style="margin-top:8px" data-a="back">Keep my visit</button></div>`};
+
+V.resched=()=>{const v=S.visits.find(x=>x.id===S.vid),d=doc(v.d),same=dlabel(S.rday)===v.date&&S.rtime===v.time;return `<div class="screen">${bar('Pick a new time','back','','line')}<div class="body">
+<div class="card" style="box-shadow:none;border:1.5px solid var(--line);margin-top:14px"><div class="dh"><div class="av">${d.i}</div><div><b>${d.n}</b><p>Now booked: ${v.date.replace(', Sat 12 Dec','')}, ${v.time}</p></div></div></div>
+<p style="display:flex;gap:10px;color:var(--mute)"><span style="color:var(--ok)">${ic('shield')}</span>You keep your current time until you confirm a new one. No fee.</p>
+${dayRow(d,S.rday,'rday')}${slotGroups(d,S.rday,S.rtime,'rtime')}</div>
+<div class="foot"><div class="sumrow"><span>${S.rtime?dshort(S.rday)+', '+S.rtime:'Pick a time'}</span><b>Same fee, ₹${v.mode==='video'?d.vfee:d.fee}</b></div><button class="btn" data-a="domove" ${!S.rtime||same?'disabled':''}>Move my visit</button></div></div>`};
+
+V.late=()=>{const v=S.visits.find(x=>x.id===S.vid),d=doc(v.d),alt=D.find(x=>x.sp===d.sp&&x.id!==d.id&&x.today)||D.find(x=>x.sp===d.sp&&x.id!==d.id);const nt=addMin(v.time,20);
+const O=[[`Wait, I'll come for ${nt}`,"We'll text you if it changes again",0],['Pick a new time','Same doctor, no fee',1],[`See another ${d.sp==='Dermatologist'?'skin doctor':d.sp.toLowerCase()} today`,alt?`${alt.n} is free at ${alt.next.replace('Today, ','')}`:'See who is free',1],['Cancel, no charge','Nothing to pay',1]];
+const L=["I'll wait",'Pick a new time',`See ${alt?alt.n:'other doctors'}`,'Cancel for free'];
+return `<div class="screen">${bar('Your visit today','back','','line')}<div class="body">
+<div class="note warn" style="display:block;padding:18px"><div style="display:flex;gap:12px">${ic('clock')}<b style="font-size:19px">${d.n} is running about 20 minutes late</b></div><p style="margin:8px 0 0 34px">The clinic told us 40 minutes before your slot. New expected start: about ${nt}.</p></div>
+<p>Your ${v.time} slot is still yours. Choose what works for you:</p><div class="stack">${O.map(([t,s,c],i)=>`<button class="opt ${S.late===i?'on':''}" data-a="lateopt" data-v="${i}"><span class="radio"></span><div><b>${t}</b><small>${s}</small></div>${c?`<span class="ic2">${ic('chev')}</span>`:''}</button>`).join('')}</div>
+<p style="display:flex;gap:10px;color:var(--mute)"><span style="color:var(--ok)">${ic('shield')}</span>If the delay goes past 30 minutes, cancelling stays free and any prepaid fee comes back in full.</p></div>
+<div class="foot"><button class="btn ${S.late===3?'red':''}" data-a="latego" data-v="${alt?alt.id:''}">${L[S.late]}</button></div></div>`};
+
+V.video=()=>{const ini=(S.name.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'PS').toUpperCase();return `<div class="screen">${bar('Video consult','close','','line')}<div class="body">
+<div class="vtile" style="margin-top:14px"><span class="lbl">You · camera ${S.cam?'on':'off'}</span><div class="me">${S.cam?esc(ini):ic('videooff',40)}</div><div class="ctr"><button class="${S.mic?'':'off'}" data-a="mic" aria-label="Microphone ${S.mic?'on':'off'}">${ic(S.mic?'mic':'micoff')}</button><button class="${S.cam?'':'off'}" data-a="cam" aria-label="Camera ${S.cam?'on':'off'}">${ic(S.cam?'video':'videooff')}</button></div></div>
+<div class="card" style="margin-top:16px"><div class="dh"><div class="av">VM</div><div><b>Dr. Vikram Menon hasn't joined yet</b><p>Your slot: 11:00 AM · now <span id="vclock">11:06</span> AM</p></div></div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:14px">${['Camera','Microphone','Connection'].map((x,i)=>{const ok=i===0?S.cam:i===1?S.mic:1;return `<span style="display:flex;gap:8px;align-items:center;color:${ok?'var(--ok)':'var(--red)'}">${ic(ok?'check':'close')}<span style="color:var(--ink)">${x}</span></span>`}).join('')}</div></div>
+<div class="note warn">${ic('clock')}<span><b>We've reminded the doctor</b><br>If the doctor hasn't joined by 11:15 AM, you can leave with a full ₹450 refund or switch doctors.</span></div></div>
+<div class="foot"><button class="btn ghost t2" data-a="vswitch">See another doctor now</button><button class="link c" style="color:var(--red)" data-a="vleave">Leave and get ₹450 back</button></div></div>`};
+
+V.refund=()=>`<div class="screen">${bar('Refund','back','','line')}<div class="body">
+<div class="card" style="margin-top:14px"><span class="tag ok">${ic('refresh',14)} Refund started</span><b style="font:700 46px Fraunces,serif;display:block;margin:10px 0 4px">₹450</b><p style="margin:0;color:var(--mute);font-size:17px">Back to the UPI account you paid from. Video consult with Dr. Vikram Menon, today 11:00 AM.</p></div>
+<div class="card" style="margin-top:16px"><h3 style="margin-top:4px">Where your money is</h3><div class="tl">
+<div class="done"><span>${ic('check',16,3)}</span><p style="margin:0"><b>Doctor couldn't join</b><small>11:10 AM · cancelled for you, no charge</small></p></div>
+<div class="done"><span>${ic('check',16,3)}</span><p style="margin:0"><b>Refund sent to your bank</b><small>11:12 AM · reference RF-48213</small></p></div>
+<div class="now"><span></span><p style="margin:0"><b>Bank is processing</b><small>Usually 3 to 5 working days</small></p></div>
+<div><span></span><p style="margin:0"><b>In your account</b><small>We'll text you when it lands</small></p></div></div></div>
+<div class="card" style="margin-top:16px;padding:8px 18px"><h3 style="margin:12px 0 4px">Something not right?</h3>
+<button class="res" style="border-bottom:1px solid #e3ebea" data-a="toast" data-v="Support chat isn't in this prototype"><span style="color:var(--mute)">${ic('chat')}</span><span style="flex:1"><b style="font-weight:500">Chat with us</b><small>A person replies in about 5 min</small></span>${ic('chev')}</button>
+<button class="res" style="border:0" data-a="toast" data-v="Calling isn't in this prototype"><span style="color:var(--mute)">${ic('phone')}</span><span style="flex:1"><b style="font-weight:500">Call support</b></span>${ic('chev')}</button></div></div></div>`;
+
+const RL=['','Poor','Fair','Okay','Good','Great'];
+V.rate=()=>{const v=S.visits.find(x=>x.id===S.vid),d=doc(v.d),R=S.rate;const q=(t,k,o)=>`<p style="font-weight:700;font-size:18px;margin:22px 0 10px">${t}</p><div class="chips">${o.map(x=>`<button class="chip ${R[k]===x?'on':''}" data-a="rq" data-v="${k}|${x}">${R[k]===x?ic('check',18):''}${x}</button>`).join('')}</div>`;
+return `<div class="screen">${bar('Rate your visit','close','','line')}<div class="body">
+<div class="dh" style="margin-top:16px"><div class="av" style="width:60px;height:60px">${d.i}</div><div><b>${d.n}</b><p>${d.sp} · ${v.date}</p></div></div>
+<div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=R.s?'':'off'}" data-a="star" data-v="${i}" aria-label="${i} star${i>1?'s':''}">${ic(i<=R.s?'star':'staro',34,1.6)}</button>`).join('')}</div><p class="center" style="font-weight:700;margin:0">${RL[R.s]}</p>
+${q('Did it start on time?','a',['Yes','Within 15 min','Later than that'])}${q('Was the fee what you expected?','b',['Yes','No, it was more'])}${q('Do you know what to do next?','c',['Yes','Not fully'])}
+<p style="font-weight:700;margin:22px 0 10px">Anything else? <span style="color:var(--mute);font-weight:400">Optional</span></p><div class="field" style="padding:12px 16px"><textarea data-in="rtext" rows="3" placeholder="Shown with your review, without your name" aria-label="Anything else">${esc(R.t)}</textarea></div></div>
+<div class="foot"><button class="btn" data-a="submitrate" ${R.s?'':'disabled'}>Submit review</button></div></div>`};
+
+V.states=()=>`<div class="screen">${bar('Edge states','back','','line')}<div class="body"><h1 class="t">Loading, errors and edge states</h1><p class="sub">Every state says what happened and offers the next step.</p>
+<p class="glabel">Loading the doctor list</p><div class="card" style="display:grid;gap:12px"><div class="dh"><div class="skel" style="width:60px;height:60px;border-radius:50%"></div><div style="flex:1;display:grid;gap:8px"><div class="skel" style="height:16px;width:70%"></div><div class="skel" style="height:12px;width:45%"></div></div></div><div class="skel" style="height:12px"></div><div class="skel" style="height:44px;border-radius:14px"></div></div>
+<p class="glabel" style="margin-top:22px">Wrong code</p><div class="card"><div class="otp err">${'112233'.split('').map(c=>`<input value="${c}" readonly tabindex="-1" aria-hidden="true">`).join('')}</div><p class="errt">${ic('alert',18)} That code didn't match. 2 tries left.</p><button class="link u" style="margin-top:10px" data-a="toast" data-v="New code sent">Send a new code</button></div>
+<p class="glabel" style="margin-top:22px">No internet</p><div class="note red" style="margin:0;align-items:center">${ic('alert')}<span style="flex:1"><b>You're offline</b><br>We kept your choices. Booking resumes when you're back.</span><button class="link" style="color:var(--red)" data-a="toast" data-v="Back online">Retry</button></div>
+<p class="glabel" style="margin-top:22px">Slot just taken</p><div class="card"><p style="display:flex;gap:10px;margin:0 0 12px"><span style="color:var(--teal)">${ic('info')}</span>5:30 PM was just booked by someone else. Nearest free times:</p><div class="slots">${['5:00 PM','6:30 PM','7:30 PM'].map(t=>`<button class="slot" data-a="takenpick" data-v="${t}">${t}</button>`).join('')}</div></div></div></div>`;
+
+/* ---------- render ---------- */
+function render(dir){
+ const html=(V[S.r]||V.home)();
+ scr.innerHTML=html+'<div class="toast" id="toast" role="status"></div>';
+ const s=scr.querySelector('.screen');if(dir&&s)s.classList.add('in-'+dir);
+ after();jumpMark();tick();
+}
+function after(){
+ if(S.r==='otp'){const f=scr.querySelector('.otp input');f&&f.focus()}
+ if(S.r==='search'){const q=$('#q');q&&(q.focus(),q.setSelectionRange(q.value.length,q.value.length))}
+ if(S.r==='chat'){const b=$('#chatb');b.scrollTop=b.scrollHeight}
+}
+function tick(){
+ const tm=$('#tm');if(tm){const r=Math.max(0,Math.ceil((S.tEnd-Date.now())/1000));const h=r?`${ic('clock')}<span>You can ask for a new code in 0:${String(r).padStart(2,'0')}</span>`:`<button class="link u" data-a="resend">Send a new code</button>`;if(tm.dataset.h!==String(r)){tm.dataset.h=r;tm.innerHTML=h}}
+ const hd=$('#hold');if(hd){const r=Math.max(0,Math.ceil((S.holdEnd-Date.now())/1000));hd.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`}
+}
+setInterval(tick,1000);
+
+const startList=()=>{S.loading=true;setTimeout(()=>{S.loading=false;if(S.r==='list')render()},650)};
+const ensureVisit=()=>{let v=S.visits.find(x=>!x.past&&x.d==='ar'&&x.st!=='cancelled');if(!v){v={id:Date.now(),d:'ar',date:'Today, Sat 12 Dec',time:'5:30 PM',mode:'clinic',who:'Me',st:'confirmed'};S.visits.unshift(v)}S.vid=v.id;return v};
+function book(){const v={id:Date.now(),d:S.d,date:dlabel(S.day),time:S.time,mode:S.mode,who:S.guest?'Me':S.forWho,st:'confirming'};S.visits.unshift(v);S.vid=v.id;S.pending=false;S.guest=false;S.busy=false;
+ setTimeout(()=>{if(v.st==='confirming'){v.st='confirmed';if(['booked','visit','visits','home'].includes(S.r))render()}},8000);S.stack=['home'];replace('booked')}
+const A={
+ go:v=>go(v),back,tab:v=>{if(v==='records'||v==='profile')return toast(v==='records'?'Records isn\'t in this prototype':'Profile isn\'t in this prototype');tab(v)},toast:v=>toast(v),
+ ob:v=>{S.ob=+v;render()},obnext:()=>{if(S.ob<2){S.ob++;render('r')}else go('login')},
+ guest:()=>{S.guest=true;tab('home')},
+ email:()=>{S.lm=S.lm==='email'?'phone':'email';render()},
+ google:()=>{S.lm='google';S.guest=false;toast('Signed in with Google (demo)');if(!S.name)return go('about');S.pending?book():tab('home')},
+ getcode:()=>{if(S.lm!=='email'&&!phoneOk())return;S.tEnd=Date.now()+30000;S.otpErr=false;if(S.sheet==='guest'){S.pending=true;S.lm='phone'}go('otp')},
+ resend:()=>{S.tEnd=Date.now()+30000;toast('New code sent');tick()},
+ verify:(v,b)=>{if(S.code.length<6)return;if(S.code==='000000'){S.otpErr=true;S.code='';return render()}b.disabled=true;b.innerHTML='<span class="spin"></span> Checking…';
+  setTimeout(()=>{S.otpErr=false;S.guest=false;if(!S.name)return go('about');if(S.pending)return book();tab('home')},700)},
+ about:()=>{if(!aboutOk())return;if(S.pending)return book();go('who')},
+ who:v=>{S.who[v]=S.who[v]?0:1;render()},whonext:()=>{if(!S.seenHelper){S.seenHelper=true;S.stack=[];replace('helper')}else tab('home')},
+ spec:v=>{S.spec=v||null;S.sugg=false;S.q='';startList();go('list')},
+ clearq:()=>{S.q='';const q=$('#q');q.value='';q.focus();$('#sres').innerHTML=sres('')},
+ nr:v=>{S.spec=v==='gp'?'General physician':'Dermatologist';S.sugg=false;S.f.meet=v==='mon'?'Video consult':v==='clinic'?'Clinic visit':'Either';S.f.when=v==='gp'?'Today':'Any day';startList();go('list')},
+ csend:()=>{const i=$('#cin');const t=i.value;i.value='';userSay(t)},cq:v=>userSay(v),
+ tognote:()=>{S.addNote=!S.addNote;render()},
+ seespec:v=>{S.spec=v;S.sugg=true;startList();go('list')},
+ unspec:()=>{S.spec=null;S.sugg=false;render()},
+ qf:v=>{const f=S.f;if(v==='today')f.when=f.when==='Today'?'Any day':'Today';if(v==='video')f.meet=f.meet==='Video consult'?'Either':'Video consult';if(v==='female')f.doc=f.doc==='Female doctor'?'No preference':'Female doctor';render()},
+ sort:()=>{S.sort=(S.sort+1)%3;toast('Sorted: '+SORTS[S.sort]);render()},
+ fchip:v=>{const[k,x]=v.split('|');if(Array.isArray(S.f[k])){const a=S.f[k];a.includes(x)?a.splice(a.indexOf(x),1):a.push(x)}else S.f[k]=x;render()},
+ resetf:()=>{S.f={when:'Any day',meet:'Either',fee:'Any fee',doc:'No preference',lang:[],also:[]};render()},
+ prof:v=>{pick(v);go('profile')},book:v=>{pick(v);go('profile')},
+ reviews:v=>{S.d=v;go('reviews')},rf:v=>{S.rf=v;render()},
+ revtime:()=>{if(S.stack[S.stack.length-1]==='profile')back();else{pick(S.d);replace('profile')}},
+ mode:v=>{S.mode=v;render()},pday:v=>{S.day=+v;const s=slots(S.day).find(x=>x[0]===S.time&&!x[1]);if(!s)S.time=null;render()},ptime:v=>{S.time=v;render()},
+ forwho:v=>{S.forWho=v;render()},adding:()=>{S.adding=true;render();$('#np').focus()},
+ addp:()=>{const n=(S.newp||'').trim();if(n){S.extra.push(n);S.forWho=n}S.adding=false;S.newp='';render()},
+ rmnote:()=>{S.addNote=false;toast('Note removed');render()},
+ confirm:()=>{if(S.guest){S.sheet='guest';S.holdEnd=Date.now()+600000;return render()}S.busy=true;render();setTimeout(book,900)},
+ keepbrowse:()=>{S.sheet=null;S.stack=['home'];startList();replace('list')},
+ visit:v=>{S.vid=+v;go('visit')},vtab:v=>{S.vtab=v;render()},
+ cancelsheet:()=>{S.sheet='cancel';S.reason=null;render()},reason:v=>{S.reason=S.reason===v?null:v;render()},
+ docancel:()=>{const v=S.visits.find(x=>x.id===S.vid);if(v.mode==='video'){v.st='refunded';v.past=1;S.stack=['visits'];toast('Visit cancelled. Refund started.');return replace('refund')}v.st='cancelled';v.past=1;toast('Visit cancelled. Nothing to pay.');S.vtab='up';tab('visits')},
+ resched:()=>{const v=S.visits.find(x=>x.id===S.vid);S.rday=1;S.rtime=null;if(S.sheet){S.sheet=null}S.d=v.d;go('resched')},
+ rday:v=>{S.rday=+v;S.rtime=null;render()},rtime:v=>{S.rtime=v;render()},
+ domove:()=>{const v=S.visits.find(x=>x.id===S.vid);v.date=dlabel(S.rday);v.time=S.rtime;v.st='confirming';toast(`Moved to ${dshort(S.rday)}, ${S.rtime}`);S.stack.pop();while(S.stack.length&&S.stack[S.stack.length-1]==='late')S.stack.pop();replace('visit');setTimeout(()=>{if(v.st==='confirming'){v.st='confirmed';if(S.r==='visit')render()}},6000)},
+ late:v=>{S.vid=+v;S.late=0;go('late')},lateopt:v=>{S.late=+v;render()},
+ latego:alt=>{const v=S.visits.find(x=>x.id===S.vid);if(S.late===0){v.st='confirmed';v.time=addMin(v.time,20);toast("Got it. We'll text you if it changes.");return tab('visits')}
+  if(S.late===1)return A.resched();if(S.late===2){pick(alt);return go('profile')}S.r='visit';S.stack.push('late');S.sheet='cancel';S.reason=null;render('r')},
+ mic:()=>{S.mic^=1;render()},cam:()=>{S.cam^=1;render()},
+ vswitch:()=>{S.spec='Dermatologist';S.sugg=false;S.f.meet='Video consult';S.f.when='Today';S.mode='video';startList();replace('list')},
+ vleave:()=>{toast('You left. ₹450 is on its way back.');replace('refund')},
+ rate:v=>{S.vid=+v;S.rate={s:0,a:null,b:null,c:null,t:''};go('rate')},star:v=>{S.rate.s=+v;render()},rq:v=>{const[k,x]=v.split('|');S.rate[k]=x;render()},
+ submitrate:()=>{const v=S.visits.find(x=>x.id===S.vid);v.rated=true;toast('Thanks, your review is posted');tab('visits')},
+ takenpick:v=>{pick('ar');S.day=0;S.time=v;go('profile')}};
+function pick(id){const d=doc(id);S.d=id;S.mode='clinic';S.day=d.today?0:1;S.time=slots(S.day).find(x=>!x[1]&&(S.day||x[0]!=='5:00 PM'||id!=='ar'))[0];if(id==='ar'&&S.day===0)S.time='5:30 PM';S.forWho='Me';S.adding=false}
+
+scr.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled||!scr.contains(b))return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+const IN={
+ phone:t=>{const d=t.value.replace(/\D/g,'').replace(/^91(?=\d{10})/,'').slice(0,10);S.phone=d;t.value=fmtPhone(d);const ok=phoneOk();const g=$('#getcode');g&&(g.disabled=!ok);
+  $('#phf').classList.toggle('err',d.length===10&&!ok);const h=$('#hint');if(h&&S.r==='login'){h.className=d.length===10&&!ok?'errt':'hint';h.textContent=d.length===10&&!ok?'Indian mobile numbers start with 6, 7, 8 or 9.':"We'll text you a 6-digit code. No password to remember."}},
+ email:t=>{S.email=t.value.trim();$('#getcode').disabled=!emailOk()},
+ otp:t=>{const bs=[...scr.querySelectorAll('.otp input')];const i=bs.indexOf(t);let v=t.value.replace(/\D/g,'');
+  if(v.length>1){v.split('').slice(0,6-i).forEach((c,j)=>bs[i+j].value=c);bs[Math.min(i+v.length,5)].focus()}else{t.value=v;if(v&&i<5)bs[i+1].focus()}
+  S.code=bs.map(b=>b.value).join('');$('#vbtn').disabled=S.code.length<6;if(S.code.length===6&&!$('#vbtn').disabled)$('#vbtn').focus()},
+ name:t=>{S.name=t.value;$('#abtn').disabled=!aboutOk()},
+ dob:t=>{const i=+t.dataset.i;S.dob[i]=t.value.replace(/\D/g,'');t.value=S.dob[i];if(i<2&&S.dob[i].length===2){scr.querySelectorAll('[data-in=dob]')[i+1].focus()}
+  const e=dobErr(),h=$('#dobh');h.className=e?'errt':'hint';h.textContent=e||'Day, month, year. Some doctors only see certain age groups.';$('#abtn').disabled=!aboutOk()},
+ q:t=>{S.q=t.value;$('#sres').innerHTML=sres(S.q)},
+ newp:t=>{S.newp=t.value},rtext:t=>{S.rate.t=t.value}};
+scr.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;if(k&&IN[k])IN[k](e.target)});
+scr.addEventListener('keydown',e=>{const t=e.target;
+ if(t.dataset.in==='otp'&&e.key==='Backspace'&&!t.value){const bs=[...scr.querySelectorAll('.otp input')];const i=bs.indexOf(t);if(i>0){bs[i-1].value='';bs[i-1].focus();S.code=bs.map(b=>b.value).join('');$('#vbtn').disabled=true}}
+ if(e.key==='Enter'){if(t.id==='cin'){e.preventDefault();A.csend()}else if(t.id==='np'){e.preventDefault();A.addp()}else if(t.id==='ph'||t.id==='em'){const g=$('#getcode');g&&!g.disabled&&A.getcode()}}});
+let sx=null;scr.addEventListener('pointerdown',e=>{if(S.r==='onb')sx=e.clientX});
+scr.addEventListener('pointerup',e=>{if(S.r!=='onb'||sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){const n=Math.min(2,Math.max(0,S.ob+(dx<0?1:-1)));if(n!==S.ob){S.ob=n;render(dx<0?'r':'l')}}});
+
+/* side panel */
+const J=[['Onboarding and sign up',[['O1','Onboarding: trust',()=>{S.ob=0;return 'onb'}],['O2','Onboarding: clear times',()=>{S.ob=1;return 'onb'}],['O3','Onboarding: visits and reports',()=>{S.ob=2;return 'onb'}],['1','Log in or sign up','login'],['2','Verify code',()=>{if(!phoneOk())S.phone='9845012345';S.tEnd=Date.now()+30000;return 'otp'}],['3','About you','about'],['4','Who you book for','who'],['A1','Meet the symptom helper','helper']]],
+ ['Find and book',[['B1','Home','home'],['B2','Symptom helper','chat'],['B3','Doctor list',()=>{S.spec='Dermatologist';S.sugg=true;startList();return 'list'}],['R1','Filters','filters'],['B4','Doctor profile and times',()=>{pick('ar');return 'profile'}],['R2','Reviews and on-time record',()=>{S.d='ar';return 'reviews'}],['B5','Review and confirm',()=>{if(!S.time)pick(S.d);return 'confirm'}],['6','Guest sign in to book',()=>{if(!S.time)pick(S.d);S.guest=true;S.sheet='guest';S.holdEnd=Date.now()+600000;return 'confirm'}],['B6','Booked',()=>{if(!S.time)pick(S.d);S.forWho='Me';const v={id:Date.now(),d:S.d,date:dlabel(S.day),time:S.time,mode:S.mode,who:'Me',st:'confirming'};S.visits.unshift(v);S.vid=v.id;S.guest=false;return 'booked'}]]],
+ ['After booking',[['B8','My visits',()=>{S.guest=false;S.vtab='up';return 'visits'}],['B6b','Visit status',()=>{ensureVisit();return 'visit'}],['B7','Cancel sheet',()=>{ensureVisit();S.sheet='cancel';return 'visit'}],['R7','Refund tracker and help','refund'],['R6','Reschedule',()=>{const v=ensureVisit();S.d=v.d;S.rday=1;S.rtime='11:00 AM';return 'resched'}],['R5','Doctor running late',()=>{const v=ensureVisit();v.st='late';S.late=0;return 'late'}],['R4','Video waiting room','video'],['R8','Rate the visit',()=>{S.vid=2;S.rate={s:4,a:'Within 15 min',b:'Yes',c:'Yes',t:''};return 'rate'}]]],
+ ['Edge cases',[['R3','Search, no results',()=>{S.q='Skin doctor, Sunday, video';return 'search'}],['7','Loading, errors and edge states','states']]]];
+$('#jump').innerHTML=J.map(([t,l],g)=>`<div class="grp"><h2>${t}</h2><div class="jl">${l.map(([c,n],i)=>`<button data-j="${g}.${i}"><span>${c}</span>${n}</button>`).join('')}</div></div>`).join('');
+let lastJ=null;
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const[g,i]=b.dataset.j.split('.').map(Number);const it=J[g][1][i];const keepSheet=/sheet|Guest/i.test(it[1]);S.sheet=null;const r=typeof it[2]==='function'?it[2]():it[2];if(!keepSheet)S.sheet=null;S.stack.push(S.r);S.r=r;lastJ=b.dataset.j;render('r');if(innerWidth<860)scrollTo({top:0,behavior:'smooth'})});
+function jumpMark(){$$('#jump [data-j]').forEach(b=>b.classList.toggle('cur',b.dataset.j===lastJ));lastJ=null}
+$('#restart').onclick=()=>{S=fresh();render('l')};
+$('#pback').onclick=back;
+$('#evLate').onclick=()=>{S.guest=false;const v=ensureVisit();v.st='late';S.vtab='up';tab('visits');toast(`${doc(v.d).n} is running about 20 min late`)};
+$('#evVideo').onclick=()=>{S.guest=false;go('video')};
+render();
+}
+</script>
+</body>
+</html>

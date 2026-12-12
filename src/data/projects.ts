@@ -4,6 +4,10 @@ export type ProjectId = 'closepilot-ai' | 'recruitai' | 'mechatech' | 'practo-re
 export type Project = {
   id: ProjectId
   behanceUrl?: string
+  /** A standalone case-study page (served from /public). When set, cards link here instead of the built-in template. */
+  caseStudyUrl?: string
+  prototypeUrl?: string
+  figmaUrl?: string
   number: string
   name: string
   brand: string
@@ -112,10 +116,14 @@ export const projects: Project[] = [
     screens: ['Care discovery', 'Appointment booking'],
     nextQuestion: 'Can a patient check the clinic and change a time slot before confirming the appointment?',
     researchEvidence: null, verifiedLearning: null,
-    projectType: 'Independent redesign',
+    projectType: 'Self-initiated concept',
+    role: 'Product designer',
+    caseStudyUrl: '/case-studies/practo-redesign/',
+    prototypeUrl: '/case-studies/practo-redesign/proto.html',
+    figmaUrl: 'https://www.figma.com/design/73F68uO4EAZusbe2KMd8fz/Practo-redesign--login-and-sign-up--low-fi-?node-id=0-1',
   },
 ]
 
 export const getProject = (id: string) => projects.find(project => project.id === id)
 export const projectBehanceUrl = (project: Project) => project.behanceUrl ?? profile.behance
-export const caseStudyHref = (project: Project) => '#/work/' + project.id
+export const caseStudyHref = (project: Project) => project.caseStudyUrl ?? '#/work/' + project.id

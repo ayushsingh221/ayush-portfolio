@@ -30,6 +30,8 @@ export default function App() {
 
   // Case study → top of page; section link → that section (after the home view renders).
   useLayoutEffect(() => {
+    // Projects with their own standalone page skip the built-in template.
+    if (project?.caseStudyUrl) { location.replace(project.caseStudyUrl); return }
     if (project) {
       window.scrollTo({ top: 0, behavior: 'instant' })
       document.title = `${project.name} — Case study · ${profile.name}`
