@@ -5,48 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practo redesign case study</title>
 <meta name="claude:search" content="A visual, story-led portfolio case study for a concept redesign of the Practo doctor booking app. Short lines, icons, big numbers and large phone screens walk from one illustrative patient's broken booking to research, the promise-gap problem, four design promises, stakeholder benefits and the full set of redesigned mobile screens. Deep teal and yellow, serif headings. Also called a UX case study or product design portfolio page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var q=new URLSearchParams(location.search).get('theme'),t=q==='dark'||q==='light'?q:localStorage.getItem('asr-theme');if(t==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#141311'}}catch(e){}</script>
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0c1a1c);--ink:light-dark(#10292c,#e6efee);--mute:light-dark(#4f6466,#9fb4b3);
---line:light-dark(#dfe7e6,#21393b);--soft:light-dark(#f2f7f6,#122628);--mint:light-dark(#dff2ef,#16393a);
---deep:#0a3a40;--deep2:#0f4a51;--teal:light-dark(#0b6e79,#5cc3cc);--sun:#ffcf5a;--sunsoft:light-dark(#fff1c9,#3a3218);--red:light-dark(#b8441a,#ff9a72)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+/* Portfolio theme (src/styles/tokens.css): warm paper, one olive accent. */
+:root{color-scheme:light;
+--sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+--bg:light-dark(#F6F4EF,#141311);--ink:light-dark(#1E1D1A,#EFECE6);--mute:light-dark(#5D5952,#ADA89E);
+--line:light-dark(#E3DFD6,#2C2A26);--soft:light-dark(#EFECE5,#191816);--mint:light-dark(#E7E8D8,#2A2D20);
+--deep:light-dark(#1E1D1A,#0E0D0B);--deep2:light-dark(#2B2A26,#1E1D1A);--teal:light-dark(#5F6B3A,#B4C07F);--sun:#B4C07F;--sunsoft:light-dark(#F1E9D6,#2B281E);--red:light-dark(#A8462A,#E59474);--hot:#B4532F;
+--on-dark:#EFECE6;--on-dark-2:#ADA89E;--rule-dark:#3B3934}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);font-synthesis:none;-webkit-font-smoothing:antialiased;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--teal)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--sans);font-weight:520;line-height:1.08;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.015em;color:var(--teal)}
+.dark h2 em,header h1 em,footer em{color:var(--sun)}
+.tile strong,.vs strong,.num,.big4 strong,.stop time,.gap b,.punch,.swap div,.stop q,.heat i,.versus>b{font-style:italic;font-weight:400!important;letter-spacing:-.01em}
 h2{font-size:clamp(32px,5vw,54px);max-width:18ch}
-h3{font-size:22px;line-height:1.2}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.02em;font-weight:600}
 p{margin:0;max-width:56ch}
 .sub{margin-top:14px;color:var(--mute);font-size:19px}
-.dark .sub{color:#a9cfcd}
+.dark .sub{color:var(--on-dark-2)}
 .w{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .w{display:flex;gap:22px;align-items:center;height:60px}
-nav b{font-family:Fraunces,serif;font-size:20px;margin-inline-end:auto;white-space:nowrap}
+nav b{font-weight:600;font-size:16px;letter-spacing:-.02em;margin-inline-end:auto;white-space:nowrap}
 .scroll{overflow-x:auto;display:flex;gap:18px;scrollbar-width:none}
-.scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:600;padding:10px 0}
+.scroll a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:10px 0}
 .scroll a:hover{color:var(--ink)}
-nav .home{flex:none;color:var(--teal);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+nav .home{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}nav .home:hover{color:var(--teal)}
+.tt{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}.tt:hover{color:var(--ink)}.tt svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 @media(max-width:900px){nav{position:static}}@media(max-width:600px){nav b{display:none}}
-header{background:var(--deep);color:#eaf4f3;padding:clamp(40px,7vw,88px) 0 0}
-.crumb{font-size:15px;color:#a9cfcd;margin-bottom:18px}
-header h1{font-size:clamp(44px,7.4vw,88px);line-height:1;max-width:14ch}
-.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:36ch;margin:22px 0 40px;color:#d6ebe9}
-.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1px solid #2a5a60;padding:24px 0 40px}
-.meta span{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#8fbebb}
-.meta div{font-size:16px}.meta a{color:var(--sun)}
-.heroimg{background:#f1f4f3;padding:clamp(10px,2vw,24px) 0}
+header{background:var(--deep);color:var(--on-dark);padding:clamp(40px,7vw,88px) 0 0}
+.crumb{font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:18px}
+header h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02;letter-spacing:-.045em;max-width:15ch}
+.lede{font-size:clamp(19px,2.2vw,23px);line-height:1.45;max-width:36ch;margin:22px 0 40px;color:var(--on-dark)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;border-top:1px solid var(--rule-dark);padding:24px 0 40px}
+.meta span{display:block;font:500 11px/1.6 var(--mono);letter-spacing:.11em;color:var(--on-dark-2)}
+.meta div{font-size:16px}.meta a{color:var(--sun);text-underline-offset:3px}
+.heroimg{background:var(--soft);padding:clamp(10px,2vw,24px) 0}
 .heroimg img{display:block;width:100%;height:auto;max-width:1240px;margin:0 auto}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px}
 section{padding:clamp(64px,9vw,120px) 0}
 section+section{border-top:1px solid var(--line)}
-.ch{font-size:15px;font-weight:700;color:var(--teal);margin-bottom:12px;display:block}
-.dark{background:var(--deep);color:#eaf4f3;border-top:0!important}.dark .ch{color:var(--sun)}.dark .note{color:#a9cfcd}
+.ch{font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--mute);margin-bottom:16px;display:block}
+.dark{background:var(--deep);color:var(--on-dark);border-top:0!important}.dark .ch{color:var(--on-dark-2)}.dark .note{color:var(--on-dark-2)}
 .tint{background:var(--soft)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -56,51 +67,51 @@ section+section{border-top:1px solid var(--line)}
 .ib .ic{width:26px;height:26px}
 .dark .ib{background:var(--deep2);color:var(--sun)}
 .road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:48px;position:relative}
-.road:before{content:"";position:absolute;left:26px;right:26px;top:26px;border-top:2px dashed #2f6870}
+.road:before{content:"";position:absolute;left:26px;right:26px;top:26px;border-top:2px dashed var(--rule-dark)}
 .stop{position:relative}
 .stop .ib{position:relative;margin-bottom:16px}
-.stop.bad .ib{background:#c4561c;color:#fff}
-.stop time{font-family:Fraunces,serif;font-size:22px;color:var(--sun);display:block}
+.stop.bad .ib{background:var(--hot);color:#fff}
+.stop time{font-family:var(--serif);font-size:22px;color:var(--sun);display:block}
 .stop p{font-size:16px;margin-top:4px}
-.stop q{display:block;margin-top:12px;font-family:Fraunces,serif;font-size:15px;color:#a9cfcd;quotes:none}
-@media(max-width:820px){.road{grid-template-columns:minmax(0,1fr);gap:24px}.road:before{left:26px;right:auto;top:26px;bottom:26px;border-top:0;border-left:2px dashed #2f6870}.stop{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}.stop .ib{grid-row:span 3;margin:0}}
+.stop q{display:block;margin-top:12px;font-family:var(--serif);font-size:15px;color:var(--on-dark-2);quotes:none}
+@media(max-width:820px){.road{grid-template-columns:minmax(0,1fr);gap:24px}.road:before{left:26px;right:auto;top:26px;bottom:26px;border-top:0;border-left:2px dashed var(--rule-dark)}.stop{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 16px}.stop .ib{grid-row:span 3;margin:0}}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:44px}
-.tile{background:var(--soft);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.tile strong{font-family:Fraunces,serif;font-size:52px;line-height:1;color:var(--teal);font-weight:600}
+.tile{background:var(--soft);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.tile strong{font-family:var(--serif);font-size:52px;line-height:1;color:var(--teal);font-weight:600}
 .tile span{font-size:16px}
 .versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;margin-top:48px}
-.vs{border-radius:24px;padding:28px;display:flex;align-items:center;gap:20px}
-.vs strong{font-family:Fraunces,serif;font-size:clamp(56px,8vw,88px);line-height:1}
+.vs{border-radius:22px;padding:28px;display:flex;align-items:center;gap:20px}
+.vs strong{font-family:var(--serif);font-size:clamp(56px,8vw,88px);line-height:1}
 .vs span{font-size:16px}
 .vs.a{background:var(--mint)}.vs.b{background:var(--sunsoft)}
-.versus>b{font-family:Fraunces,serif;font-size:22px;color:var(--mute)}
+.versus>b{font-family:var(--serif);font-size:22px;color:var(--mute)}
 @media(max-width:700px){.versus{grid-template-columns:minmax(0,1fr)}.versus>b{justify-self:center}}
-.punch{margin-top:28px;font-family:Fraunces,serif;font-size:clamp(22px,2.6vw,28px);max-width:30ch}
+.punch{margin-top:28px;font-family:var(--serif);font-size:clamp(22px,2.6vw,28px);max-width:30ch}
 .heat{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:44px}
 .heat div{border-radius:16px;padding:12px 10px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:1.25;font-weight:600}
-.heat i{font-style:normal;font-family:Fraunces,serif;font-size:22px;opacity:.6}
-.h0{background:var(--bg)}.h1{background:var(--mint)}.h2{background:light-dark(#f6d9c8,#4a2a1c)}.h3{background:#c4561c;color:#fff}
+.heat i{font-style:normal;font-family:var(--serif);font-size:22px;opacity:.6}
+.h0{background:var(--bg)}.h1{background:var(--mint)}.h2{background:light-dark(#f6d9c8,#4a2a1c)}.h3{background:var(--hot);color:#fff}
 .heatkey{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-top:18px}
-.heatkey span{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--bg),var(--mint),#f6d9c8,#c4561c)}
+.heatkey span{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--bg),var(--mint),#f6d9c8,var(--hot))}
 .bracket{display:grid;grid-template-columns:5fr 4fr;gap:6px;margin-top:10px;font-size:14px;font-weight:700;text-align:center}
 .bracket div{border-top:3px solid var(--line);padding-top:8px;color:var(--mute)}
-.bracket div+div{border-color:#c4561c;color:var(--red)}
+.bracket div+div{border-color:var(--hot);color:var(--red)}
 @media(max-width:820px){.heat{grid-template-columns:repeat(3,minmax(0,1fr))}.bracket{display:none}}
 .swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch;margin-top:44px}
-.swap div{border-radius:24px;padding:28px;font-family:Fraunces,serif;font-size:clamp(21px,2.4vw,27px);line-height:1.3}
-.swap small{display:block;font:600 14px Figtree,sans-serif;margin-bottom:10px}
-.swap .old{background:var(--deep2);color:#8fbebb}.swap .old em{font-style:normal;text-decoration:line-through;text-decoration-thickness:1px}
-.swap .new{background:var(--sun);color:var(--deep)}
+.swap div{border-radius:22px;padding:28px;font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);line-height:1.3}
+.swap small{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;margin-bottom:10px}
+.swap .old{background:var(--deep2);color:var(--on-dark-2)}.swap .old em{font-style:normal;text-decoration:line-through;text-decoration-thickness:1px}
+.swap .new{background:var(--sun);color:#1E1D1A}
 .swap>span{align-self:center;font-size:32px;color:var(--sun)}
 @media(max-width:700px){.swap{grid-template-columns:minmax(0,1fr)}.swap>span{transform:rotate(90deg);justify-self:center}}
 .gap{margin-top:56px;display:flex;align-items:center;gap:clamp(12px,2vw,20px);flex-wrap:wrap}
 .gap div{background:var(--deep2);border-radius:20px;padding:16px 22px;display:flex;gap:12px;align-items:center;font-weight:600}
 .gap .ic{width:24px;height:24px;color:var(--sun)}
-.gap b{font-family:Fraunces,serif;font-size:28px;color:var(--sun);font-weight:600}
+.gap b{font-family:var(--serif);font-size:28px;color:var(--sun);font-weight:600}
 .prom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding:56px 0;border-top:1px solid var(--line)}
 .prom.first{border-top:0;padding-top:40px}
 .prom.flip .txt{order:2}
-.num{font-family:Fraunces,serif;font-size:80px;line-height:1;color:var(--sun);display:block;margin-bottom:6px}
+.num{font-family:var(--serif);font-size:80px;line-height:1;color:var(--sun);display:block;margin-bottom:6px}
 .prom h3{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
 .chips{display:grid;gap:10px;margin-top:22px}
 .chip{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;font-size:16px}
@@ -108,26 +119,26 @@ section+section{border-top:1px solid var(--line)}
 .chip.t{background:var(--soft);color:var(--mute)}.chip.t .ic{color:var(--red)}
 .chip.u{background:var(--mint)}.chip.u .ic{color:var(--teal)}
 .phone{display:flex;justify-content:center;gap:18px}
-.phone img{width:min(320px,100%);height:auto;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(10,58,64,.45);background:#fff}
+.phone img{width:min(320px,100%);height:auto;border-radius:30px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(41,36,28,.45);background:#fff}
 .phone.duo img{width:min(260px,48%)}
 @media(max-width:820px){.prom{grid-template-columns:minmax(0,1fr)}.prom.flip .txt{order:0}}
 .big4{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:44px}
-.big4>div{background:var(--deep2);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px}
-.big4 strong{font-family:Fraunces,serif;font-size:clamp(52px,6vw,72px);line-height:1;color:var(--sun);font-weight:600}
-.big4 s{color:#6f9da0;text-decoration-thickness:3px}.big4 em{font-style:normal;color:#6f9da0;font-size:.5em;margin:0 .2em;vertical-align:middle}
+.big4>div{background:var(--deep2);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.big4 strong{font-family:var(--serif);font-size:clamp(52px,6vw,72px);line-height:1;color:var(--sun);font-weight:600}
+.big4 s{color:#8F8A80;text-decoration-thickness:3px}.big4 em{font-style:normal;color:#8F8A80;font-size:.5em;margin:0 .2em;vertical-align:middle}
 .big4 span{font-size:16px}
 .targets{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.targets div{border:1px solid #2f6870;border-radius:99px;padding:10px 18px;font-size:15px}
+.targets div{border:1px solid var(--rule-dark);border-radius:99px;padding:10px 18px;font-size:15px}
 .targets b{color:var(--sun);font-weight:700}
 .sh{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:44px}
-.sh>div{border-radius:24px;padding:26px;background:var(--soft)}
-.sh>div.mid{background:var(--deep);color:#eaf4f3}.sh>div.mid .ib{background:var(--deep2);color:var(--sun)}
+.sh>div{border-radius:22px;padding:26px;background:var(--soft)}
+.sh>div.mid{background:var(--deep);color:var(--on-dark)}.sh>div.mid .ib{background:var(--deep2);color:var(--sun)}
 .sh h3{font-size:28px;margin:16px 0 14px}
 .sh ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16px}
 .sh li{display:flex;gap:10px}.sh li .ic{width:20px;height:20px;flex:none;margin-top:2px;color:var(--teal)}
 .sh .mid li .ic{color:var(--sun)}
 .tension{display:flex;gap:16px;align-items:center;background:var(--sunsoft);border-radius:20px;padding:18px 22px;margin-top:20px;font-size:16px}
-.tension .ib{background:var(--sun);color:var(--deep)}
+.tension .ib{background:var(--sun);color:#1E1D1A}
 .gal h3{margin:0}
 .ghead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:44px}
 .strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 18px}
@@ -135,7 +146,7 @@ section+section{border-top:1px solid var(--line)}
 .shot img{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);background:#fff}
 .shot figcaption{font-size:14.5px;line-height:1.4;margin-top:10px;color:var(--mute)}
 .shot figcaption b{display:block;color:var(--ink);font-size:16px}
-.proto{margin-top:36px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#e4eded;box-shadow:0 40px 80px -40px rgba(10,58,64,.5)}
+.proto{margin-top:36px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--soft);box-shadow:0 40px 80px -40px rgba(41,36,28,.5)}
 .proto iframe{display:block;width:100%;height:900px;border:0}
 @media(max-width:860px){.proto iframe{height:780px}}
 .tryrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -149,7 +160,7 @@ section+section{border-top:1px solid var(--line)}
 .icards.col{grid-template-columns:minmax(0,1fr)}
 .sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:36px}
 .sw div{font-size:15px;font-weight:600}
-.sw i{display:block;aspect-ratio:1.4;border-radius:24px;margin-bottom:10px}
+.sw i{display:block;aspect-ratio:1.4;border-radius:22px;margin-bottom:10px}
 .sw small{display:block;font-weight:400;color:var(--mute)}
 @media(max-width:600px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:36px}
@@ -160,7 +171,7 @@ section+section{border-top:1px solid var(--line)}
 .learn p{font-size:16px;color:var(--mute);margin-top:8px}
 details{margin-top:48px}summary{cursor:pointer;font-weight:600;color:var(--teal);min-height:44px;display:flex;align-items:center}
 .src{columns:2 320px;font-size:14px;padding-inline-start:20px}.src li{margin-bottom:6px;break-inside:avoid}
-footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--sun)}
+footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0}footer a{color:var(--sun)}
 </style>
 </head>
 <body>
@@ -168,12 +179,12 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 <nav><div class="w"><a class="home" href="/#work" aria-label="Back to all projects">&larr; Portfolio</a><b>Practo, redesigned</b>
 <div class="scroll">
 <a href="#story">Story</a><a href="#digging">Research</a><a href="#problem">Problem</a><a href="#promises">Idea</a><a href="#try">Try it</a><a href="#numbers">Numbers</a><a href="#stakeholders">Who wins</a><a href="#app">Screens</a><a href="#proof">Next</a>
-</div></div></nav>
+</div><button class="tt" type="button" id="tt" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></nav>
 
 <header>
 <div class="w">
 <div class="crumb">Practo / Concept redesign / 2026</div>
-<h1>What happens when the doctor doesn't show up?</h1>
+<h1>What happens when the doctor <em>doesn't show up?</em></h1>
 <p class="lede">A redesign built on one idea: every booking is a promise. Keep it, or fix it fast.</p>
 <div class="meta">
 <div><span>ROLE</span>Product designer: research, UX, UI</div>
@@ -184,7 +195,7 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 <div><span>FIGMA</span><a href="https://www.figma.com/design/73F68uO4EAZusbe2KMd8fz/Practo-redesign--login-and-sign-up--low-fi-?node-id=0-1" target="_blank" rel="noreferrer">Open the design file</a></div>
 </div>
 </div>
-<div class="heroimg"><img src="img/hero.png" alt="Five redesigned Practo screens: welcome, home, doctor list, doctor profile with times, and the booked visit pass" width="2790" height="849"></div>
+<div class="heroimg"><img src="img/hero.webp" alt="Five redesigned Practo screens: welcome, home, doctor list, doctor profile with times, and the booked visit pass" width="2790" height="849"></div>
 </header>
 
 <section id="story" class="dark"><div class="w">
@@ -216,7 +227,7 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 
 <section id="problem" class="dark"><div class="w">
 <span class="ch">The real problem</span>
-<h2>So I changed my own brief</h2>
+<h2>So I changed my <em>own brief</em></h2>
 <div class="swap">
 <div class="old"><small>Where I started</small><em>Make booking a doctor easier.</em></div>
 <span aria-hidden="true">&rarr;</span>
@@ -228,7 +239,7 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 
 <section id="promises"><div class="w">
 <span class="ch">The idea</span>
-<h2>Four promises, built into the app</h2>
+<h2>Four <em>promises</em>, built into the app</h2>
 <div id="proms"></div>
 </div></section>
 
@@ -243,10 +254,10 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 
 <section id="numbers" class="dark"><div class="w">
 <span class="ch">In numbers</span>
-<h2>What the redesign removes</h2>
+<h2>What the redesign <em>removes</em></h2>
 <p class="sub">Count them yourself in the prototype above. Not test results.</p>
 <div class="big4" id="big4"></div>
-<h3 style="margin-top:56px;color:#fff">Targets for testing</h3>
+<h3 style="margin-top:56px;color:var(--on-dark)">Targets for testing</h3>
 <div class="targets" id="targets"></div>
 <p class="note">Targets, not results. Testing hasn't been run yet.</p>
 </div></section>
@@ -269,7 +280,7 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 <h2>Suggests the right kind of doctor. Never diagnoses.</h2>
 <div class="icards col" id="aicards"></div>
 </div>
-<div class="phone duo"><img src="img/s08.png" alt="Symptom helper intro listing what it can and can't do" loading="lazy" width="780" height="1688"><img src="img/s10.png" alt="Symptom helper chat suggesting a dermatologist" loading="lazy" width="780" height="1688"></div>
+<div class="phone duo"><img src="img/s08.webp" alt="Symptom helper intro listing what it can and can't do" loading="lazy" width="780" height="1688"><img src="img/s10.webp" alt="Symptom helper chat suggesting a dermatologist" loading="lazy" width="780" height="1688"></div>
 </div></section>
 
 <section class="dark"><div class="w two">
@@ -293,7 +304,7 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 
 <section id="proof" class="tint"><div class="w">
 <span class="ch">What's next</span>
-<h2>Test it with real people</h2>
+<h2>Test it with <em>real people</em></h2>
 <p class="sub">Not tested yet. Next: 6 to 10 patients, today's app vs this one, same five tasks.</p>
 <div class="steps" id="steps"></div>
 </div></section>
@@ -309,13 +320,15 @@ footer{background:var(--deep);color:#cfe5e3;padding:64px 0}footer a{color:var(--
 </div></section>
 
 <footer><div class="w">
-<p style="font-family:Fraunces,serif;font-size:30px;margin-bottom:10px;color:#fff">Thanks for reading.</p>
+<p style="font-size:clamp(28px,3.4vw,44px);letter-spacing:-.04em;font-weight:500;margin-bottom:12px;color:var(--on-dark)">Thanks for <em style="font-family:var(--serif);font-weight:400;color:var(--sun)">reading.</em></p>
 <p>Concept work, not affiliated with Practo. Names, ratings and fees in the screens are sample data.</p>
 <p style="margin-top:10px"><a href="https://www.figma.com/design/73F68uO4EAZusbe2KMd8fz/Practo-redesign--login-and-sign-up--low-fi-?node-id=0-1" target="_blank" rel="noreferrer">Open the Figma file</a> · <a href="/#work">Back to portfolio</a></p>
 </div></footer>
 
 <script>
 {
+const tt=document.getElementById('tt'),cur=()=>document.documentElement.dataset.theme==='dark'?'dark':'light',lab=()=>tt.setAttribute('aria-label','Switch to '+(cur()==='dark'?'light':'dark')+' theme');lab();
+tt.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;document.querySelector('meta[name="theme-color"]').content=n==='dark'?'#141311':'#F6F4EF';try{localStorage.setItem('asr-theme',n)}catch(e){}lab()});
 const $=id=>document.getElementById(id);
 const P={clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 car:'<path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.5"/><circle cx="16.5" cy="16.5" r="1.5"/>',
@@ -351,7 +364,7 @@ const PR=[['Show if a doctor is usually on time','Before you book','"94% recomme
 ['Put the promise in writing','When you book','Refund rules hidden on a policy page','Cancel rule right above the Confirm button',['s15','s17']],
 ['Warn early, give real choices','On the day','You find out at the clinic','Wait, new time, another doctor, or cancel free',['s23']],
 ['Make the refund obvious','If it breaks','Copy-paste support replies','Refund starts on its own, tracked step by step',['s21']]];
-$('proms').innerHTML=PR.map((p,i)=>`<div class="prom${i?'':' first'}${i%2?' flip':''}"><div class="txt"><span class="num">${i+1}</span><span class="ch">${p[1]}</span><h3>${p[0]}</h3><div class="chips"><div class="chip t">${I('x')}<span><b>Today:</b> ${p[2]}</span></div><div class="chip u">${I('check')}<span><b>Redesign:</b> ${p[3]}</span></div></div></div><div class="phone${p[4].length>1?' duo':''}">${p[4].map(s=>`<img src="img/${s}.png" alt="${p[0]} screen" loading="lazy" width="780" height="1688">`).join('')}</div></div>`).join('');
+$('proms').innerHTML=PR.map((p,i)=>`<div class="prom${i?'':' first'}${i%2?' flip':''}"><div class="txt"><span class="num">${i+1}</span><span class="ch">${p[1]}</span><h3>${p[0]}</h3><div class="chips"><div class="chip t">${I('x')}<span><b>Today:</b> ${p[2]}</span></div><div class="chip u">${I('check')}<span><b>Redesign:</b> ${p[3]}</span></div></div></div><div class="phone${p[4].length>1?' duo':''}">${p[4].map(s=>`<img src="img/${s}.webp" alt="${p[0]} screen" loading="lazy" width="780" height="1688">`).join('')}</div></div>`).join('');
 $('big4').innerHTML=[['5','0','profile opens to compare 5 doctors\' next free time'],['','3','taps from doctor list to booked'],['','2','questions at sign-up'],['','4','choices when the doctor is late'],['','1','tap to leave a no-show video call with a full refund'],['','1','tap to skip the AI and choose yourself']].map(d=>`<div><strong>${d[0]?`<s>${d[0]}</s><em>&rarr;</em>`:''}${d[1]}</strong><span>${d[2]}</span></div>`).join('');
 $('targets').innerHTML=[['Find a doctor','under 2 min'],['Book with no help','9 of 10'],['Know the fee and refund rule','9 of 10'],['Handle a late doctor alone','9 of 10']].map(t=>`<div>${t[0]}: <b>${t[1]}</b></div>`).join('');
 $('sh').innerHTML=[['users','Patients','',['See who\'s usually on time','Hear about delays early','Refunds without chasing']],['trend','Practo','mid',['Fewer refunds and support tickets','Trust: the gap no rival fills','Builds on its existing Prime promises']],['clinic','Doctors and clinics','',['Reliable doctors stand out','Fewer fee disputes','Symptom note before the visit']]].map(x=>`<div class="${x[2]}">${B(x[0])}<h3>${x[1]}</h3><ul>${x[3].map(l=>`<li>${I('check')}<span>${l}</span></li>`).join('')}</ul></div>`).join('');
@@ -364,7 +377,7 @@ const G=[
 ['Find and book',[['09','Home','Next visit first.'],['10','Describe it','Your words, a suggested specialty.'],['11','Doctor list','Next real time on every card.'],['12','Filters','Today, video, fee, language.'],['13','Profile','On-time record up front.'],['14','Reviews','Full rating spread.'],['15','Confirm','The promise in writing.'],['16','Sign in only now','Slot held for 10 minutes.'],['17','Booked','A visit pass with live status.']]],
 ['Around the visit',[['18','My visits','Every visit, live status.'],['19','Visit status','Tracked like a delivery.'],['22','Reschedule','Same doctor, no fee.'],['20','Cancel','Charge shown before you confirm.'],['24','Video waiting room','Doctor late? Full refund.'],['25','Rate the visit','Feeds the on-time record.']]],
 ['When things go wrong',[['23','Doctor running late','Four real choices.'],['21','Refund tracker','Where your money is.'],['26','No results','Alternatives, not a dead end.'],['27','Errors','Each one says what to do next.']]]];
-$('gal').innerHTML=G.map((g,k)=>`<div class="ghead"><h3>${g[0]}</h3><div class="ctl"><button aria-label="Previous screens" data-s="${k}" data-d="-1">&larr;</button><button aria-label="Next screens" data-s="${k}" data-d="1">&rarr;</button></div></div><div class="strip" id="strip${k}" tabindex="0">${g[1].map(s=>`<figure class="shot"><img loading="lazy" src="img/s${s[0]}.png" alt="${s[1]} screen" width="780" height="${s[0]=='12'||s[0]=='13'?2080:1688}"><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('')}</div>`).join('');
+$('gal').innerHTML=G.map((g,k)=>`<div class="ghead"><h3>${g[0]}</h3><div class="ctl"><button aria-label="Previous screens" data-s="${k}" data-d="-1">&larr;</button><button aria-label="Next screens" data-s="${k}" data-d="1">&rarr;</button></div></div><div class="strip" id="strip${k}" tabindex="0">${g[1].map(s=>`<figure class="shot"><img loading="lazy" src="img/s${s[0]}.webp" alt="${s[1]} screen" width="780" height="${s[0]=='12'||s[0]=='13'?2080:1688}"><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('')}</div>`).join('');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 $('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=$('strip'+b.dataset.s);s.scrollBy({left:b.dataset.d*s.clientWidth*.8,behavior:rm})});
 document.querySelectorAll('.strip').forEach(s=>s.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();s.scrollBy({left:(e.key=='ArrowRight'?1:-1)*s.clientWidth*.8,behavior:rm})}}));
