@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Recruiter overview · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 1800px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 20px; border-bottom: 1px solid #D0D0D0; background: #F4F4F4">
+<b style="font-size: 16px; width: 200px">RecruitAI</b>
+<div style="flex: 1 1 280px; max-width: 520px"><label style="position: absolute; left: -9999px" for="gs">Search</label><input id="gs" placeholder="Search candidates, jobs, people   ( / )" style="background: #FFF"></div>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="#" class="btn">+ Create</a><a href="#" class="btn" aria-label="Notifications, 4 unread">Alerts 4</a><a href="#" class="btn" aria-label="Help">?</a><a href="#" class="btn" style="gap: 8px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #CFCFCF; display: inline-block"></span>Alex · Recruiter</a></div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
+<nav aria-label="App" class="sb" style="flex: 1 1 220px; max-width: 240px; padding: 8px 12px 16px; border-right: 1px solid #D0D0D0; background: #FAFAFA; display: flex; flex-direction: column; gap: 2px"><div class="lab" style="padding: 12px 10px 4px">Work</div>
+<a href="#" style="background: #E6E6E6; font-weight: 700" aria-current="page">Overview</a>
+<a href="#">My Tasks <span class="tag" style="margin-left: auto">6</span></a>
+<a href="#">Approvals <span class="tag" style="margin-left: auto">3</span></a>
+<div class="lab" style="padding: 12px 10px 4px">Hiring</div>
+<a href="#">Hiring</a>
+<a href="#">Jobs</a>
+<a href="#">Candidates</a>
+<a href="#">Talent Pool</a>
+<a href="#">Interviews</a>
+<a href="#">Assessments</a>
+<div class="lab" style="padding: 12px 10px 4px">Operations</div>
+<a href="#">Automations</a>
+<a href="#">Communications</a>
+<a href="#">Analytics</a>
+<div class="lab" style="padding: 12px 10px 4px">Organisation</div>
+<a href="#">Team</a>
+<a href="#">Integrations</a>
+<a href="#">Settings</a></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="flex: 1 1 auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px">
+<div style="flex: 1 1 420px"><div class="lab">Overview · Tue 6 Jan · <span class="demo">Demo data</span></div><h1 style="margin: 0; font-size: 26px; line-height: 32px">Good morning, Alex. 6 things need you today.</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" class="btn">Add candidates</a><a href="#" class="btn">Schedule interview</a><a href="#" class="btn">Upload recording</a><a href="#" class="btn btnp">Create job</a></div>
+</div>
+<div class="box" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; background: #F4F4F4"><b>Finish setup: 4 of 8 done</b><a href="#">Set recording policy</a><a href="#">Connect calendar</a><a href="#">Connect mailbox</a><a href="#">Review hiring preferences</a><a href="#" class="muted" style="margin-left: auto">Hide</a></div>
+<section aria-label="Critical alerts" style="border: 2px solid #1F1F1F; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<b>2 risks to plan dates today</b>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><span><b>Senior Product Designer:</b> debrief on Fri is blocked. Jordan hasn't approved feedback for C-188 (22 h).</span><a href="#" class="btn" style="margin-left: auto">Nudge Jordan</a></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><span><b>Data Engineer:</b> sync to your ATS failed for 3 notes since 08:10.</span><a href="#" class="btn" style="margin-left: auto">Retry sync</a></div>
+</section>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px">
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Active jobs</span><b style="font-size: 24px; line-height: 32px">4</b><span class="muted" style="font-size: 13px">from your ATS</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Urgent roles</span><b style="font-size: 24px; line-height: 32px">2</b><span class="muted" style="font-size: 13px">plan date ≤ 30 days</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Candidates</span><b style="font-size: 24px; line-height: 32px">212</b><span class="muted" style="font-size: 13px">active applications</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Awaiting review</span><b style="font-size: 24px; line-height: 32px">38</b><span class="muted" style="font-size: 13px">evidence ready</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Manager approvals</span><b style="font-size: 24px; line-height: 32px">3</b><span class="muted" style="font-size: 13px">longest wait 2 days</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><span class="lab">Overdue tasks</span><b style="font-size: 24px; line-height: 32px">2</b><span class="muted" style="font-size: 13px">1 mine, 1 Jordan's</span></a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="box" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Today's priorities</h2><a href="#">All tasks (6)</a></div>
+<div style="overflow-x: auto"><table class="t" style="min-width: 620px"><thead><tr><th scope="col" style="width: 40%">Task</th><th scope="col" style="width: 22%">Role</th><th scope="col" style="width: 16%">Due</th><th scope="col" style="width: 22%"><span style="position: absolute; left: -9999px">Action</span></th></tr></thead><tbody>
+<tr><td>Resolve consent hold, C-207</td><td>Sr Product Designer</td><td>Today 17:00</td><td><a href="#" class="btn">Resolve</a></td></tr>
+<tr><td>Review evidence, 12 new applicants</td><td>Data Engineer</td><td>Today 18:00</td><td><a href="#" class="btn">Review</a></td></tr>
+<tr><td>Approve message: interview invites (4)</td><td>Sr Product Designer</td><td>Today 18:00</td><td><a href="#" class="btn">Approve</a></td></tr>
+<tr><td>Review procedural issue, C-188</td><td>Sr Product Designer</td><td>Tomorrow 10:00</td><td><a href="#" class="btn">Review</a></td></tr>
+<tr><td>Send shortlist to Priya</td><td>UX Researcher</td><td>Tomorrow 12:00</td><td><a href="#" class="btn">Open</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="box" style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Interviews today (3)</h2><a href="#">Calendar</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 10px"><b style="flex: 0 0 52px">11:00</b><span>Recruiter screen · C-221 · Data Engineer</span></div>
+<div style="display: flex; gap: 10px"><b style="flex: 0 0 52px">14:00</b><span>Craft panel · Maya · Sr Product Designer · recording on</span></div>
+<div style="display: flex; gap: 10px"><b style="flex: 0 0 52px">16:30</b><span>Hiring manager chat · C-150 · UX Researcher</span></div>
+</div>
+<div class="lab" style="padding-top: 6px">Next 7 days</div><span>9 interviews, 2 without a confirmed panel</span><a href="#">Fix panels</a>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="box" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px">Hiring plan: urgent roles</h2>
+<div style="overflow-x: auto"><table class="t" style="min-width: 520px"><thead><tr><th scope="col" style="width: 30%">Role</th><th scope="col" style="width: 20%">Shortlist</th><th scope="col" style="width: 20%">Interviews</th><th scope="col" style="width: 15%">Offer by</th><th scope="col" style="width: 15%">Status</th></tr></thead><tbody>
+<tr><th scope="row">Sr Product Designer</th><td>Done 2 Jan</td><td>5 of 6 done</td><td>16 Jan</td><td><b>At risk</b></td></tr>
+<tr><th scope="row">Data Engineer</th><td>Due 8 Jan</td><td>Not started</td><td>30 Jan</td><td>On plan</td></tr>
+</tbody></table></div>
+<span class="muted" style="font-size: 13px">At risk = a milestone will be missed if nobody acts today. Text label, not colour alone.</span>
+</section>
+<section class="box" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Pipeline (4 open jobs)</h2><a href="#">Pipeline board</a></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; text-align: center; font-size: 13px">
+<div style="border: 1px solid #BDBDBD; border-radius: 6px; padding: 8px"><b style="font-size: 18px">120</b><br>Applied</div>
+<div style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 8px"><b style="font-size: 18px">38</b><br>Review<br><span class="muted">median wait 2.1 days</span></div>
+<div style="border: 1px solid #BDBDBD; border-radius: 6px; padding: 8px"><b style="font-size: 18px">22</b><br>Shortlist</div>
+<div style="border: 1px solid #BDBDBD; border-radius: 6px; padding: 8px"><b style="font-size: 18px">14</b><br>Interview</div>
+<div style="border: 1px solid #BDBDBD; border-radius: 6px; padding: 8px"><b style="font-size: 18px">2</b><br>Offer</div>
+</div>
+<span class="muted" style="font-size: 13px">Stage names follow your ATS. Heavy border = the stage with the longest median wait.</span>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section class="box" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px">Decision latency this week</h2>
+<span><b>41 hours</b> waiting on people (last week 56)</span>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 120px">Hiring managers</span><span class="ph" style="height: 12px; flex: 0 0 46%; background: #6B6B6B"></span><span>19 h</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 120px">Interviewers</span><span class="ph" style="height: 12px; flex: 0 0 34%; background: #6B6B6B"></span><span>14 h</span></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 120px">Recruiters</span><span class="ph" style="height: 12px; flex: 0 0 20%; background: #6B6B6B"></span><span>8 h</span></div>
+</div>
+<a href="#">Open in Analytics</a>
+</section>
+<section class="ai" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Suggestions for your process</h2><span class="tag tagai">AI-made</span></div>
+<p style="margin: 0"><b>Accessibility is covered by the Craft panel only.</b> If that panel is cancelled, no interview checks it. Add it to the Portfolio review.</p>
+<span class="muted" style="font-size: 13px">Why: interview plan for Sr Product Designer, criterion 4. Suggestions are about the process, never about which candidate to pick.</span>
+<div style="display: flex; gap: 8px"><a href="#" class="btn">Open plan</a><a href="#" class="btn">Dismiss</a></div>
+</section>
+<section class="box" style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Recent activity</h2><a href="#">All</a></div>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<li>Priya approved the UX Researcher criteria · 09:12</li>
+<li>Maya booked the Craft panel · 08:40</li>
+<li>12 applicants synced from your ATS · 08:05</li>
+<li>Jordan changed an evidence state, with a reason · yesterday</li>
+</ul>
+</section>
+</div>
+<div class="box" style="background: #F4F4F4; font-size: 13px; line-height: 18px"><b>Empty and error states.</b> No tasks: "Nothing is waiting on you today." No jobs: "No open jobs in your ATS yet. Create one there or here." Widget fails to load: "Couldn't load interviews. Retry" in that card only; the rest of the page still works. Loading: grey blocks the size of each card.</div>
+</main>
+<div class="fn"><b>D1 Recruiter overview</b> (05_PRODUCT_ARCHITECTURE.md §6.1). Order: alerts, counts, today, plans, pipeline, latency, suggestions. Every count links to a filtered list. No widget shows a score for a person. Numbers are demo data.</div>
+</div>
+</div>
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>

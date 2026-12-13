@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>RecruitAI homepage · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 2900px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 16px 40px; border-bottom: 1px solid #D0D0D0">
+<a href="P01Home.html" style="font-weight: 700; font-size: 18px; text-decoration: none">RecruitAI</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px"><a href="#" style="text-decoration: none">Product</a><a href="#" style="text-decoration: none">Features</a><a href="#" style="text-decoration: none">Solutions</a><a href="#" style="text-decoration: none">Pricing</a><a href="#" style="text-decoration: none">Security</a><a href="#" style="text-decoration: none">Help</a></nav>
+<div style="margin-left: auto; display: flex; gap: 8px"><a href="A04LogIn.html" class="btn">Log in</a><a href="A01SignUp.html" class="btn btnp">Get started</a></div>
+</header>
+<main style="flex: 1 1 auto; display: flex; flex-direction: column">
+<section style="padding: 72px 40px 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; max-width: 1280px; width: 100%; margin: 0 auto">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 18px">
+<div class="lab">For teams hiring for urgent specialist roles</div>
+<h1 style="margin: 0; font-size: 44px; line-height: 52px">Hire faster without losing the evidence behind each decision</h1>
+<p style="margin: 0; font-size: 18px; line-height: 28px" class="muted">RecruitAI works with your ATS, calendar and Slack. It finds evidence against your criteria, tracks who each decision is waiting on, and leaves every hiring decision to people.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="A01SignUp.html" class="btn btnp">Get started</a><a href="#" class="btn">See how it works</a></div>
+<p style="margin: 0; font-size: 13px" class="muted">Free trial terms [TO BE SET]. No credit card question is designed yet.</p>
+</div>
+<div class="box" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px; background: #F7F7F7">
+<div class="lab">Product preview (static picture of the Overview)</div>
+<div class="ph" style="height: 36px"></div>
+<div style="display: flex; gap: 10px"><div class="ph" style="flex: 0 0 120px; height: 260px"></div><div style="flex: 1; display: flex; flex-direction: column; gap: 10px"><div class="ph" style="height: 80px"></div><div class="ai" style="height: 80px; font-size: 13px">AI-made: evidence by criterion, with sources</div><div class="ph" style="height: 80px"></div></div></div>
+</div>
+</section>
+<section style="padding: 20px 40px; border-top: 1px solid #D6D6D6; border-bottom: 1px solid #D6D6D6; background: #FAFAFA">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center"><span class="lab">Works with</span><span>ATS: one connector in the MVP [ATS TO BE CHOSEN]</span><span>Google Workspace</span><span>Microsoft 365</span><span>Slack</span><span class="muted">No customer logos until we have customers who agree.</span></div>
+</section>
+<section style="padding: 56px 40px; max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px">The problem: hiring stalls between people, not inside tools</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div class="box"><b>Decisions wait</b><p style="margin: 6px 0 0" class="muted">Shortlists and feedback sit with busy managers and interviewers. Nobody can see who the role is waiting on.</p></div>
+<div class="box"><b>Evidence gets lost</b><p style="margin: 6px 0 0" class="muted">What a candidate said in an interview turns into a vague rating. The reasons behind a decision are hard to check later.</p></div>
+<div class="box"><b>Re-entry is costly</b><p style="margin: 6px 0 0" class="muted">People come back to a role after days and must rebuild context from email, ATS notes and chat.</p></div>
+</div>
+<p style="margin: 0; font-size: 13px" class="muted">Problem statements come from our secondary research and are hypotheses until interviews confirm them.</p>
+</section>
+<section style="padding: 56px 40px; background: #F4F4F4">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px">How it works, in four steps</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<li class="box"><div class="lab">1</div><b>Agree the criteria</b><p style="margin: 6px 0 0" class="muted">The recruiter and hiring manager approve what good looks like before anyone is reviewed.</p></li>
+<li class="box"><div class="lab">2</div><b>Review evidence, not scores</b><p style="margin: 6px 0 0" class="muted">AI quotes the CV or portfolio for each criterion. You decide.</p></li>
+<li class="box"><div class="lab">3</div><b>Decide anywhere</b><p style="margin: 6px 0 0" class="muted">Managers approve shortlists from Slack or email, with reasons logged.</p></li>
+<li class="box"><div class="lab">4</div><b>Keep interview evidence</b><p style="margin: 6px 0 0" class="muted">With consent, audio is transcribed and linked to criteria. People write the ratings.</p></li>
+</ol>
+</div>
+</section>
+<section style="padding: 56px 40px; max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px">Built for each person in the hiring team</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<div class="box"><b>Recruiters</b><p style="margin: 6px 0 0" class="muted">One queue of what is waiting, with the owner and the due time.</p></div>
+<div class="box"><b>Hiring managers</b><p style="margin: 6px 0 0" class="muted">Short briefs and one-tap decisions with a reason.</p></div>
+<div class="box"><b>Interviewers</b><p style="margin: 6px 0 0" class="muted">A guide before, an evidence draft after, and the rating stays yours.</p></div>
+<div class="box"><b>HR and compliance</b><p style="margin: 6px 0 0" class="muted">Consent records, retention rules and a full audit log.</p></div>
+</div>
+</section>
+<section style="padding: 56px 40px; background: #F4F4F4">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 28px; line-height: 36px">What our AI will never do</h2><p style="margin: 0" class="muted">These rules are part of the product, and they are written in our AI use policy.</p><a href="#" class="btn" style="align-self: flex-start">Read the AI use policy</a></div>
+<ul style="flex: 2 1 560px; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px">
+<li>Give a candidate an overall score or rank people by a number.</li>
+<li>Reject a candidate. Every rejection is sent by a person.</li>
+<li>Read faces, eye movement, emotion or voice tone. Interview analysis is audio transcript only.</li>
+<li>Treat a missing answer or a gap in a recording as proof of dishonesty.</li>
+<li>Send a message to a candidate without a person approving it, unless your admin set a rule for that message type.</li>
+</ul>
+</div>
+</section>
+<section style="padding: 56px 40px; max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 28px; line-height: 36px">Security and privacy</h2><p style="margin: 0" class="muted">Candidates choose about recording. Data is kept only for the period your policy sets. We list certifications only once we hold them.</p></div>
+<div style="flex: 1 1 400px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div class="box">Consent record per interview</div><div class="box">Retention and deletion rules</div><div class="box">Role-based access</div><div class="box">Audit log of every decision</div>
+</div>
+</section>
+<section style="padding: 56px 40px; background: #F4F4F4">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 360px"><h2 style="margin: 0; font-size: 28px; line-height: 36px">Questions</h2></div>
+<div style="flex: 2 1 560px; display: flex; flex-direction: column; gap: 8px">
+<details class="box" open><summary><b>Do we have to replace our ATS?</b></summary><p style="margin: 8px 0 0" class="muted">No. RecruitAI reads jobs and candidates from your ATS and writes notes back. A standalone mode is planned for later.</p></details>
+<details class="box"><summary><b>Does the AI decide who gets hired?</b></summary></details>
+<details class="box"><summary><b>What happens if a candidate says no to recording?</b></summary></details>
+<details class="box"><summary><b>How much does it cost?</b></summary></details>
+</div>
+</div>
+</section>
+<section style="padding: 56px 40px; max-width: 1280px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<h2 style="margin: 0; font-size: 28px; line-height: 36px; flex: 1 1 480px">Start with one urgent role</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="A01SignUp.html" class="btn btnp">Get started</a><a href="#" class="btn">Talk to us</a></div>
+</section>
+<footer style="padding: 32px 40px; border-top: 1px solid #D0D0D0; background: #FAFAFA">
+<div style="max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 13px">
+<div style="display: flex; flex-direction: column; gap: 6px"><b>RecruitAI</b><span class="muted">Portfolio concept, not a live product</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><b>Product</b><a href="#">Features</a><a href="#">Solutions</a><a href="#">Pricing</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><b>Company</b><a href="#">About</a><a href="#">Contact</a><a href="#">Help</a></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><b>Trust</b><a href="#">Security</a><a href="#">Privacy</a><a href="#">AI use policy</a><a href="#">Terms</a></div>
+</div>
+</footer>
+</main>
+<div class="fn"><b>P1 Homepage.</b> Order: problem, steps, roles, AI limits, security, FAQ, call to action. No invented logos, testimonials or numbers; unknowns are [TO BE SET]. Jakob's law: standard SaaS homepage layout. Primary action: Get started → A1.</div>
+
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>

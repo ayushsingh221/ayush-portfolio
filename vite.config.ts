@@ -1,9 +1,26 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Connect } from 'vite'
 import react from '@vitejs/plugin-react'
 import profile from './src/data/profile.json'
 
+const caseStudyIndex: Connect.NextHandleFunction = (incoming, res, next) => {
+  // No @types/node in this project, so IncomingMessage has no typed url.
+  const req = incoming as typeof incoming & { url?: string }
+  const m = req.url?.match(/^(\/case-studies\/[\w-]+)(\/?)(\?.*)?$/)
+  if (!m) return next()
+  // Relative links (img/, proto/) need the trailing slash, as on Netlify.
+  if (!m[2]) { res.statusCode = 301; res.setHeader('Location', m[1] + '/' + (m[3] ?? '')); return res.end() }
+  req.url = m[1] + '/index.html' + (m[3] ?? '')
+  next()
+}
+
 export default defineConfig({
   plugins: [react(), {
+    // Netlify serves public/case-studies/<id>/index.html for "/case-studies/<id>/";
+    // Vite's dev and preview servers fall back to the SPA instead, so map it here too.
+    name: 'standalone-case-study-index',
+    configureServer(server) { server.middlewares.use(caseStudyIndex) },
+    configurePreviewServer(server) { server.middlewares.use(caseStudyIndex) },
+  }, {
     name: 'portfolio-person-metadata',
     transformIndexHtml() {
       return [{ tag: 'script', attrs: { type: 'application/ld+json' },

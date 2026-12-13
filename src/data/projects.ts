@@ -83,6 +83,10 @@ export const projects: Project[] = [
     screens: ['Hiring pipeline', 'Candidate review'],
     nextQuestion: 'Can two reviewers use the same evidence and see where their assessments differ?',
     researchEvidence: null, verifiedLearning: null,
+    projectType: 'Self-initiated concept',
+    role: 'Product designer',
+    caseStudyUrl: '/case-studies/recruitai/',
+    prototypeUrl: '/case-studies/recruitai/proto/HP01Home.html',
   },
   {
     id: 'practo-redesign', number: '03', name: 'Practo Redesign', brand: 'Practo',

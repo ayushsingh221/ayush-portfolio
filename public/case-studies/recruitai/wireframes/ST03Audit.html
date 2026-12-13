@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Audit log · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 1000px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 20px; border-bottom: 1px solid #D0D0D0; background: #F4F4F4">
+<b style="font-size: 16px; width: 200px">RecruitAI</b>
+<div style="flex: 1 1 280px; max-width: 520px"><label style="position: absolute; left: -9999px" for="gs">Search</label><input id="gs" placeholder="Search candidates, jobs, people   ( / )" style="background: #FFF"></div>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="#" class="btn">+ Create</a><a href="#" class="btn" aria-label="Notifications, 4 unread">Alerts 4</a><a href="#" class="btn" aria-label="Help">?</a><a href="#" class="btn" style="gap: 8px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #CFCFCF; display: inline-block"></span>Dana · HR admin</a></div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
+<nav aria-label="App" class="sb" style="flex: 1 1 220px; max-width: 240px; padding: 8px 12px 16px; border-right: 1px solid #D0D0D0; background: #FAFAFA; display: flex; flex-direction: column; gap: 2px"><div class="lab" style="padding: 12px 10px 4px">Work</div>
+<a href="#">Overview</a>
+<a href="#">My Tasks <span class="tag" style="margin-left: auto">2</span></a>
+<a href="#">Approvals <span class="tag" style="margin-left: auto">1</span></a>
+<div class="lab" style="padding: 12px 10px 4px">Hiring</div>
+<a href="#">Hiring</a>
+<a href="#">Jobs</a>
+<a href="#">Candidates</a>
+<a href="#">Talent Pool</a>
+<a href="#">Interviews</a>
+<a href="#">Assessments</a>
+<div class="lab" style="padding: 12px 10px 4px">Operations</div>
+<a href="#">Automations</a>
+<a href="#">Communications</a>
+<a href="#">Analytics</a>
+<div class="lab" style="padding: 12px 10px 4px">Organisation</div>
+<a href="#">Team</a>
+<a href="#">Integrations</a>
+<a href="#" style="background: #E6E6E6; font-weight: 700" aria-current="page">Settings</a></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="flex: 1 1 auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px"><div style="flex: 1 1 420px"><div class="lab">Settings · Audit log</div><h1 style="margin: 0; font-size: 26px; line-height: 32px">Audit log</h1><p style="margin: 4px 0 0" class="muted">Read-only record of who did what, when and why.</p></div><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" class="btn">Export CSV</a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav aria-label="Settings" style="flex: 1 1 200px; max-width: 220px; display: flex; flex-direction: column; gap: 2px; font-size: 14px"><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Organisation</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Hiring defaults</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Roles and permissions</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Departments</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Templates</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">AI and automation</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Recording policy</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Privacy and retention</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; background: #E6E6E6; font-weight: 700" aria-current="page">Audit log</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Billing</a><a href="#" style="display: flex; align-items: center; min-height: 36px; padding: 0 10px; border-radius: 6px; text-decoration: none; ">Personal</a></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><div style="flex: 1 1 260px; max-width: 340px"><label for="as" style="position: absolute; left: -9999px">Search log</label><input id="as" placeholder="Search person, candidate or job"></div><select aria-label="Event type" style="width: 200px"><option>All events</option><option>Overrides</option><option>Messages sent</option><option>Settings changes</option><option>AI outputs</option></select><select aria-label="Period" style="width: 160px"><option>Last 7 days</option></select></div>
+<div style="overflow-x: auto; border: 1px solid #BDBDBD; border-radius: 8px"><table class="t" style="min-width: 860px"><thead><tr><th scope="col" style="width: 13%">When</th><th scope="col" style="width: 15%">Who</th><th scope="col" style="width: 28%">What</th><th scope="col" style="width: 20%">On</th><th scope="col" style="width: 24%">Reason or reference</th></tr></thead><tbody><tr><td>6 Jan 09:12</td><td>Priya Shah</td><td><b>Approved criteria</b></td><td>UX Researcher</td><td>–</td></tr><tr><td>6 Jan 08:55</td><td>System</td><td><b>Paused processing: no consent record</b></td><td>C-207 · Portfolio review</td><td>Rule: consent required</td></tr><tr><td>5 Jan 17:40</td><td>Jordan Lee</td><td><b>Changed evidence state Found → Unclear</b></td><td>C-188 · Accessibility</td><td>"Example was a team project; role unclear"</td></tr><tr><td>5 Jan 16:02</td><td>Alex Morgan</td><td><b>Sent 4 interview invites (AI draft, edited)</b></td><td>Sr Product Designer</td><td>Approval #A-118</td></tr><tr><td>5 Jan 11:20</td><td>Alex Morgan</td><td><b>Not now, with reason</b></td><td>C-251 · Data Engineer</td><td>"Missing must-have: data pipelines"</td></tr><tr><td>4 Jan 10:05</td><td>Dana (HR admin)</td><td><b>Published consent text v3</b></td><td>Recording policy</td><td>Replaces v2</td></tr></tbody></table></div>
+<div class="box" style="background: #F4F4F4; font-size: 13px; line-height: 18px"><b>Rules.</b> Append-only: entries can't be edited or deleted, even by the Owner. AI outputs are logged with model version and the source they cited. Exports are logged too. Recruiters see entries for their own jobs only. Empty filter: "No events match."</div></div>
+</div>
+</main>
+<div class="fn"><b>ST Audit log</b>: every decision, override, message and setting change, with who, when and why. Supports human review requests and data requests.</div></div>
+</div>
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>

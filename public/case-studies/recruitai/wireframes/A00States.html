@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Authentication states · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 1600px; height: 1260px; overflow: hidden; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<main style="flex: 1 1 auto; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<div><div class="lab">Authentication · every state after sign-up and log-in</div><h1 style="margin: 0; font-size: 28px; line-height: 36px">Email checks, password reset, invitations, expiry and errors</h1></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A2 Check your email</div>
+<h2 style="margin: 0; font-size: 20px">Check your inbox</h2>
+<p style="margin: 0">We sent a link to <b>alex@studio-example.com</b>. It works for 24 hours.</p>
+<a href="#" class="btn">Resend link</a>
+<span class="muted" style="font-size: 13px">After resend: "Sent again at 10:42." Button waits 60 seconds before the next resend.</span>
+<a href="A01SignUp.html">Wrong address? Change it</a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A3 Link result</div>
+<div style="border: 1px solid #BDBDBD; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><b>Email confirmed</b><span>Next: set up your organisation.</span><a href="O02Org.html" class="btn btnp">Start setup</a></div>
+<div style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 8px" role="alert"><b>This link has expired</b><span>Links work for 24 hours. We can send a new one.</span><a href="#" class="btn">Send a new link</a></div>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A5 Forgot password</div>
+<h2 style="margin: 0; font-size: 20px">Reset your password</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="fe">Work email</label><input id="fe" type="email" value="alex@studio-example.com"></div>
+<a href="#" class="btn btnp">Send reset link</a>
+<div role="status" style="background: #F4F4F4; border-radius: 6px; padding: 10px 12px; font-size: 13px">If an account uses this email, a link is on its way. It works for 1 hour.</div>
+<span class="muted" style="font-size: 13px">Same answer whether or not the account exists.</span>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A6 Reset password</div>
+<h2 style="margin: 0; font-size: 20px">Choose a new password</h2>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="np">New password</label><input id="np" type="password" aria-describedby="nph"><span id="nph" class="muted" style="font-size: 13px">At least 12 characters.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="cp">Type it again</label><input id="cp" type="password"></div>
+<a href="A04LogIn.html" class="btn btnp">Save and log in</a>
+<span class="muted" style="font-size: 13px">Saving logs out other devices.</span>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A7 Accept invitation</div>
+<h2 style="margin: 0; font-size: 20px">Join Studio Example</h2>
+<p style="margin: 0">Priya Shah invited you as <b>Interviewer</b>. You will see interviews you are part of and your own tasks.</p>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="in">Your name</label><input id="in" value="Jordan Lee"></div>
+<a href="D03Interviewer.html" class="btn btnp">Accept and continue</a>
+<a href="#">This isn't me</a>
+<span class="muted" style="font-size: 13px">Invitees skip full onboarding: 3 steps (name, password or SSO, notification choice).</span>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A8 Session expired</div>
+<h2 style="margin: 0; font-size: 20px">You were logged out</h2>
+<p style="margin: 0">For security, sessions end after 12 hours without activity. Your unsent draft is saved on this device.</p>
+<a href="A04LogIn.html" class="btn btnp">Log in again</a>
+<span class="muted" style="font-size: 13px">After log-in you return to the same page and draft.</span>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 12px">
+<div class="lab">A9 Logged out</div>
+<h2 style="margin: 0; font-size: 20px">You're logged out</h2>
+<p style="margin: 0">You can close this tab.</p>
+<a href="A04LogIn.html" class="btn">Log in again</a>
+<a href="P01Home.html">Go to the homepage</a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 10px">
+<div class="lab">A10 Errors</div>
+<div role="alert" style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 10px; font-size: 13px"><b>Account locked until 11:05.</b> Too many tries. <a href="#">Reset password</a></div>
+<div role="alert" style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 10px; font-size: 13px"><b>This invitation is no longer valid.</b> Ask Priya Shah for a new one.</div>
+<div role="alert" style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 10px; font-size: 13px"><b>SSO sign-in failed.</b> Your company's sign-in service did not answer. <a href="#">Try again</a></div>
+<div role="alert" style="border: 2px solid #1F1F1F; border-radius: 6px; padding: 10px; font-size: 13px"><b>We can't sign you in right now.</b> Our sign-in provider is down. Status: <a href="#">status page</a></div>
+</section>
+</div>
+<div class="box" style="background: #F4F4F4; font-size: 13px; line-height: 18px"><b>Shared rules.</b> Every error says what happened and what to do next. Errors use a heavy border and bold text, not colour alone. Messages never reveal whether an email has an account. All states keep the "Prototype sign-in: not secure" banner until a real provider is connected.</div>
+</main>
+<div class="fn"><b>A2 to A10.</b> Covers auth flow branches in 05_PRODUCT_ARCHITECTURE.md §3.2 and the states table §3.3. Links: A3 → O2 onboarding; A7 → D3 interviewer overview; A6, A8, A9 → A4.</div>
+
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>

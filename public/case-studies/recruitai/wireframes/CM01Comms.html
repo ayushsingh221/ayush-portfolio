@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Communications · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 1100px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 10px 20px; border-bottom: 1px solid #D0D0D0; background: #F4F4F4">
+<b style="font-size: 16px; width: 200px">RecruitAI</b>
+<div style="flex: 1 1 280px; max-width: 520px"><label style="position: absolute; left: -9999px" for="gs">Search</label><input id="gs" placeholder="Search candidates, jobs, people   ( / )" style="background: #FFF"></div>
+<div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><a href="#" class="btn">+ Create</a><a href="#" class="btn" aria-label="Notifications, 4 unread">Alerts 4</a><a href="#" class="btn" aria-label="Help">?</a><a href="#" class="btn" style="gap: 8px"><span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 50%; background: #CFCFCF; display: inline-block"></span>Alex · Recruiter</a></div>
+</header>
+<div style="display: flex; flex-wrap: wrap; flex: 1 1 auto; align-items: stretch">
+<nav aria-label="App" class="sb" style="flex: 1 1 220px; max-width: 240px; padding: 8px 12px 16px; border-right: 1px solid #D0D0D0; background: #FAFAFA; display: flex; flex-direction: column; gap: 2px"><div class="lab" style="padding: 12px 10px 4px">Work</div>
+<a href="#">Overview</a>
+<a href="#">My Tasks <span class="tag" style="margin-left: auto">6</span></a>
+<a href="#">Approvals <span class="tag" style="margin-left: auto">3</span></a>
+<div class="lab" style="padding: 12px 10px 4px">Hiring</div>
+<a href="#">Hiring</a>
+<a href="#">Jobs</a>
+<a href="#">Candidates</a>
+<a href="#">Talent Pool</a>
+<a href="#">Interviews</a>
+<a href="#">Assessments</a>
+<div class="lab" style="padding: 12px 10px 4px">Operations</div>
+<a href="#">Automations</a>
+<a href="#" style="background: #E6E6E6; font-weight: 700" aria-current="page">Communications</a>
+<a href="#">Analytics</a>
+<div class="lab" style="padding: 12px 10px 4px">Organisation</div>
+<a href="#">Team</a>
+<a href="#">Integrations</a>
+<a href="#">Settings</a></nav>
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<main style="flex: 1 1 auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px">
+<div style="flex: 1 1 420px"><div class="lab">Communications · <span class="demo">Demo data</span></div><h1 style="margin: 0; font-size: 26px; line-height: 32px">Communication centre</h1></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" class="btn">Templates 9</a><a href="#" class="btn">Scheduled 2</a><a href="#" class="btn btnp">New message</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="tablist" aria-label="Inbox"><a href="#" class="btn btnp" role="tab" aria-selected="true">Inbox 3</a><a href="#" class="btn" role="tab" aria-selected="false">AI drafts 4</a><a href="#" class="btn" role="tab" aria-selected="false">Sent</a><a href="#" class="btn" role="tab" aria-selected="false">Failed 1</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px">
+<a href="#" class="box" style="text-decoration: none; border: 2px solid #1F1F1F; display: flex; flex-direction: column; gap: 2px"><b>Maya · Sr Product Designer</b><span style="font-size: 13px">"Could I have captions during the panel?"</span><span class="muted" style="font-size: 12px">09:58 · unanswered</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><b>C-241 · Sr Product Designer</b><span style="font-size: 13px">Email bounced</span><span class="muted" style="font-size: 12px">08:42</span></a>
+<a href="#" class="box" style="text-decoration: none; display: flex; flex-direction: column; gap: 2px"><b>Ravi K. · Data Engineer</b><span style="font-size: 13px">"Is Thursday 15:00 London time?"</span><span class="muted" style="font-size: 12px">Yesterday</span></a>
+</section>
+<section class="box" style="flex: 3 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><h2 style="margin: 0; font-size: 18px">Maya · history</h2><a href="#">Open profile</a></div>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+<div style="border: 1px solid #D6D6D6; border-radius: 6px; padding: 8px 10px"><b>You · 2 Jan</b> · Interview invite (approved by you)</div>
+<div style="border: 1px solid #D6D6D6; border-radius: 6px; padding: 8px 10px"><b>System · 2 Jan</b> · Booking confirmation (rule-based)</div>
+<div style="border: 1px solid #D6D6D6; border-radius: 6px; padding: 8px 10px; background: #F4F4F4"><b>Maya · 09:58</b> · "Hi, could I have captions during the panel? Thanks."</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="radiogroup" aria-label="Reply mode"><label class="tag" style="display: flex; gap: 6px; align-items: center; padding: 6px 10px"><input type="radio" name="md" style="width: 18px; min-height: 18px"> Manual</label><label class="tag" style="display: flex; gap: 6px; align-items: center; padding: 6px 10px; font-weight: 700"><input type="radio" name="md" checked style="width: 18px; min-height: 18px"> AI-assisted</label><label class="tag" style="display: flex; gap: 6px; align-items: center; padding: 6px 10px; color: #5E5E5E"><input type="radio" name="md" disabled style="width: 18px; min-height: 18px"> Rule-based (not for replies)</label></div>
+<div class="ai" style="display: flex; flex-direction: column; gap: 6px; background: #FFF"><div style="display: flex; justify-content: space-between; gap: 8px"><label for="rp">Reply</label><span class="tag tagai">AI draft · edit before sending</span></div><textarea id="rp" rows="4">Hi Maya, yes, of course. Captions will be on in Google Meet for your panel on Tue 6 Jan at 14:00. If anything else would help, just reply here.</textarea><span class="muted" style="font-size: 13px">Draft uses: interview details, adjustment request. It doesn't promise anything the panel hasn't set up: "Confirm captions with Jordan" was added as a task.</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="#" class="btn btnp">Send</a><a href="#" class="btn">Schedule</a><a href="#" class="btn">Use template</a></div>
+</section>
+</div>
+<div class="box" style="background: #F4F4F4; font-size: 13px; line-height: 18px"><b>Modes</b> (from the brief): Manual = you write; AI-assisted = AI drafts, you send; Rule-based = allowed message types only (receipts, confirmations), set in Automations. <b>States.</b> Mailbox not connected: sends from the RecruitAI address, labelled. Bounce: "Not delivered. Check the address in the ATS." Empty inbox: "No replies waiting."</div>
+</main>
+<div class="fn"><b>CM Communication centre</b>: inbox, AI drafts, templates, history per candidate, scheduled sends. Every message to a candidate is sent by a person or by an allowed rule; both are logged.</div>
+</div>
+</div>
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Sitemap and navigation · RecruitAI wireframes</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#1F1F1F}a:hover{color:#000}
+.box{border:1px solid #BDBDBD;border-radius:8px;background:#FFF;padding:16px}
+.ai{border:2px dashed #6B6B6B;border-radius:8px;background:#F7F7F7;padding:12px}
+.tag{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px solid #8A8A8A;border-radius:999px;color:#333;background:#FFF;white-space:nowrap}
+.tagai{border-style:dashed;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #5C5C5C;border-radius:6px;background:#FFF;color:#1F1F1F;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btnp{background:#2B2B2B;color:#FFF;border-color:#2B2B2B}
+.lab{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E}
+.muted{color:#5E5E5E}
+.ph{background:#E3E3E3;border-radius:4px}
+.demo{display:inline-block;font-size:12px;line-height:16px;padding:2px 8px;border:1px dashed #5E5E5E;background:#FFF;border-radius:4px;font-weight:600;color:#333}
+.fn{border-top:1px dashed #9A9A9A;background:#FAFAFA;padding:14px 24px;font-size:13px;line-height:18px;color:#3A3A3A}
+input,select,textarea{font:inherit;color:#1F1F1F;border:1px solid #8A8A8A;border-radius:6px;padding:10px 12px;background:#FFF;min-height:44px;width:100%}
+label{font-weight:600;font-size:13px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t td,.t th{border-bottom:1px solid #D6D6D6;padding:10px 12px;text-align:left;vertical-align:top}
+.t th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5E5E5E;background:#F4F4F4;font-weight:600}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.sb a{display:flex;align-items:center;min-height:36px;padding:0 10px;border-radius:6px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div style="width: 1600px; height: 1700px; overflow: hidden; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; font-size: 14px; line-height: 20px; display: flex; flex-direction: column">
+<main style="flex: 1 1 auto; padding: 40px 48px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 640px; display: flex; flex-direction: column; gap: 6px">
+<div class="lab">RecruitAI full product · low-fi wireframes · all modules</div>
+<h1 style="margin: 0; font-size: 34px; line-height: 40px">Sitemap and navigation: where every screen lives</h1>
+<p style="margin: 0; max-width: 880px" class="muted">Built from 05_PRODUCT_ARCHITECTURE.md. MVP mode decided: connected to an ATS first, so jobs and candidates sync from the ATS. Every section below links to its board. Interview analysis screens (upload to debrief) live in the earlier interview evidence file and are linked, not redrawn.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tag">Drawn in this file</span><span class="tag tagai">AI-made content (dashed)</span><span class="demo">Demo data</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px">
+<section class="box" style="display: flex; flex-direction: column; gap: 6px">
+<div class="lab">1 · Public website</div>
+<a href="P01Home.html"><b>P1 Homepage</b></a>
+<a href="P00Pages.html"><b>P2 Product overview</b></a><a href="P00Pages.html"><b>P3 Features</b></a><a href="P00Pages.html"><b>P4 Solutions</b></a><a href="P05Pricing.html"><b>P5 Pricing [prices to be set]</b></a><a href="P00Pages.html"><b>P6 About · P7 Contact</b></a><a href="P00Pages.html"><b>P8 Help · P9 Security</b></a><a href="P00Pages.html"><b>P10 Terms, privacy, AI use</b></a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 6px">
+<div class="lab">2 · Authentication</div>
+<a href="A01SignUp.html"><b>A1 Sign up</b></a>
+<a href="A00States.html"><b>A2 Check your email</b></a>
+<a href="A00States.html"><b>A3 Verify link result</b></a>
+<a href="A04LogIn.html"><b>A4 Log in</b></a>
+<a href="A00States.html"><b>A5 Forgot password</b></a>
+<a href="A00States.html"><b>A6 Reset password</b></a>
+<a href="A00States.html"><b>A7 Accept invitation</b></a>
+<a href="A00States.html"><b>A8 Session expired</b></a>
+<a href="A00States.html"><b>A9 Logged out</b></a>
+<a href="A00States.html"><b>A10 Errors</b></a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 6px">
+<div class="lab">3 · Onboarding (17 steps)</div>
+<a href="O00Steps.html"><b>O1 Welcome</b></a>
+<a href="O02Org.html"><b>O2 Organisation (stepper)</b></a>
+<a href="O00Steps.html"><b>O3 to O9 Company to permissions</b></a>
+<a href="O10Ats.html"><b>O10 ATS connection</b></a>
+<a href="O00Steps.html"><b>O11 to O13 Calendar, email, hiring</b></a>
+<a href="O14Ai.html"><b>O14 AI and automation</b></a>
+<a href="O00Steps.html"><b>O15 Recording policy</b></a>
+<a href="O16Summary.html"><b>O16 Summary</b></a>
+<a href="O00Steps.html"><b>O17 Enter the app</b></a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 6px">
+<div class="lab">4 · Application (/app)</div>
+<a href="D01Recruiter.html"><b>Overview: recruiter (D1)</b></a>
+<a href="D03Interviewer.html"><b>Overview: interviewer (D3)</b></a>
+<a href="G00Shell.html"><b>Shell: search, create, alerts, menus</b></a>
+<a href="D02Manager.html"><b>Overview: manager (D2), admin (D4)</b></a><a href="T01Tasks.html"><b>My Tasks</b></a> <a href="AP01Approvals.html"><b>Approvals</b></a><a href="H01Hiring.html"><b>Hiring</b></a><a href="J01Jobs.html"><b>Jobs: list, create, detail</b></a><a href="C01Candidates.html"><b>Candidates: review, profile, pipeline</b></a><a href="TP01Pool.html"><b>Talent Pool</b></a><a href="I01Interviews.html"><b>Interviews: week, schedule, detail</b></a><a href="AS01Assessments.html"><b>Assessments</b></a><a href="AU01Automations.html"><b>Automations: centre, builder</b></a><a href="CM01Comms.html"><b>Communications</b></a><a href="AN01Analytics.html"><b>Analytics</b></a><a href="TM01Team.html"><b>Team</b></a> <a href="IN01Integrations.html"><b>Integrations</b></a><a href="ST01Roles.html"><b>Settings: roles, AI and privacy, audit</b></a>
+</section>
+<section class="box" style="display: flex; flex-direction: column; gap: 6px">
+<div class="lab">5 · Candidate portal</div>
+<a href="CP00Access.html"><b>Sign-in by email link</b></a><a href="CP01Status.html"><b>Applications and status</b></a><a href="CP02Book.html"><b>Book, recording choice, adjustments</b></a><a href="CP03Messages.html"><b>Messages and assessments</b></a><a href="CP04Data.html"><b>My data, human review, withdraw</b></a>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<section style="flex: 1 1 760px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Sidebar by role (fewer items for occasional users)</h2>
+<div style="overflow-x: auto; border: 1px solid #BDBDBD; border-radius: 8px">
+<table class="t" style="min-width: 720px">
+<thead><tr><th scope="col" style="width: 28%">Group · items</th><th scope="col" style="width: 12%">Admin / HR</th><th scope="col" style="width: 12%">Recruiter</th><th scope="col" style="width: 12%">Coordinator</th><th scope="col" style="width: 12%">Hiring mgr</th><th scope="col" style="width: 12%">Interviewer</th><th scope="col" style="width: 12%">Exec</th></tr></thead>
+<tbody>
+<tr><th scope="row">Work: Overview, My Tasks, Approvals</th><td>All</td><td>All</td><td>All</td><td>All</td><td>All</td><td>Overview</td></tr>
+<tr><th scope="row">Hiring, Jobs</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>Yes</td></tr>
+<tr><th scope="row">Candidates</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Talent Pool</th><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Interviews, Assessments</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td></tr>
+<tr><th scope="row">Automations</th><td>Yes</td><td>Yes</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Communications</th><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Analytics</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>Yes</td></tr>
+<tr><th scope="row">Team</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Integrations</th><td>Yes</td><td>Yes</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><th scope="row">Settings</th><td>Full</td><td>Personal</td><td>Personal</td><td>Personal</td><td>Personal</td><td>Personal</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 20px">Build order (each module's flows tested before the next)</h2>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px">
+<li>Shell, sign-in, onboarding, dashboards</li>
+<li>ATS sync, jobs and intake (criteria approval)</li>
+<li>Candidates and evidence review (no scores)</li>
+<li>Shortlist and hiring manager approvals</li>
+<li>Candidate portal and messages with approval</li>
+<li>Interviews and scheduling</li>
+<li>Recording analysis (audio only, consent first)</li>
+<li>Automations and communications centre</li>
+<li>Analytics, team, settings, audit log</li>
+</ol>
+<div class="box" style="background: #F4F4F4; font-size: 13px; line-height: 18px"><b>Rules on every board:</b> no overall candidate score, no auto-reject, AI content dashed and labelled, numbers marked Demo data, integrations say Not connected until they are, prototype sign-in labelled as not secure.</div>
+</section>
+</div>
+</main>
+<footer class="fn"><b>Source:</b> 05_PRODUCT_ARCHITECTURE.md sections 1, 2, 4 and 5. Hiring = business need and plan; Jobs = job record (pending PO approval, D2). Interview boards from the earlier file are reused, not redrawn.</footer>
+
+</div>
+<a href="../#wireframes" class="rx-back" aria-label="Back to the RecruitAI case study">&larr; Case study</a><style>.rx-back{position:fixed;right:16px;bottom:16px;z-index:99;background:#1C1B33;color:#fff!important;font:600 13px/1 Inter,system-ui,sans-serif;padding:11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 20px rgba(28,27,51,.25)}.rx-back:hover{background:#2457D6}</style>
+<script>if(self!==top)document.querySelector(".rx-back")?.remove()</script>
+</body>
+</html>
