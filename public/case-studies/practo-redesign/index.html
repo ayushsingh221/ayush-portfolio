@@ -151,6 +151,52 @@ section+section{border-top:1px solid var(--line)}
 .proto{margin-top:36px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--soft);box-shadow:0 40px 80px -40px rgba(41,36,28,.5)}
 .proto iframe{display:block;width:100%;height:900px;border:0}
 @media(max-width:860px){.proto iframe{height:780px}}
+/* User journey */
+.jwrap{margin-top:44px;overflow-x:auto;padding-bottom:6px}
+.jm{display:grid;grid-template-columns:150px repeat(5,minmax(170px,1fr));min-width:1000px;border-top:1px solid var(--line)}
+.jm>div{padding:16px 14px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+.jm .rl{font:600 12px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-left:0}
+.jm .ph{padding-top:20px}
+.jm .ph b{display:block;font-size:19px;letter-spacing:-.02em}
+.jm .ph small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.jm .ph i{font-style:normal;display:inline-block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.jm q{quotes:none;font-style:italic;color:var(--mute)}
+.jm .thk{font-weight:600}
+.jm .pain{color:var(--red)}
+.jm .fix{background:var(--mint);border-radius:0}
+.jm .fix small{display:block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--teal)}
+.jm .emo{grid-column:2/-1;padding:14px 0}
+.jm .scale{display:flex;flex-direction:column;justify-content:space-between;height:118px;margin-top:10px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:500}
+.jm .emo svg{display:block;width:100%;height:150px;overflow:visible}
+.jm .emo circle{vector-effect:non-scaling-stroke}
+.jkey{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font-size:14px;color:var(--mute)}
+.jkey span{display:inline-flex;align-items:center;gap:8px}
+.jkey i{width:22px;height:0;border-top:3px solid var(--hot);display:inline-block}
+.jkey i.u{border-color:var(--teal);border-top-style:dashed}
+/* User flow */
+.lane{margin-top:44px}
+.lane h3{display:flex;align-items:baseline;gap:12px}
+.lane h3 small{font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0}
+.track{display:flex;flex-wrap:wrap;align-items:center;row-gap:22px;padding:18px 0 10px}
+.fn{flex:none;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;line-height:1.3;max-width:190px}
+.fn small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:2px}
+.fn s,.fn u{text-decoration:none}
+.fn .no{display:inline-block;font-size:11px;font-weight:700;color:var(--teal);background:var(--mint);border-radius:99px;padding:1px 7px;margin-bottom:5px}
+.fn.st{background:var(--ink);color:var(--bg);border-color:var(--ink)}.fn.st small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.fn.pk{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.fn.bad{border-color:var(--hot)}.fn.bad .no{background:var(--hot);color:#fff}
+.fa{flex:none;width:34px;height:2px;background:var(--line-2,var(--mute));position:relative;opacity:.7}
+.fa:after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--mute);border-right:0}
+.fork{flex:none;display:grid;gap:10px;padding:12px;border:1px dashed var(--mute);border-radius:18px;position:relative}
+.fork>em{position:absolute;top:-10px;left:14px;background:var(--bg);padding:0 6px;font:600 12px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.tint .fork>em{background:var(--soft)}
+.br{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
+.br>b{flex:none;font-size:12.5px;font-weight:600;color:var(--mute);width:92px;line-height:1.25;padding-right:8px}
+@media(max-width:600px){.track,.br{flex-direction:column;align-items:flex-start;row-gap:0}.fork{width:100%;margin:8px 0}.br>b{width:100%;padding:6px 0 4px}.fn{max-width:100%}.fa{width:2px;height:20px;margin-left:22px}.fa:after{right:auto;top:auto;left:-4px;bottom:-1px;border:5px solid transparent;border-top:7px solid var(--mute);border-bottom:0}}
+.fkey{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:14px;color:var(--mute)}
+.fkey span{display:inline-flex;align-items:center;gap:8px}
+.fkey i{width:22px;height:16px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+.fkey i.pk{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}.fkey i.bad{border-color:var(--hot)}.fkey i.fk{border:1px dashed var(--mute)}
 .tryrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .tryrow div{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:99px;padding:8px 16px 8px 8px;font-size:15px;font-weight:600}
 .tryrow .ib{width:36px;height:36px;border-radius:99px}.tryrow .ib .ic{width:18px;height:18px}
@@ -180,7 +226,7 @@ footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0}footer a{col
 
 <nav><div class="w"><a class="home" href="/#work" aria-label="Back to all projects">&larr; Portfolio</a><b>Practo, redesigned</b>
 <div class="scroll">
-<a href="#story">Story</a><a href="#digging">Research</a><a href="#problem">Problem</a><a href="#promises">Idea</a><a href="#try">Try it</a><a href="#numbers">Numbers</a><a href="#stakeholders">Who wins</a><a href="#app">Screens</a><a href="#proof">Next</a>
+<a href="#story">Story</a><a href="#digging">Research</a><a href="#journey">Journey</a><a href="#problem">Problem</a><a href="#promises">Idea</a><a href="#flow">Flow</a><a href="#try">Try it</a><a href="#numbers">Numbers</a><a href="#stakeholders">Who wins</a><a href="#app">Screens</a><a href="#proof">Next</a>
 </div><button class="tt" type="button" id="tt" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div></nav>
 
 <header>
@@ -227,6 +273,25 @@ footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0}footer a{col
 <div class="heatkey">Little evidence<span></span>Strong evidence</div>
 </div></section>
 
+<section id="journey"><div class="w">
+<span class="ch">User journey</span>
+<h2>Priya's booking, <em>step by step</em></h2>
+<p class="sub">The same illustrative patient, mapped across five phases. What she does and feels comes from the reviews above.</p>
+<div class="jwrap" tabindex="0" role="region" aria-label="User journey map, scroll sideways on small screens"><div class="jm">
+<div class="rl"></div><div class="ph"><i>01</i><b>Discover</b><small>Notice symptoms · pick a specialty</small></div><div class="ph"><i>02</i><b>Choose</b><small>Find doctors · compare</small></div><div class="ph"><i>03</i><b>Book</b><small>Book and pay · wait to confirm</small></div><div class="ph"><i>04</i><b>Visit</b><small>The visit</small></div><div class="ph"><i>05</i><b>After</b><small>Ask for help · follow up</small></div>
+<div class="rl">Doing</div><div class="">Has a skin problem and opens the app.</div><div class="">Opens profile after profile to compare.</div><div class="">Picks 5:30 PM and pays.</div><div class="">Leaves work early. Arrives on time. No doctor.</div><div class="">Asks for a refund.</div>
+<div class="rl">Thinking</div><div class="thk">"Which kind of doctor do I even need?"</div><div class="thk">"94% recommended, out of who?"</div><div class="thk">"What if I have to cancel?"</div><div class="thk"><q>"the doctor does not come there at all"</q></div><div class="thk"><q>"the same generic responses"</q></div>
+<div class="rl">Feeling<span class="scale"><span>Calm</span><span>Angry</span></span></div><div class="emo"><svg viewBox="0 0 500 150" preserveAspectRatio="none" role="img" aria-label="Emotion curve. Today, Priya's mood falls through booking and hits its lowest at the visit and while asking for help. The redesign aims to keep it steady, with a smaller dip when the doctor runs late.">
+<line x1="0" x2="500" y1="80" y2="80" stroke="currentColor" opacity=".12"/>
+<path d="M50 38 L150 52 L250 78 L350 128 L450 112" fill="none" stroke="var(--hot)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="50" cy="38" r="5" fill="var(--hot)"/><circle cx="150" cy="52" r="5" fill="var(--hot)"/><circle cx="250" cy="78" r="5" fill="var(--hot)"/><circle cx="350" cy="128" r="5" fill="var(--hot)"/><circle cx="450" cy="112" r="5" fill="var(--hot)"/>
+<path d="M50 34 L150 30 L250 36 L350 58 L450 40" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/><circle cx="50" cy="34" r="5" fill="var(--teal)"/><circle cx="150" cy="30" r="5" fill="var(--teal)"/><circle cx="250" cy="36" r="5" fill="var(--teal)"/><circle cx="350" cy="58" r="5" fill="var(--teal)"/><circle cx="450" cy="40" r="5" fill="var(--teal)"/>
+</svg></div>
+<div class="rl">Pain today</div><div class="pain">Specialty names assume she already knows.</div><div class="pain">No sign of who is on time. Five profile opens to compare five doctors' times.</div><div class="pain">Refund rules sit on a separate policy page.</div><div class="pain">She finds out at the clinic, then waits with no update.</div><div class="pain">Copy-paste support. Next time she asks a friend instead.</div>
+<div class="rl">Redesign</div><div class="fix">Describe it in her own words; the helper suggests a specialty, never a diagnosis.<small>Screens 08, 10</small></div><div class="fix">Next real open time on every card. On-time record up front on the profile.<small>Screens 11, 13, 14</small></div><div class="fix">Fee and cancel rule right above Confirm. A visit pass with live status.<small>Screens 15, 17</small></div><div class="fix">Warned early, with four real choices: wait, new time, another doctor, or cancel free.<small>Screens 19, 23, 24</small></div><div class="fix">Refund starts on its own, tracked step by step. Her rating feeds the on-time record.<small>Screens 21, 25</small></div>
+</div></div>
+<div class="jkey"><span><i></i>Today, from review evidence</span><span><i class="u"></i>What the redesign aims for (not yet tested)</span></div>
+</div></section>
+
 <section id="problem" class="dark"><div class="w">
 <span class="ch">The real problem</span>
 <h2>So I changed my <em>own brief</em></h2>
@@ -243,6 +308,14 @@ footer{background:var(--deep);color:var(--on-dark-2);padding:64px 0}footer a{col
 <span class="ch">The idea</span>
 <h2>Four <em>promises</em>, built into the app</h2>
 <div id="proms"></div>
+</div></section>
+
+<section id="flow"><div class="w">
+<span class="ch">User flow</span>
+<h2>How the redesigned app <em>fits together</em></h2>
+<p class="sub">Every path in the prototype, from first open to a refund. The numbers match the screens further down.</p>
+<div class="lane"><h3>Get in <small>First open, about a minute</small></h3><div class="track" role="group" aria-label="Get in flow"><div class="fn st"><div>Open the app</div></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">01–03</span><div>Onboarding</div><small>Trust, real open times, clinic or video</small></div><i class="fa" aria-hidden="true"></i><div class="fork"><em>Start</em><div class="br"><b>Sign in</b><div class="fn "><span class="no">04</span><div>Phone or email</div><small>One door in</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">05</span><div>6-digit code</div><small>Resend timer</small></div></div><div class="br"><b>Just look</b><div class="fn "><div>Browse as guest</div><small>Sign in later, at Confirm</small></div></div></div><i class="fa" aria-hidden="true"></i><div class="fork"><em>First time?</em><div class="br"><b>New</b><div class="fn "><span class="no">06</span><div>About you</div><small>Name, birth date</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">07</span><div>Who you book for</div><small>Add family</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">08</span><div>Meet the helper</div><small>What AI can and can't do</small></div></div><div class="br"><b>Returning</b><div class="fn "><div>Straight in</div></div></div></div><i class="fa" aria-hidden="true"></i><div class="fn st"><span class="no">09</span><div>Home</div><small>Next visit first</small></div></div></div><div class="lane"><h3>Find and book <small>Three taps from list to booked</small></h3><div class="track" role="group" aria-label="Find and book flow"><div class="fn st"><span class="no">09</span><div>Home</div></div><i class="fa" aria-hidden="true"></i><div class="fork"><em>How to find</em><div class="br"><b>Not sure</b><div class="fn "><span class="no">10</span><div>Describe it</div><small>Own words or voice</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><div>Suggested specialty</div><small>Or "I'll choose myself"</small></div></div><div class="br"><b>I know</b><div class="fn "><div>Pick a specialty</div><small>Or search</small></div></div></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">11</span><div>Doctor list</div><small>Next real time on every card</small></div><i class="fa" aria-hidden="true"></i><div class="fn pk"><span class="no">13–14</span><div>Profile</div><small>On-time record, full reviews</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><div>Pick a time</div><small>Taken times crossed out</small></div><i class="fa" aria-hidden="true"></i><div class="fn pk"><span class="no">15</span><div>Confirm</div><small>Fee and cancel rule in writing</small></div><i class="fa" aria-hidden="true"></i><div class="fork"><em>Signed in?</em><div class="br"><b>Yes</b><div class="fn "><div>Go ahead</div></div></div><div class="br"><b>Guest</b><div class="fn "><span class="no">16</span><div>Sign in only now</div><small>Slot held 10 min</small></div></div></div><i class="fa" aria-hidden="true"></i><div class="fn st"><span class="no">17</span><div>Booked</div><small>Visit pass, live status</small></div></div></div><div class="lane"><h3>Around the visit <small>The bad day is designed too</small></h3><div class="track" role="group" aria-label="Around the visit flow"><div class="fn st"><span class="no">17</span><div>Visit pass</div></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">18–19</span><div>Visit status</div><small>Tracked like a delivery</small></div><i class="fa" aria-hidden="true"></i><div class="fork"><em>What happens</em><div class="br"><b>On time</b><div class="fn "><div>The visit</div></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">25</span><div>Rate the visit</div><small>Feeds the on-time record</small></div></div><div class="br"><b>Doctor late</b><div class="fn bad"><span class="no">23</span><div>Running late</div></div><i class="fa" aria-hidden="true"></i><div class="fn pk"><div>Wait · new time · other doctor · cancel free</div></div></div><div class="br"><b>Plans change</b><div class="fn "><span class="no">22</span><div>Reschedule</div><small>Same doctor, no fee</small></div><i class="fa" aria-hidden="true"></i><div class="fn "><span class="no">20</span><div>Cancel</div><small>Charge shown first</small></div></div><div class="br"><b>Video no-show</b><div class="fn bad"><span class="no">24</span><div>Waiting room</div><small>Doctor late?</small></div><i class="fa" aria-hidden="true"></i><div class="fn pk"><div>Leave, full refund</div><small>One tap</small></div></div></div><i class="fa" aria-hidden="true"></i><div class="fn st"><span class="no">21</span><div>Refund tracker</div><small>When money is owed</small></div></div></div>
+<div class="fkey"><span><i class="pk"></i>A promise is kept here</span><span><i class="bad"></i>Something went wrong</span><span><i class="fk"></i>Choice or branch</span></div>
 </div></section>
 
 <section id="try" class="tint"><div class="w">
