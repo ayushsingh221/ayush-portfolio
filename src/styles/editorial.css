@@ -89,6 +89,10 @@
   transition:background-color var(--t-base),color var(--t-base),border-color var(--t-base),transform var(--t-slow) var(--ease-out)}
 .project-card-link:hover .project-arrow{background:var(--text);border-color:var(--text);color:var(--bg);transform:rotate(45deg)}
 .project-summary{max-width:520px;margin-top:var(--s-3)}
+.project-soon{flex:none;padding:7px 12px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-strong);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+:root[data-theme="dark"] .project-soon{color:var(--accent)}
+.is-soon .project-card-link{cursor:default}
+.is-soon .project-thumb .product-art{filter:saturate(.85)}
 .project-tags{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:var(--s-4);font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
 .project-tags li+li::before{content:"/";margin-right:14px;color:var(--line-2)}
 

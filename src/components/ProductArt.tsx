@@ -1,10 +1,10 @@
-import { Activity, Aperture, ArrowRight, Bell, Blocks, ChevronDown, ChevronRight, CircleCheck, ClipboardList, Clock, File, FileText, Folder, HeartPulse, Layers3, LayoutDashboard, ListChecks, MapPin, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Video, Wallet } from 'lucide-react'
+import { Activity, Aperture, ArrowRight, Bell, ChevronDown, ChevronRight, CircleCheck, Clock, File, FileText, Folder, HeartPulse, Layers3, LayoutDashboard, ListChecks, MapPin, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Video, Wallet } from 'lucide-react'
 import type { Project, ProjectId } from '../data/projects'
 import type { LucideIcon } from 'lucide-react'
 import './product-art.css'
 
 const brandIcons: Record<ProjectId, LucideIcon> = {
-  'closepilot-ai': Layers3, recruitai: Aperture, mechatech: Blocks, 'practo-redesign': HeartPulse,
+  'closepilot-ai': Layers3, recruitai: Aperture, 'practo-redesign': HeartPulse,
 }
 
 type Data = {
@@ -29,21 +29,11 @@ const screens: Record<Exclude<ProjectId, 'practo-redesign'>, Data> = {
     rows: [['Candidate A','Product Design','Screening'],['Candidate B','Engineering','Shortlist'],['Candidate C','Product Design','Review']],
     detail:'Candidate review',
   },
-  mechatech: {
-    sub: 'Site administration', title: 'Project overview', tabs: ['Overview','Projects','Attendance','Budgets','Approvals'],
-    icons: [LayoutDashboard, Blocks, Users, Wallet, ClipboardList],
-    metrics: [['Active sites','04'],['Open approvals','07'],['Delay alerts','02']],
-    chart: 'Budget allocation', table: 'Site operations',
-    rows: [['North site','Steel procurement','Approval'],['West site','Foundation slab','Delayed'],['South site','Attendance log','Review']],
-    detail:'Portfolio overview',
-  },
 }
 
 function Chart({ kind }: { kind: ProjectId }) {
   if (kind === 'recruitai') return <div className="pipeline-chart">{[['Applied','32'],['Shortlist','24'],['Screening','16'],['Interview','06']].map(([name,num],i) =>
     <div key={name}><span>{name}</span><i style={{ width: (64-i*14)+'%' }} /><b>{num}</b></div>)}</div>
-  if (kind === 'mechatech') return <div className="site-bars">{[52,72,62,89,68,81,46,75,84,57,78,64].map((h,i)=>
-    <div key={i}><i style={{height:h+'%'}} /><b style={{height:h*.74+'%'}} /></div>)}</div>
   return <svg className="line-chart" viewBox="0 0 340 76" preserveAspectRatio="none">
     {[12,32,52,72].map(y=><path key={y} d={'M0 '+y+'H340'} stroke="#eeedf3" strokeWidth="1" />)}
     <path d="M0 62C18 63 21 43 40 47S65 64 83 44S102 26 122 32S153 57 173 36S199 8 218 24S244 46 265 23S294 28 311 15S327 16 340 5V76H0Z" fill="#efeafa" />

@@ -3,7 +3,6 @@
   position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;aspect-ratio:1.66;border-radius:9px;background:var(--paper);color:var(--ink);
 }
 .art-recruitai{--paper:#a3cabc;--paper-light:#d1e7dc;--ink:#1b463c;--ui-accent:#2f765c;--ui-tint:#e6f2ec}
-.art-mechatech{--paper:#d4af96;--paper-light:#ebd5c1;--ink:#593b2a;--ui-accent:#ad6438;--ui-tint:#f7eee3}
 .art-practo-redesign{--paper:#a9c4df;--paper-light:#d8e8f3;--ink:#1d4366;--ui-accent:#286da3;--ui-tint:#e7f0f9}
 .art-print{position:absolute;inset:0;background:linear-gradient(130deg,var(--paper-light),var(--paper) 74%);overflow:hidden}
 .product-brand{position:absolute;z-index:2;top:7.5%;left:6%;display:flex;align-items:center;gap:.26em;font-size:4.5cqw;line-height:1;color:var(--ink);letter-spacing:-.065em;font-weight:660}
@@ -15,7 +14,6 @@
 .art-recruitai .outline-b{left:48%;top:-31%}
 .ui-plane{position:absolute;width:86%;left:7.5%;top:26%;transform:perspective(1300px) rotateX(calc(7deg + var(--rx,0deg))) rotateY(calc(-5deg + var(--ry,0deg))) rotateZ(-3deg);transform-origin:center 45%;transition:transform .35s ease-out}
 .art-recruitai .ui-plane{left:8.5%;top:26.5%;transform:perspective(1300px) rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(5deg + var(--ry,0deg))) rotateZ(2.8deg)}
-.art-mechatech .ui-plane{transform:perspective(1300px) rotateX(calc(6deg + var(--rx,0deg))) rotateY(calc(-4deg + var(--ry,0deg))) rotateZ(-2deg)}
 .desktop-ui{display:grid;grid-template-columns:20% 1fr;min-height:35em;font-size:1.32cqw;color:#292c30;background:#fafbfc;border:.48em solid #fafbfc;border-radius:1.13em;box-shadow:0 2.2em 4em -1.4em #28203552,0 .6em .9em -.45em #22192b32;line-height:1.25;text-align:left;letter-spacing:-.015em}
 .desktop-ui svg{width:1.1em;height:1.1em;stroke-width:1.8;flex:none}
 .mock-sidebar{position:relative;min-width:0;border:1px solid #e8e8ed;border-radius:.63em 0 0 .63em;background:#f7f7fa;padding:1.35em .7em}

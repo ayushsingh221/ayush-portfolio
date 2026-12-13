@@ -1,9 +1,11 @@
 import { profile } from './profile'
 
-export type ProjectId = 'closepilot-ai' | 'recruitai' | 'mechatech' | 'practo-redesign'
+export type ProjectId = 'closepilot-ai' | 'recruitai' | 'practo-redesign'
 export type Project = {
   id: ProjectId
   behanceUrl?: string
+  /** Shown on the Work grid with a "Coming soon" badge; the card does not open a case study. */
+  comingSoon?: boolean
   /** A standalone case-study page (served from /public). When set, cards link here instead of the built-in template. */
   caseStudyUrl?: string
   prototypeUrl?: string
@@ -48,6 +50,7 @@ export const projects: Project[] = [
   {
     id: 'closepilot-ai', number: '01', name: 'ClosePilot AI', brand: 'ClosePilot',
     category: 'AI-powered finance operations SaaS', tags: ['Finance SaaS', 'AI workflows'],
+    comingSoon: true,
     overview: 'An AI-powered platform that helps finance teams identify, prioritize, and resolve month-end closing issues.',
     problem: 'A missing invoice can hold up a close. When exceptions sit in different queues, the team has to work out what is blocking the books, who owns it, and what evidence will clear it.',
     users: ['Finance operations teams', 'Accountants', 'Close managers'],
@@ -82,25 +85,7 @@ export const projects: Project[] = [
     researchEvidence: null, verifiedLearning: null,
   },
   {
-    id: 'mechatech', number: '03', name: 'Mechatech Smart Dashboard', brand: 'Mechatech',
-    category: 'Enterprise SaaS dashboard', tags: ['Enterprise SaaS', 'Operations'],
-    overview: 'A construction management dashboard for monitoring project progress, budgets, attendance, approvals, and delays.',
-    problem: 'A site administrator needs to handle daily exceptions. A super admin needs to understand exposure across sites without losing the detail behind a budget or schedule alert.',
-    users: ['Site administrators', 'Super admins', 'Project managers'],
-    painPoints: ['Budget and schedule exceptions are hard to compare', 'Attendance and approval requests compete for attention', 'Portfolio totals can hide site-specific delays'],
-    researchQuestion: 'Which alerts belong at the site level, and which require a cross-project decision?',
-    strategy: 'Keep a shared visual language across two levels of detail. Surface action queues at the site level and comparable budget and progress signals at the portfolio level.',
-    flow: ['Scan portfolio', 'Select a site', 'Inspect variance', 'Review approval'],
-    decisions: [
-      { title: 'Match the view to the decision', description: 'The admin view centers on a single site. The super admin view groups the same signals across projects.' },
-      { title: 'Make exceptions explicit', description: 'Each alert identifies the affected workstream, its status, and the approval that follows.' },
-    ],
-    screens: ['Admin dashboard', 'Super admin'],
-    nextQuestion: 'Can an administrator follow a budget variance from the overview to its pending approval?',
-    researchEvidence: null, verifiedLearning: null,
-  },
-  {
-    id: 'practo-redesign', number: '04', name: 'Practo Redesign', brand: 'Practo',
+    id: 'practo-redesign', number: '03', name: 'Practo Redesign', brand: 'Practo',
     category: 'Healthcare product design', tags: ['Healthcare', 'Mobile UX'],
     overview: 'An independent UX redesign exploration focused on healthcare discovery and appointment booking.',
     problem: 'Choosing care and finding a suitable appointment are linked decisions. Patients need to compare specialty, location, and availability before committing to a visit.',
@@ -126,4 +111,5 @@ export const projects: Project[] = [
 
 export const getProject = (id: string) => projects.find(project => project.id === id)
 export const projectBehanceUrl = (project: Project) => project.behanceUrl ?? profile.behance
+export const caseStudyProjects = projects.filter(p => !p.comingSoon)
 export const caseStudyHref = (project: Project) => project.caseStudyUrl ?? '#/work/' + project.id
