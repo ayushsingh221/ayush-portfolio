@@ -44,7 +44,7 @@ export function Contact() {
   return <section id="contact" className="section contact" data-nav-section aria-labelledby="contact-title">
     <div className="container">
       <Reveal className="contact-hero">
-        <p className="mono-label section-label"><ScrambleText text="(05) — CONTACT" /></p>
+        <p className="mono-label section-label"><ScrambleText text="(05) — CONTACT // FINAL BUZZER" /></p>
         <h2 id="contact-title" className="closing-title"><span>Good products</span><span>start with a</span><span><em>good</em> conversation.</span></h2>
         <p className="lead">Whether it’s a role, a project or a question about my work, I’d be glad to hear from you.</p>
         <div className="hero-actions">
@@ -95,7 +95,7 @@ export function Footer() {
       </nav>
       <LocalTime className="footer-time" />
       <div className="footer-end">
-        <span className="footer-brand"><BrandMark /> ©{new Date().getFullYear()} {profile.name}</span>
+        <span className="footer-brand"><BrandMark /> ©{new Date().getFullYear()} {profile.name} · Directed, designed &amp; built in {profile.location.split(",")[0]}</span>
         <a href="#top" className="link-quiet">Back to top <ArrowUp size={14} /></a>
       </div>
     </div>

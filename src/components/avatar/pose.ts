@@ -1,4 +1,9 @@
-import { MathUtils } from 'three'
+// Local copies of three's MathUtils helpers, so importing this file does not pull three into the first load.
+const MathUtils = {
+  clamp: (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v)),
+  lerp: (a: number, b: number, t: number) => (1 - t) * a + t * b,
+  smoothstep: (x: number, lo: number, hi: number) => { if (x <= lo) return 0; if (x >= hi) return 1; x = (x - lo) / (hi - lo); return x * x * (3 - 2 * x) },
+}
 
 /** Everything the page tells the avatar. Mutated in place (no re-renders). */
 export type AvatarInput = {

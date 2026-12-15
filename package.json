@@ -10,10 +10,10 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/instrument-serif": "^5.2.0",
     "@react-three/fiber": "^9.3.0",
     "framer-motion": "^12.23.0",
-    "gsap": "^3.13.0",
     "lucide-react": "^0.548.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",

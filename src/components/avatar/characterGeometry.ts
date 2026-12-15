@@ -44,10 +44,11 @@ function smoothed(g: BufferGeometry) {
   return m
 }
 
-/** The head, with cheek blush baked into vertex colours. */
-export function headGeometry(skin: string, blush: string) {
+/** The head, with cheek blush and an optional light stubble shadow (jaw, chin, upper lip) baked into vertex colours. */
+export function headGeometry(skin: string, blush: string, stubble?: string) {
   const g = new SphereGeometry(1, 128, 96)
   const p = g.attributes.position, v = new Vector3(), c = new Color(), base = new Color(skin), warm = new Color(blush)
+  const beard = stubble ? new Color(stubble) : null
   const col = new Float32Array(p.count * 3)
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i)
@@ -55,6 +56,13 @@ export function headGeometry(skin: string, blush: string) {
     p.setXYZ(i, v.x, v.y, v.z)
     const b = Math.max(0, z) * Math.exp(-((Math.abs(x) - .56) ** 2 + (y + .3) ** 2) / .03)
     c.copy(base).lerp(warm, Math.min(1, b * .8))
+    if (beard) {
+      // Jaw and chin below the mouth, fading out up the cheeks and towards the back of the head.
+      const jaw = MathUtils.smoothstep(-y, .34, .56) * MathUtils.smoothstep(z, -.35, .15)
+      // A soft moustache band on the upper lip.
+      const lip = Math.exp(-((y + .385) ** 2) / .0016) * MathUtils.smoothstep(.24 - Math.abs(x), 0, .1) * MathUtils.smoothstep(z, .5, .8)
+      c.lerp(beard, Math.min(1, Math.max(jaw, lip)) * .62)
+    }
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b
   }
   g.setAttribute('color', new Float32BufferAttribute(col, 3))
@@ -153,16 +161,6 @@ export function hairGeometry() {
 }
 
 /** Freckles scattered over both cheeks and the nose bridge. */
-export function frecklesGeometry() {
-  const rand = rng(11), dot = new SphereGeometry(1, 8, 6), parts: BufferGeometry[] = []
-  for (const side of [-1, 1]) for (let i = 0; i < 10; i++) {
-    const x = side * (.22 + rand() * .2), y = -.14 - rand() * .14, s = .007 + rand() * .006
-    parts.push(dot.clone().scale(s, s, s * .4).translate(x, y, faceZ(x, y) + .001))
-  }
-  const g = mergeGeometries(parts)
-  parts.forEach(p => p.dispose()); dot.dispose()
-  return g
-}
 
 /** Painted iris for a sphere whose +y pole faces forward (equirectangular: row 0 = pupil centre). */
 export function eyeTexture() {
@@ -179,7 +177,7 @@ export function eyeTexture() {
       if (v < PUPIL) c = [10, 7, 6]
       else if (v < IRIS) {
         const t = (v - PUPIL) / (IRIS - PUPIL)
-        c = t < .55 ? mix([62, 24, 9], [184, 86, 30], t / .55) : mix([184, 86, 30], [70, 26, 10], ((t - .55) / .45) ** 1.6)
+        c = t < .55 ? mix([34, 16, 8], [104, 56, 26], t / .55) : mix([104, 56, 26], [40, 18, 8], ((t - .55) / .45) ** 1.6)
         const fibre = .86 + .14 * Math.sin(u * Math.PI * 2 * 46 + Math.sin(u * Math.PI * 2 * 9) * 2.5) * Math.sin(u * Math.PI * 2 * 13)
         c = c.map(k => k * fibre)
         if (t > .9) c = mix(c, [30, 12, 6], (t - .9) / .1)

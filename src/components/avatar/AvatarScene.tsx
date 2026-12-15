@@ -69,7 +69,7 @@ export default function AvatarScene({ input, theme, active, onReady, onLost }: P
       shadow-camera-left={-2.5} shadow-camera-right={2.5} shadow-camera-top={2.5} shadow-camera-bottom={-3} shadow-camera-near={1} shadow-camera-far={16} />
     <directionalLight position={[-4, 1.5, 2.5]} intensity={.45} color="#E9EEF5" />
     {/* Soft olive rim from behind — the only accent in the scene */}
-    <directionalLight position={[-2.5, 2.5, -4]} intensity={dark ? 1.6 : 1.0} color={dark ? '#C8D49C' : '#B7C08E'} />
+    <directionalLight position={[-2.5, 2.5, -4]} intensity={dark ? 1.6 : 1.0} color={dark ? '#FF9A5A' : '#E8A070'} />
     <Studio intensity={dark ? .4 : .5} />
     <Suspense fallback={null}>
       <Rig input={input} theme={theme} onReady={onReady} reduced={reduced} />

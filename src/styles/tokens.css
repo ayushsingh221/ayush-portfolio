@@ -1,6 +1,6 @@
 /* ==========================================================================
    Design tokens — Ayush Singh Rathore portfolio
-   Warm, calm, editorial. One restrained accent (olive). Light is the default;
+   Court x Cinema: arena-night dark (default) and hardwood light, basketball orange accent.
    [data-theme="dark"] on <html> swaps only the colour roles.
    Breakpoints (used in media queries; CSS can't read vars there):
      sm 640px · md 900px · lg 1200px
@@ -13,30 +13,31 @@
   color-scheme:light;
 
   /* Colour — backgrounds */
-  --bg:#F6F4EF;            /* primary background: warm paper */
-  --bg-2:#EFECE5;          /* secondary background: alternating bands */
-  --surface:#FBFAF7;       /* cards, panels */
-  --surface-2:#F1EEE7;     /* inset areas inside surfaces */
-  --overlay:rgba(246,244,239,.82);
+  --bg:#F3E6CF;            /* primary background: hardwood maple */
+  --bg-2:#EBDCC0;          /* secondary background: alternating bands */
+  --surface:#FBF4E7;       /* cards, panels */
+  --surface-2:#F0E3CB;     /* inset areas inside surfaces */
+  --overlay:rgba(243,230,207,.84);
 
   /* Colour — text */
-  --text:#1E1D1A;          /* primary text */
-  --text-2:#5D5952;        /* secondary text (≈6.6:1 on --bg) */
-  --text-3:#76716A;        /* captions, meta (≈4.6:1 on --bg) */
+  --text:#1A120B;          /* primary text */
+  --text-2:#57473A;        /* secondary text (≈6.6:1 on --bg) */
+  --text-3:#6E5C4A;        /* captions, meta (≈4.6:1 on --bg) */
 
-  /* Colour — accent (muted olive) */
-  --accent:#5F6B3A;
-  --accent-strong:#4C5630; /* hover / pressed */
-  --accent-soft:#E7E8D8;   /* tinted backgrounds, selected chips */
-  --on-accent:#FBFAF7;
+  /* Colour — accent (basketball orange) + film gold */
+  --accent:#C24E12;
+  --accent-strong:#9E3E0B; /* hover / pressed */
+  --accent-soft:#F2D3B6;   /* tinted backgrounds, selected chips */
+  --on-accent:#FFF7EE;
+  --gold:#8F6200;
 
   /* Colour — lines */
-  --line:#E3DFD6;
-  --line-2:#D3CDC1;
+  --line:#E0CCAB;
+  --line-2:#CCB38E;
 
   /* Interactive states */
-  --hover:rgba(30,29,26,.045);
-  --focus:#5F6B3A;
+  --hover:rgba(26,18,11,.05);
+  --focus:#C24E12;
 
   /* Shadows: soft, warm, low */
   --shadow-sm:0 1px 2px rgba(41,36,28,.05),0 1px 1px rgba(41,36,28,.03);
@@ -80,22 +81,23 @@
 
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#141311;
-  --bg-2:#191816;
-  --surface:#1E1D1A;
-  --surface-2:#252420;
-  --overlay:rgba(20,19,17,.82);
-  --text:#EFECE6;
-  --text-2:#ADA89E;
-  --text-3:#8F8A80;
-  --accent:#B4C07F;
-  --accent-strong:#C9D49C;
-  --accent-soft:#2A2D20;
-  --on-accent:#171812;
-  --line:#2C2A26;
-  --line-2:#3B3934;
+  --bg:#0E0C0A;
+  --bg-2:#15120F;
+  --surface:#1B1713;
+  --surface-2:#241E18;
+  --overlay:rgba(14,12,10,.84);
+  --text:#F6EFE4;
+  --text-2:#BCB1A2;
+  --text-3:#938878;
+  --accent:#FF7A2F;
+  --accent-strong:#FF975A;
+  --accent-soft:#33190A;
+  --on-accent:#170A02;
+  --gold:#F2C14E;
+  --line:#2A231C;
+  --line-2:#3D342A;
   --hover:rgba(239,236,230,.05);
-  --focus:#B4C07F;
+  --focus:#FF7A2F;
   --shadow-sm:0 1px 2px rgba(0,0,0,.3);
   --shadow-md:0 2px 6px rgba(0,0,0,.25),0 14px 34px -14px rgba(0,0,0,.55);
   --shadow-lg:0 4px 10px rgba(0,0,0,.25),0 30px 60px -24px rgba(0,0,0,.7);

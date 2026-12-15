@@ -13,7 +13,7 @@ export function Experience() {
   ]
   return <section id="experience" className="section section-alt" data-nav-section aria-labelledby="experience-title">
     <div className="container">
-      <SectionHeading id="experience-title" index="04" eyebrow="Experience" title={<>Experience <em>&amp;</em> education</>}
+      <SectionHeading id="experience-title" index="04" eyebrow="Experience · The season so far" title={<>Experience <em>&amp;</em> education</>}
         intro={`${profile.experience} of product design experience, built on a ${profile.education}.`}
         aside={<a className="btn btn-secondary" href={profile.resume} target="_blank" rel="noreferrer">View résumé <Download size={16} /></a>} />
       <ol className="index-list">

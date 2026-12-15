@@ -2,13 +2,7 @@
    Loaded after sections.css and overrides parts of it. Breakpoints: 1200 / 900 / 640. */
 
 :root{
-  --paper:#E8E0CF; --paper-edge:#D9CFBA; --paper-ink:#5B5446;
-  --block:#4C5630; --tape:rgba(255,253,245,.62);
   --mono-size:11.5px;
-}
-:root[data-theme="dark"]{
-  --paper:#2B2823; --paper-edge:#3A362F; --paper-ink:#B8B0A0;
-  --block:#3E4527; --tape:rgba(239,236,230,.16);
 }
 
 /* ── Shared ───────────────────────────────────────────────────── */
@@ -40,15 +34,7 @@
 .hero .hero-focus{display:block;margin:0;padding:0;border:0;font:500 var(--mono-size)/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--text-3)}
 .hero-focus i{font-style:normal;margin-inline:6px;color:var(--line-2)}
 
-/* Paper collage behind the avatar: an olive block, a tilted torn-top card, tape and a sparkle. */
 .avatar-backdrop{inset:20% 10% 3% 12%;border-radius:0;background:none}
-.paper-block{position:absolute;inset:6% 8% -2% -6%;background:var(--block);transform:rotate(-7deg);box-shadow:var(--shadow-md)}
-.paper-card{position:absolute;inset:0;background:var(--paper);transform:rotate(3deg);box-shadow:var(--shadow-lg);
-  -webkit-mask:radial-gradient(circle 5px at 50% 0,#0000 98%,#000) 0 0/16px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 0,#0000 98%,#000) 0 0/16px 100% repeat-x}
-.paper-card::after{content:"";position:absolute;inset:14px;border:1px solid var(--paper-edge)}
-.paper-tape{position:absolute;z-index:1;top:-6px;right:14%;width:84px;height:26px;background:var(--tape);transform:rotate(8deg);backdrop-filter:blur(2px);box-shadow:0 1px 2px rgba(0,0,0,.06)}
-.paper-caption{position:absolute;left:24px;right:24px;bottom:22px;font:500 10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-ink)}
-.paper-spark{position:absolute;right:-4%;bottom:10%;width:46px;height:46px;fill:var(--text);transform:rotate(12deg);animation:spark 6s var(--ease) infinite}
 @keyframes spark{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(30deg) scale(.86)}}
 .avatar-canvas{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 97%);mask-image:linear-gradient(to bottom,#000 80%,transparent 97%)}
 .avatar-hint{bottom:-28px}
@@ -165,5 +151,5 @@ a.contact-card:hover{box-shadow:none;border-color:var(--text)}
   .hero-meta{margin-top:var(--s-6)}
 }
 @media (prefers-reduced-motion:reduce){
-  .marquee-track,.paper-spark,.availability .status-dot{animation:none}
+  .marquee-track,.availability .status-dot{animation:none}
 }

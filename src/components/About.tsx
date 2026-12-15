@@ -1,4 +1,4 @@
-import { Code2, Compass, Sparkles } from 'lucide-react'
+import { Clapperboard, Code2, Compass, Dribbble, Sparkles } from 'lucide-react'
 import { Reveal } from './ui/Reveal'
 import { ScrambleText } from './ui/ScrambleText'
 import { profile } from '../data/profile'
@@ -7,6 +7,11 @@ const principles = [
   { icon: Code2, name: 'A foundation in code', copy: 'My B.Tech in Computer Science taught me to follow a system from input to output. I bring that habit to design by mapping the people, decisions, and dependencies behind a screen.' },
   { icon: Compass, name: 'Designing for people', copy: 'I start with how someone does the work today. A conversation, a rough flow, and a prototype help me find the moments where the interface asks too much of them.' },
   { icon: Sparkles, name: 'Exploring AI in products', copy: 'I’m interested in AI that helps people make sense of information. I design for an inspectable suggestion, a clear next step, and room for human judgment.' },
+]
+
+const offClock = [
+  { icon: Dribbble, tag: 'On the court', name: 'I play basketball.', copy: 'Basketball taught me to read the whole floor before making a pass. I read a workflow the same way before I draw a single screen.' },
+  { icon: Clapperboard, tag: 'At the movies', name: 'I love watching films.', copy: 'A good film shows a lot with very little and never loses its audience. I try to make an interface do the same.' },
 ]
 
 const process = [
@@ -35,6 +40,16 @@ export function About() {
           </dl>
         </Reveal>
       </div>
+
+
+      <h3 className="subsection-title"><span className="mono-label">[ OFF THE CLOCK ]</span><span>On the court <em>&amp;</em> at the movies</span></h3>
+      <ul className="off-clock">
+        {offClock.map(({ icon: Icon, tag, name, copy }, i) => <Reveal as="li" key={name} delay={i * .08} className={'off-card off-card-' + (i ? 'film' : 'court')}>
+          <span className="off-tag"><Icon size={16} aria-hidden="true" />{tag}</span>
+          <h4>{name}</h4>
+          <p>{copy}</p>
+        </Reveal>)}
+      </ul>
 
       <h3 className="subsection-title"><span className="mono-label">[ PHILOSOPHY ]</span>My design philosophy</h3>
       <ul className="principles">

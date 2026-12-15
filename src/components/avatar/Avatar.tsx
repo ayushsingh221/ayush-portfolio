@@ -58,8 +58,23 @@ export function Avatar({ reduced }: { reduced: boolean }) {
       ok = Boolean(probe)
       probe?.getExtension('WEBGL_lose_context')?.loseContext()
     }
-    setMode(ok ? 'live' : 'fallback')
-    return () => fine.removeEventListener('change', update)
+    if (!ok) { setMode('fallback'); return () => fine.removeEventListener('change', update) }
+    // The 3D scene is ~250 KB of gzipped JS: start it only once the page has loaded and the
+    // browser is idle, so it never competes with the headline, fonts and first paint.
+    let idle = 0, timer = 0
+    const start = () => {
+      const ric = window.requestIdleCallback
+      if (ric) idle = ric(() => setMode('live'), { timeout: 1500 })
+      else timer = window.setTimeout(() => setMode('live'), 200)
+    }
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      fine.removeEventListener('change', update)
+      window.removeEventListener('load', start)
+      if (idle) window.cancelIdleCallback(idle)
+      clearTimeout(timer)
+    }
   }, [])
 
   // Pointer tracking across the whole window, relative to wherever the avatar currently is.
@@ -163,9 +178,11 @@ export function Avatar({ reduced }: { reduced: boolean }) {
 
   return <figure ref={slot} className="avatar" aria-label="Interactive 3D avatar of Ayush">
     <div className="avatar-backdrop" aria-hidden="true">
-      <span className="paper-block" />
-      <span className="paper-card"><span className="paper-tape" /><span className="paper-caption">Fig. 01 — Ayush, product designer</span></span>
-      <svg className="paper-spark" viewBox="0 0 40 40"><path d="M20 0c1.6 10.6 8.4 18.4 20 20-11.6 1.6-18.4 9.4-20 20C18.4 29.4 11.6 21.6 0 20 11.6 18.4 18.4 10.6 20 0Z" /></svg>
+      {/* Court x cinema: a basketball behind a tilted film frame. */}
+      <svg className="court-ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" />
+        <path d="M2 50h96M50 2v96M16 16c18 16 18 52 0 68M84 16c-18 16-18 52 0 68" /></svg>
+      <span className="film-frame"><span className="film-caption"><b>Scene 01</b> Ayush, product designer</span></span>
+      <svg className="film-star" viewBox="0 0 40 40"><path d="M20 0c1.6 10.6 8.4 18.4 20 20-11.6 1.6-18.4 9.4-20 20C18.4 29.4 11.6 21.6 0 20 11.6 18.4 18.4 10.6 20 0Z" /></svg>
     </div>
     {mode === 'fallback' && <img className="avatar-poster" src={AVATAR_POSTER} alt="" width="720" height="720"
       onError={e => { e.currentTarget.hidden = true }} />}

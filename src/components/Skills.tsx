@@ -19,7 +19,7 @@ const tools = ['Figma', 'FigJam', 'Adobe Creative Suite', 'VS Code', 'Git & GitH
 export function Skills() {
   return <section id="skills" className="section" data-nav-section aria-labelledby="skills-title">
     <div className="container">
-      <SectionHeading id="skills-title" index="03" eyebrow="Skills & expertise" title={<>What I bring <em>to the table</em></>}
+      <SectionHeading id="skills-title" index="03" eyebrow="Skills & expertise · Stat sheet" title={<>What I bring <em>to the court</em></>}
         intro="Product thinking and craft, with a particular interest in how people and AI work together." />
       <ul className="expertise-grid">
         {expertise.map(({ icon: Icon, name, copy, items }, i) => <Reveal as="li" key={name} delay={(i % 4) * .06} className="card expertise">

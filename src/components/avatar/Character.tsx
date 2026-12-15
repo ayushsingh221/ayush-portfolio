@@ -1,18 +1,20 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CapsuleGeometry, CylinderGeometry, Group, LatheGeometry, MathUtils, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, SphereGeometry, TorusGeometry, Vector2, Vector3 } from 'three'
-import { capGeometry, eyeTexture, faceZ, frecklesGeometry, hairGeometry, headGeometry, tube } from './characterGeometry'
+import { capGeometry, eyeTexture, faceZ, hairGeometry, headGeometry, tube } from './characterGeometry'
 import type { Pose } from './pose'
 
 /**
  * A stylised, fully 3D character (Pixar-like proportions): sculpted head, painted eyes with
- * lids that blink, clumped hair, freckles, and a grey hoodie with drawstrings and buttons.
+ * lids that blink, clumped black hair, light stubble, and a white Madrid-style football shirt
+ * (navy and gold collar, gold-trimmed short sleeves, a plain gold badge; no club crest or sponsor).
  * Driven every frame by the shared Pose: head turn, eye tracking, blinks, smile, brows and a wave.
  */
 const C = {
-  skin: '#F0B597', blush: '#EA8A74', nose: '#EE9880', ear: '#E58A74',
-  hair: '#3B2C25', brow: '#2C211C', lash: '#2A1D18', lip: '#A3554A', freckle: '#D88E76',
-  hoodie: '#61676E', hoodieDark: '#50565C', tee: '#F2F0EB', button: '#5A4335', string: '#D9D8D3',
+  // Warm medium-brown Indian skin tone, black hair, dark brown eyes and light stubble.
+  skin: '#C28560', blush: '#B66F4E', nose: '#BC7C57', ear: '#AD6F4E', stubble: '#5A3A2A',
+  hair: '#14100E', brow: '#120E0B', lash: '#0E0A08', lip: '#86483C',
+  shirt: '#F5F4F0', navy: '#1C2B4D', gold: '#C9A24A',
 }
 
 // Eye placement (head-local)
@@ -20,10 +22,11 @@ const EYE_X = .255, EYE_Y = .0, EYE_R = .158
 const eyeZ = faceZ(EYE_X, EYE_Y) - .068
 const LID_OPEN = -.62, LID_CLOSED = .82
 
-// Hoodie silhouette: (radius, y) revolved, then flattened front-to-back.
+// Shirt silhouette: (radius, y) revolved, then flattened front-to-back.
 const BODY: [number, number][] = [[.26, -1.05], [.46, -1.1], [.76, -1.17], [.98, -1.3], [1.1, -1.5], [1.15, -1.8], [1.16, -2.3], [1.15, -3.1]]
 const BODY_DEPTH = .6, BODY_Z = -.05
-const HOOD_R = .36, HOOD_TUBE = .14, HOOD_GAP = .42
+// Crew collar radius, where the neck meets the shoulders.
+const COLLAR_R = .27
 // The body sits higher than the sculpt origin so the neck reads short and sturdy.
 const BODY_Y = .36
 const HEAD_SCALE = 1.08
@@ -48,45 +51,41 @@ export function Character({ pose }: { pose: () => Pose }) {
   const forearm = useRef<Group>(null)
 
   const mats = useMemo(() => {
-    const skinParams = { roughness: .52, sheen: .5, sheenColor: '#FFD8C6', sheenRoughness: .45 }
+    const skinParams = { roughness: .52, sheen: .5, sheenColor: '#F0C09C', sheenRoughness: .45 }
     return {
       face: new MeshPhysicalMaterial({ ...skinParams, vertexColors: true }),
       skin: new MeshPhysicalMaterial({ ...skinParams, color: C.skin }),
       nose: new MeshPhysicalMaterial({ ...skinParams, color: C.nose }),
       ear: new MeshPhysicalMaterial({ ...skinParams, color: C.ear }),
-      hair: new MeshPhysicalMaterial({ color: C.hair, roughness: .45, sheen: 1, sheenColor: '#A07E66', sheenRoughness: .35 }),
+      hair: new MeshPhysicalMaterial({ color: C.hair, roughness: .42, sheen: 1, sheenColor: '#5A4A42', sheenRoughness: .35 }),
       brow: new MeshPhysicalMaterial({ color: C.brow, roughness: .7 }),
       lash: new MeshPhysicalMaterial({ color: C.lash, roughness: .6 }),
       lip: new MeshPhysicalMaterial({ color: C.lip, roughness: .5 }),
-      freckle: new MeshPhysicalMaterial({ color: C.freckle, roughness: .6 }),
       eye: new MeshPhysicalMaterial({ map: eyeTexture(), roughness: .15, clearcoat: 1, clearcoatRoughness: .04 }),
       glint: new MeshBasicMaterial({ color: '#FFFFFF', toneMapped: false }),
-      hoodie: new MeshPhysicalMaterial({ color: C.hoodie, roughness: .92, sheen: .35, sheenColor: '#AEB4BC', sheenRoughness: .8 }),
-      hoodieDark: new MeshPhysicalMaterial({ color: C.hoodieDark, roughness: .92, sheen: .6, sheenColor: '#9AA0A8', sheenRoughness: .8 }),
-      tee: new MeshPhysicalMaterial({ color: C.tee, roughness: .85 }),
-      button: new MeshPhysicalMaterial({ color: C.button, roughness: .35, clearcoat: .6 }),
-      string: new MeshPhysicalMaterial({ color: C.string, roughness: .8 }),
-      metal: new MeshPhysicalMaterial({ color: '#C9C9C6', metalness: 1, roughness: .3 }),
+      // Football-shirt fabric: bright white with a soft synthetic sheen.
+      shirt: new MeshPhysicalMaterial({ color: C.shirt, roughness: .62, sheen: .6, sheenColor: '#FFFFFF', sheenRoughness: .5 }),
+      navy: new MeshPhysicalMaterial({ color: C.navy, roughness: .55, sheen: .4, sheenColor: '#4A5C86', sheenRoughness: .6 }),
+      gold: new MeshPhysicalMaterial({ color: C.gold, metalness: .55, roughness: .32, clearcoat: .5 }),
     }
   }, [])
 
   const geo = useMemo(() => {
     const browPts = (s: number) => [[.08, .25], [.18, .315], [.29, .33], [.4, .28]].map(([x, y]) => new Vector3(s * x, y, faceZ(x, y) + .028))
-    const browR = (t: number) => .058 * (1 - .4 * t) * Math.pow(Math.sin(Math.PI * (.04 + t * .92)), .35)
+    const browR = (t: number) => .068 * (1 - .35 * t) * Math.pow(Math.sin(Math.PI * (.04 + t * .92)), .35)
     const mouthPts = [-.14, -.07, 0, .07, .14].map(x => {
       const y = -.47 + .045 * (x / .14) ** 2 + .012 * (x / .14)
       return new Vector3(x, y + .47, faceZ(x, y) - faceZ(0, -.47) + .006)
     })
-    const string = (s: number) => [-1.18, -1.42, -1.72, -2.02].map((y, i) => {
-      const x = s * (.15 + i * .013)
-      return new Vector3(x, y, chestZ(x, y) + (i ? .028 : .07))
+    // A gold pinstripe down each side of the chest, following the shirt's surface.
+    const stripe = (s: number) => [-1.2, -1.45, -1.75, -2.1, -2.5].map(y => {
+      const x = s * Math.min(.86, bodyR(y) * .78)
+      return new Vector3(x, y, chestZ(x, y) + .006)
     })
-    const placket = [-1.27, -1.5, -1.78].map(y => new Vector3(0, y, chestZ(0, y) + .004))
     return {
-      head: headGeometry(C.skin, C.blush),
+      head: headGeometry(C.skin, C.blush, C.stubble),
       cap: capGeometry(),
       hair: hairGeometry(),
-      freckles: frecklesGeometry(),
       sphere: new SphereGeometry(1, 48, 32),
       eyeball: new SphereGeometry(EYE_R, 48, 32).rotateX(Math.PI / 2),
       lidUpper: new SphereGeometry(EYE_R * 1.07, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2),
@@ -98,12 +97,14 @@ export function Character({ pose }: { pose: () => Pose }) {
       bridge: tube([-.1, -.16, -.22].map(y => new Vector3(0, y, faceZ(0, y) - .01 + (-y - .1) * .4)), t => .035 + .025 * t, 16, 12),
       neck: new CylinderGeometry(.2, .23, .85, 32),
       body: new LatheGeometry(BODY.map(([r, y]) => new Vector2(r, y)).reverse(), 72).scale(1, 1, BODY_DEPTH).translate(0, 0, BODY_Z),
-      hood: new TorusGeometry(HOOD_R, HOOD_TUBE, 24, 72, Math.PI * 2 - HOOD_GAP * 2),
-      stringL: tube(string(-1), () => .017, 24, 8),
-      stringR: tube(string(1), () => .017, 24, 8),
-      placket: tube(placket, () => .011, 16, 6),
-      tip: new CylinderGeometry(.022, .02, .09, 16),
-      button: new CylinderGeometry(.034, .034, .018, 24).rotateX(Math.PI / 2),
+      collar: new TorusGeometry(COLLAR_R, .075, 16, 72).rotateX(Math.PI / 2),
+      collarTrim: new TorusGeometry(COLLAR_R + .07, .016, 10, 72).rotateX(Math.PI / 2),
+      cuff: new TorusGeometry(.172, .03, 12, 40).rotateX(Math.PI / 2),
+      cuffTrim: new TorusGeometry(.176, .01, 8, 40).rotateX(Math.PI / 2),
+      stripeL: tube(stripe(-1), () => .012, 32, 6),
+      stripeR: tube(stripe(1), () => .012, 32, 6),
+      badge: new CylinderGeometry(.085, .085, .02, 32).rotateX(Math.PI / 2),
+      badgeInner: new CylinderGeometry(.058, .058, .022, 32).rotateX(Math.PI / 2),
       upper: new CapsuleGeometry(.17, .6, 8, 16),
       lower: new CapsuleGeometry(.15, .55, 8, 16),
     }
@@ -163,28 +164,27 @@ export function Character({ pose }: { pose: () => Pose }) {
 
   return <group ref={root}>
     <group ref={body} position-y={BODY_Y}>
-      <mesh geometry={geo.body} material={mats.hoodie} />
+      <mesh geometry={geo.body} material={mats.shirt} />
       <mesh geometry={geo.neck} material={mats.skin} position={[0, -.82, -.06]} />
-      <mesh geometry={geo.sphere} material={mats.tee} position={[0, -1.16, .17]} scale={[.24, .16, .12]} />
-      {/* Hood: a soft collar open at the front, where the T-shirt shows. */}
-      <group position={[0, -1.06, -.06]} rotation={[Math.PI / 2 + .2, 0, Math.PI / 2 + HOOD_GAP]} scale={[1.15, 1.12, .62]}>
-        <mesh geometry={geo.hood} material={mats.hoodie} />
-        {[0, -2 * HOOD_GAP].map(a => <mesh key={a} geometry={geo.sphere} material={mats.hoodie}
-          position={[HOOD_R * Math.cos(a), HOOD_R * Math.sin(a), 0]} scale={HOOD_TUBE} />)}
+      {/* Crew collar: navy rib with a thin gold line, flattened to sit on the shoulders. */}
+      <group position={[0, -1.04, -.05]} rotation-x={-.16} scale={[1.04, 1, .9]}>
+        <mesh geometry={geo.collar} material={mats.navy} />
+        <mesh geometry={geo.collarTrim} material={mats.gold} position-y={-.045} />
       </group>
-      <mesh geometry={geo.sphere} material={mats.hoodieDark} position={[0, -.93, -.38]} scale={[.5, .3, .26]} />
-      <mesh geometry={geo.placket} material={mats.hoodieDark} />
-      {[-1.36, -1.52, -1.68].map(y => <mesh key={y} geometry={geo.button} material={mats.button}
-        position={[0, y, chestZ(0, y) + .012]} rotation-x={-.25} />)}
-      <mesh geometry={geo.stringL} material={mats.string} />
-      <mesh geometry={geo.stringR} material={mats.string} />
-      {[-1, 1].map(s => <mesh key={s} geometry={geo.tip} material={mats.metal}
-        position={[s * .189, -2.06, chestZ(s * .19, -2.06) + .028]} />)}
-      {/* Waving arm: shoulder → upper arm → elbow → forearm + hand. Hidden inside the torso at rest. */}
+      <mesh geometry={geo.stripeL} material={mats.gold} />
+      <mesh geometry={geo.stripeR} material={mats.gold} />
+      {/* A plain round gold badge on the wearer's left chest: no club crest. */}
+      <group position={[.36, -1.5, chestZ(.36, -1.5) + .008]} rotation={[-.2, .32, 0]}>
+        <mesh geometry={geo.badge} material={mats.gold} />
+        <mesh geometry={geo.badgeInner} material={mats.navy} />
+      </group>
+      {/* Waving arm: short white sleeve with a navy and gold cuff, then a bare forearm. Hidden inside the torso at rest. */}
       <group ref={arm} position={[.62, -1.38, -.04]}>
-        <mesh geometry={geo.upper} material={mats.hoodie} position-y={-.38} />
+        <mesh geometry={geo.upper} material={mats.shirt} position-y={-.38} />
+        <mesh geometry={geo.cuff} material={mats.navy} position-y={-.68} />
+        <mesh geometry={geo.cuffTrim} material={mats.gold} position-y={-.72} />
         <group ref={forearm} position-y={-.78}>
-          <mesh geometry={geo.lower} material={mats.hoodie} position-y={-.34} />
+          <mesh geometry={geo.lower} material={mats.skin} position-y={-.34} />
           <mesh geometry={geo.sphere} material={mats.skin} position-y={-.78} scale={[.15, .19, .09]} />
           <mesh geometry={geo.sphere} material={mats.skin} position={[-.11, -.72, .02]} scale={[.05, .09, .05]} rotation-z={.6} />
         </group>
@@ -194,7 +194,6 @@ export function Character({ pose }: { pose: () => Pose }) {
       <mesh geometry={geo.head} material={mats.face} />
       <mesh geometry={geo.cap} material={mats.hair} />
       <mesh geometry={geo.hair} material={mats.hair} />
-      <mesh geometry={geo.freckles} material={mats.freckle} />
       {[-1, 1].map(s => <group key={s} position={[s * .59, -.1, -.06]} rotation-y={s * .45}>
         <mesh geometry={geo.sphere} material={mats.skin} scale={[.07, .17, .12]} />
         <mesh geometry={geo.sphere} material={mats.ear} position={[s * .035, 0, .02]} scale={[.04, .115, .075]} />

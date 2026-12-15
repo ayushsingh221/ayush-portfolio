@@ -20,7 +20,7 @@ export function Statement() {
   const words = statement.split(' ')
   return <section className="statement" aria-label="What I do">
     <div className="container statement-grid">
-      <p className="mono-label"><ScrambleText text="[ 00 ] — APPROACH" /></p>
+      <p className="mono-label"><ScrambleText text="[ 00 ] — TIP-OFF" /></p>
       <p ref={ref} className="statement-text">
         <span className="sr-only">{statement}</span>
         <span aria-hidden="true">{words.map((w, i) =>
@@ -30,7 +30,7 @@ export function Statement() {
   </section>
 }
 
-const focus = ['Product strategy', 'UX research', 'Interaction design', 'Design systems', 'AI product design', 'Prototyping']
+const focus = ['Product strategy', 'UX research', 'Interaction design', 'Design systems', 'AI product design', 'Prototyping', 'Court vision', 'Story first']
 
 /** "Available for collaboration" band with a slow marquee of focus areas. */
 export function Availability() {
@@ -38,8 +38,8 @@ export function Availability() {
   return <section className="availability" aria-labelledby="availability-title">
     <div className="marquee" aria-hidden="true"><div className="marquee-track">{row}{row}</div></div>
     <div className="container availability-inner">
-      <p className="mono-label"><span className="status-dot" aria-hidden="true" /><ScrambleText text="AVAILABLE FOR COLLABORATION" /></p>
-      <h2 id="availability-title" className="availability-title">Have a product that feels <em>too complex?</em></h2>
+      <p className="mono-label"><span className="status-dot" aria-hidden="true" /><ScrambleText text="AVAILABLE FOR COLLABORATION // READY TO CHECK IN" /></p>
+      <h2 id="availability-title" className="availability-title">Need a teammate for a product that feels <em>too complex?</em></h2>
       <a className="availability-mail" href={'mailto:' + profile.email}>{profile.email}<ArrowUpRight size={20} aria-hidden="true" /></a>
     </div>
   </section>

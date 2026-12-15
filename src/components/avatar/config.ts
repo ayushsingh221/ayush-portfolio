@@ -15,11 +15,11 @@ export const AVATAR_COPY = {
   welcomeTitle: 'Welcome — nice to meet you.',
   welcomeBody: 'I design calm, usable products for complex work. My selected projects are a good place to start.',
   sections: {
-    work: 'Here’s some of my recent work.',
+    work: 'Now showing: some of my recent work.',
     about: 'A little about how I think and work.',
     skills: 'The craft behind the work.',
     experience: 'Where I’ve been learning and building.',
-    contact: 'Thanks for stopping by — let’s talk!',
+    contact: 'Your move. Let’s talk!',
   } as Record<string, string>,
   dockClick: 'Hi again! Want to get in touch?',
 }

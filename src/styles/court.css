@@ -1,0 +1,167 @@
+/* Court x Cinema layer: who Ayush is, as a theme.
+   Basketball (orange, court lines, jersey numbers, scoreboard rows) meets cinema
+   (poster type, film grain, film strip, ticket stubs, credits).
+   Loaded last; overrides editorial.css. Breakpoints: 1200 / 900 / 640. */
+
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("@fontsource/anton/files/anton-latin-400-normal.woff2") format("woff2")}
+
+:root{
+  --poster:"Anton","Impact","Arial Narrow Bold",sans-serif;
+  --court-line:color-mix(in srgb,var(--accent) 22%,transparent);
+  --ball:#E8661F; --ball-seam:#2A1407;
+  --film:#0A0806; --film-hole:#F3E6CF;
+  --grain-opacity:.05;
+}
+:root[data-theme="dark"]{
+  --court-line:color-mix(in srgb,var(--accent) 16%,transparent);
+  --film-hole:#2A231C;
+  --grain-opacity:.07;
+}
+
+/* Film grain over everything. Fixed, static and click-through, so it costs nothing to scroll. */
+body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:var(--grain-opacity);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+::selection{background:var(--accent);color:var(--on-accent)}
+
+/* ── Poster type ─────────────────────────────────────────────── */
+.hero-display,.section-title,#about-title,.closing-title,.availability-title,.project-title,.index-main h3,.subsection-title{
+  font-family:var(--poster);font-weight:400;text-transform:uppercase;letter-spacing:.004em}
+.hero-display{font-size:clamp(54px,7.4vw,118px);line-height:.92}
+.section-title{font-size:clamp(46px,6vw,92px);line-height:.92}
+#about-title{font-size:clamp(40px,4.8vw,72px);line-height:.95}
+.subsection-title{font-size:clamp(28px,2.6vw,40px);line-height:1}
+.closing-title{font-size:clamp(50px,8.6vw,138px);line-height:.9}
+.availability-title{font-size:clamp(40px,5.4vw,84px);line-height:.94}
+.project-title{font-size:clamp(30px,2.8vw,42px);line-height:1}
+.index-main h3{font-size:clamp(24px,2.2vw,34px);line-height:1.02}
+/* The serif italic stays lowercase: the title-card voice against the poster caps. */
+.hero-display em,.section-title em,#about-title em,.closing-title em,.availability-title em,.subsection-title em{
+  font-family:var(--serif);text-transform:none;letter-spacing:-.01em;font-size:1.08em;color:var(--accent)}
+.mono-label,.mono-tag{color:var(--text-3)}
+.section-label{color:var(--accent)}
+.section-label::before,.mono-tag::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FF9A5A,var(--ball) 60%,#B8460C);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* ── Buttons: orange like the ball ───────────────────────────── */
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover,:root[data-theme="dark"] .btn-primary:hover{background:var(--accent-strong);color:var(--on-accent);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--accent) 60%,transparent)}
+.btn-secondary{background:transparent}
+.btn-secondary:hover{border-color:var(--accent);color:var(--text)}
+.nav a:hover .nav-plus,.nav a[aria-current] .nav-plus{color:var(--accent)}
+.nav-contact:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* ── Hero: half-court under a spotlight ──────────────────────── */
+.hero::before{inset:-30% auto auto 50%;width:90vw;height:90vw;max-width:1200px;max-height:1200px;transform:translateX(-30%);opacity:1;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 14%,transparent),transparent 72%)}
+.hero-court{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:var(--court-line);stroke-width:2;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 55% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 75% 70% at 55% 50%,#000 30%,transparent 85%)}
+.hero-grid{z-index:1}
+.hero-meta{border-top-color:var(--line-2)}
+
+/* Avatar backdrop: a basketball behind a tilted film frame with sprocket holes. */
+.avatar-backdrop{inset:18% 10% 3% 12%}
+.court-ball{position:absolute;width:46%;left:-12%;top:-8%;transform:rotate(-18deg);animation:ball-spin 30s linear infinite;will-change:transform}
+.court-ball circle{fill:var(--ball)}
+.court-ball path{fill:none;stroke:var(--ball-seam);stroke-width:2.2;stroke-linecap:round}
+@keyframes ball-spin{to{transform:rotate(342deg)}}
+.film-frame{position:absolute;inset:0;background:var(--film);transform:rotate(3deg);box-shadow:var(--shadow-lg);border-radius:4px}
+.film-frame::before,.film-frame::after{content:"";position:absolute;left:10px;right:10px;height:12px;
+  background:repeating-linear-gradient(90deg,var(--film-hole) 0 14px,transparent 14px 28px);border-radius:2px;opacity:.85}
+.film-frame::before{top:10px}.film-frame::after{bottom:10px}
+.film-caption{position:absolute;left:22px;right:22px;bottom:32px;display:flex;gap:10px;align-items:baseline;
+  font:500 10.5px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#B9AE9F}
+.film-caption b{font-weight:600;color:#F2C14E}
+.film-star{position:absolute;right:-4%;bottom:12%;width:44px;height:44px;fill:var(--gold);transform:rotate(12deg);animation:spark 6s var(--ease) infinite}
+.avatar-stage.is-docked{border-color:var(--accent)}
+
+/* ── Statement ───────────────────────────────────────────────── */
+.statement{border-top-color:var(--line-2)}
+.statement-em{color:var(--accent)}
+
+/* ── Work: jersey numbers on ticket stubs ────────────────────── */
+.project-card-link{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px;
+  transition:transform var(--t-slow) var(--ease-out),border-color var(--t-base),box-shadow var(--t-slow) var(--ease-out)}
+.project-card-link:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--accent);box-shadow:0 24px 60px -28px color-mix(in srgb,var(--accent) 55%,transparent)}
+.project-thumb{border:0}
+.project-jersey{position:absolute;z-index:2;right:16px;top:10px;font:400 clamp(44px,5vw,72px)/1 var(--poster);color:transparent;
+  -webkit-text-stroke:1.5px color-mix(in srgb,#fff 85%,transparent);text-shadow:0 2px 18px rgba(0,0,0,.25);pointer-events:none;
+  transition:color var(--t-base),-webkit-text-stroke-color var(--t-base)}
+.project-card-link:hover .project-jersey{color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+.project-view{background:var(--accent);color:var(--on-accent)}
+/* The perforated tear line between the poster and the ticket details. */
+.project-body{position:relative;margin-top:10px;padding:var(--s-5) 14px 12px;border-top:2px dashed var(--line-2)}
+.project-body::before,.project-body::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.project-body::before{left:-22px;clip-path:inset(0 0 0 50%)}
+.project-body::after{right:-22px;clip-path:inset(0 50% 0 0)}
+.project-card-link:hover .project-body::before,.project-card-link:hover .project-body::after{border-color:var(--accent)}
+.project-meta span{color:var(--accent)}
+.project-card-link:hover .project-arrow{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* ── Availability: a film strip, then an orange hardwood band ── */
+.availability{background:var(--accent);color:var(--on-accent)}
+.marquee{position:relative;padding-block:30px;background:var(--film);color:#F6EFE4;border:0}
+.marquee::before,.marquee::after{content:"";position:absolute;left:0;right:0;height:10px;
+  background:repeating-linear-gradient(90deg,#3A3129 0 16px,transparent 16px 34px)}
+.marquee::before{top:8px}.marquee::after{bottom:8px}
+.marquee-track span{font-family:var(--poster);text-transform:uppercase;letter-spacing:.02em;opacity:.95}
+.marquee-track i{color:var(--gold)}
+.availability .mono-label{color:color-mix(in srgb,var(--on-accent) 72%,transparent)}
+.availability .status-dot{background:var(--on-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--on-accent) 25%,transparent)}
+.availability-title em{font-family:var(--serif);text-transform:none;color:var(--on-accent);font-size:1.06em}
+.availability-mail{color:var(--on-accent)}
+
+/* ── About ───────────────────────────────────────────────────── */
+.off-clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-4)}
+.off-card{position:relative;overflow:hidden;padding:var(--s-6) var(--s-6) var(--s-7);border-radius:var(--r-md);border:1px solid var(--line-2);isolation:isolate}
+.off-card h4{margin-top:var(--s-5);font:400 clamp(28px,2.6vw,40px)/1 var(--poster);text-transform:uppercase}
+.off-card p{margin-top:var(--s-3);max-width:440px;font-size:15.5px;line-height:1.6;color:var(--text-2)}
+.off-tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:var(--r-pill);font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+/* Court: orange with a centre circle. */
+.off-card-court{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.off-card-court p{color:color-mix(in srgb,var(--on-accent) 82%,transparent)}
+.off-card-court .off-tag{background:color-mix(in srgb,var(--on-accent) 14%,transparent)}
+.off-card-court::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-70px;width:220px;height:220px;border-radius:50%;
+  border:2px solid color-mix(in srgb,var(--on-accent) 22%,transparent);box-shadow:0 0 0 46px transparent,0 0 0 48px color-mix(in srgb,var(--on-accent) 14%,transparent)}
+/* Film: the dark screen with sprocket holes. */
+.off-card-film{background:var(--film);border-color:var(--film);color:#F6EFE4}
+.off-card-film p{color:#BCB1A2}
+.off-card-film .off-tag{background:#221C16;color:#F2C14E}
+.off-card-film::before,.off-card-film::after{content:"";position:absolute;left:14px;right:14px;height:9px;
+  background:repeating-linear-gradient(90deg,#2E2720 0 13px,transparent 13px 26px)}
+.off-card-film::before{top:10px}.off-card-film::after{bottom:10px}
+.principle-num,.process-num{color:var(--accent)}
+.process-step::before{background:var(--accent)}
+
+/* ── Skills: stat sheet ─────────────────────────────────────── */
+.expertise{position:relative}
+.expertise::before{content:"";position:absolute;left:0;top:0;width:0;height:3px;background:var(--accent);transition:width var(--t-slow) var(--ease-out)}
+.expertise:hover::before{width:100%}
+.icon-badge{background:var(--accent-soft);color:var(--accent)}
+
+/* ── Experience: scoreboard rows ────────────────────────────── */
+.index-num{font:400 clamp(30px,2.6vw,40px)/1 var(--poster);letter-spacing:.02em;color:var(--accent)}
+.index-row{align-items:center;transition:background-color var(--t-base)}
+.index-row:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+
+/* ── Contact: final buzzer ──────────────────────────────────── */
+.closing-title span:nth-child(2){color:var(--text-3)}
+a.contact-card:hover{border-color:var(--accent)}
+.copy-feedback{color:var(--accent)}
+
+/* ── Footer: closing credits ────────────────────────────────── */
+.site-footer{border-top:2px solid var(--accent)}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width:900px){
+  .off-clock{grid-template-columns:1fr}
+  .court-ball{width:40%;left:-6%;top:-6%}
+  .hero-court{-webkit-mask-image:radial-gradient(ellipse 90% 50% at 50% 30%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 90% 50% at 50% 30%,#000 25%,transparent 80%)}
+}
+@media (max-width:640px){
+  .project-jersey{font-size:44px}
+  .off-card{padding:var(--s-5) var(--s-5) var(--s-6)}
+}
+@media (prefers-reduced-motion:reduce){
+  .court-ball,.film-star{animation:none}
+}

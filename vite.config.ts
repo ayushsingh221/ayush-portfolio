@@ -21,6 +21,15 @@ export default defineConfig({
     configureServer(server) { server.middlewares.use(caseStudyIndex) },
     configurePreviewServer(server) { server.middlewares.use(caseStudyIndex) },
   }, {
+    // Preload the two fonts the hero headline uses, so it paints in its final face without a
+    // late swap. File names are hashed, so look them up in the finished bundle.
+    name: 'preload-hero-fonts',
+    transformIndexHtml: { order: 'post', handler(_html, ctx) {
+      if (!ctx.bundle) return
+      return Object.keys(ctx.bundle).filter(f => /(anton-latin-400-normal|dm-sans-latin-wght-normal).*\.woff2$/.test(f))
+        .map(f => ({ tag: 'link', attrs: { rel: 'preload', href: '/' + f, as: 'font', type: 'font/woff2', crossorigin: '' }, injectTo: 'head' as const }))
+    } },
+  }, {
     name: 'portfolio-person-metadata',
     transformIndexHtml() {
       return [{ tag: 'script', attrs: { type: 'application/ld+json' },
