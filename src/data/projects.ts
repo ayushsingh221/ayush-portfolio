@@ -1,6 +1,6 @@
 import { profile } from './profile'
 
-export type ProjectId = 'closepilot-ai' | 'recruitai' | 'practo-redesign'
+export type ProjectId = 'closepilot-ai' | 'recruitai' | 'practo-redesign' | 'irctc-redesign'
 export type Project = {
   id: ProjectId
   behanceUrl?: string
@@ -110,6 +110,28 @@ export const projects: Project[] = [
     caseStudyUrl: '/case-studies/practo-redesign/',
     prototypeUrl: '/case-studies/practo-redesign/proto.html',
     figmaUrl: 'https://www.figma.com/design/73F68uO4EAZusbe2KMd8fz/Practo-redesign--login-and-sign-up--low-fi-?node-id=0-1',
+  },
+  {
+    id: 'irctc-redesign', number: '04', name: 'IRCTC Redesign', brand: 'IRCTC',
+    category: 'TravelTech product design', tags: ['TravelTech', 'iOS and web'],
+    overview: 'A research-led redesign of booking train tickets in India, built around picking a berth for each traveller by name.',
+    problem: 'Families booking together cannot choose who sleeps where, availability reloads one class at a time, and the name field cuts off the full names a ticket needs.',
+    users: ['Families booking for others', 'Senior travellers', 'Frequent travellers'],
+    painPoints: ['A refresh for every class', 'Full names cut off', 'No seat map', 'A crowded form'],
+    researchQuestion: 'Can a family seat three travellers together and understand the full price before paying?',
+    strategy: 'Let people search before logging in, load every class at once, and seat each traveller by name on a coach map that falls back to preferences when seat choice is not available.',
+    flow: ['Search', 'Results', 'Seat map', 'Ticket'],
+    decisions: [
+      { title: 'Seat map by name', description: 'Each traveller gets a colour, and their initial lands on the berth they pick.' },
+      { title: 'Search before login', description: 'Login waits until the traveller commits to a train.' },
+    ],
+    screens: ['Train results', 'Seat map'],
+    nextQuestion: 'Can travellers aged 18 to 50 seat three people together and pay without help?',
+    researchEvidence: null, verifiedLearning: null,
+    projectType: 'Self-initiated concept',
+    role: 'Product designer',
+    caseStudyUrl: '/case-studies/irctc-redesign/',
+    prototypeUrl: '/case-studies/irctc-redesign/proto.html',
   },
 ]
 

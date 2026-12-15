@@ -4,6 +4,33 @@
 }
 .art-recruitai{--paper:#a3cabc;--paper-light:#d1e7dc;--ink:#1b463c;--ui-accent:#2f765c;--ui-tint:#e6f2ec}
 .art-practo-redesign{--paper:#a9c4df;--paper-light:#d8e8f3;--ink:#1d4366;--ui-accent:#286da3;--ui-tint:#e7f0f9}
+.art-irctc-redesign{--paper:#e0bb9c;--paper-light:#f2dcc9;--ink:#4a2616;--ui-accent:#a8462a;--ui-tint:#f8e9de}
+.art-irctc-redesign .art-outline{border-radius:50%;width:80%;height:120%;left:50%;top:-44%;transform:rotate(-20deg)}
+.art-irctc-redesign .outline-b{left:56%;top:-36%}
+.rail-phone{color:#3a2418}
+.rail-phone .phone-header b{color:#4a2616}.rail-phone .phone-header b span{color:#a8462a}
+.rail-phone .phone-search{background:#faf2ec;border-color:#efdfd3;color:#8a6a58}
+.rail-phone .phone-card i{background:#f8e9de;color:#a8462a}
+.rail-phone .phone-cta{background:#a8462a}
+.rail-train{display:flex;align-items:center;justify-content:space-between;gap:.5em;border:1px solid #efe2d8;border-radius:.6em;padding:.65em .7em;margin:.6em 0}
+.rail-train b,.rail-train small{display:block}.rail-train b{font-size:.94em}.rail-train small{font-size:.8em;color:#8a7466;margin-top:.2em}
+.rail-train em{font-style:normal;color:#a8462a;font-weight:650}
+.av{font-size:.72em;font-weight:650;padding:.35em .5em;border-radius:.4em;white-space:nowrap}
+.av.ok{background:#e6f0e2;color:#3d6b30}.av.wl{background:#fbe7da;color:#a8462a}
+.rail-route{display:flex;justify-content:space-between;background:#0c1a46;color:#fff;margin:.6em -1.45em 1em;padding:1.1em 1.45em 1.3em}
+.rail-route div:last-child{text-align:right}.rail-route small{display:block;font-size:.75em;opacity:.7;letter-spacing:0;color:#fff}
+.rail-route b{display:block;font-size:2.6em;letter-spacing:-.04em;line-height:1.05}.rail-route span{font-size:.8em;opacity:.8}
+.rail-who{display:flex;gap:.5em;margin:1em 0 .8em}
+.rail-who span{flex:1;display:grid;place-items:center;height:2.6em;border-radius:.6em;background:#fff;border:1px solid #e3e6ee;font-weight:700;color:#fff}
+.rail-who span::before{content:'';position:absolute}
+.rail-who .r{background:#23397f}.rail-who .p{background:#167a68;box-shadow:0 0 0 .2em #fff,0 0 0 .35em #167a68}.rail-who .k{background:#a0184f}
+.rail-coach{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4em;background:#0c1a46;border-radius:.8em;padding:.7em}
+.rail-coach i{font-style:normal;display:grid;place-items:center;height:2.3em;border-radius:.45em;background:#fff;color:#0c1a46;font-weight:700;font-size:.95em}
+.rail-coach .tk{background:#18295e;color:#6f7ca8}.rail-coach .pk{background:#2b48a6;color:#fff}.rail-coach .sg{background:#fde8d4;color:#c24a10;outline:.12em dashed #c24a10}
+.rail-phone .phone-cta{background:#c24a10}
+.rail-code{margin-top:1.1em;background:#fbe7da;border-radius:.7em;padding:.8em .9em}
+.rail-code b{display:block;font-size:1.7em;letter-spacing:-.04em;color:#a8462a}
+.rail-code span{font-size:.85em;color:#7a4a32}
 .art-print{position:absolute;inset:0;background:linear-gradient(130deg,var(--paper-light),var(--paper) 74%);overflow:hidden}
 .product-brand{position:absolute;z-index:2;top:7.5%;left:6%;display:flex;align-items:center;gap:.26em;font-size:4.5cqw;line-height:1;color:var(--ink);letter-spacing:-.065em;font-weight:660}
 .product-brand>svg{width:1em;height:1em}

@@ -1,10 +1,10 @@
-import { Activity, Aperture, ArrowRight, Bell, ChevronDown, ChevronRight, CircleCheck, Clock, File, FileText, Folder, HeartPulse, Layers3, LayoutDashboard, ListChecks, MapPin, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Video, Wallet } from 'lucide-react'
+import { Activity, Aperture, ArrowRight, Bell, ChevronDown, ChevronRight, CircleCheck, Clock, File, FileText, Folder, HeartPulse, Layers3, LayoutDashboard, ListChecks, MapPin, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, TrainFront, Users, Video, Wallet } from 'lucide-react'
 import type { Project, ProjectId } from '../data/projects'
 import type { LucideIcon } from 'lucide-react'
 import './product-art.css'
 
 const brandIcons: Record<ProjectId, LucideIcon> = {
-  'closepilot-ai': Layers3, recruitai: Aperture, 'practo-redesign': HeartPulse,
+  'closepilot-ai': Layers3, recruitai: Aperture, 'practo-redesign': HeartPulse, 'irctc-redesign': TrainFront,
 }
 
 type Data = {
@@ -12,7 +12,7 @@ type Data = {
   metrics: [string, string][]; chart: string; table: string
   rows: [string, string, string][]; detail: string
 }
-const screens: Record<Exclude<ProjectId, 'practo-redesign'>, Data> = {
+const screens: Record<Exclude<ProjectId, 'practo-redesign' | 'irctc-redesign'>, Data> = {
   'closepilot-ai': {
     sub: 'Finance workspace', title: 'Close overview', tabs: ['Overview','Exceptions','Transactions','Documents','Team'],
     icons: [LayoutDashboard, ListChecks, Wallet, FileText, Users],
@@ -57,7 +57,7 @@ function Detail({ kind }: { kind: ProjectId }) {
 }
 
 function DesktopUI({ project, screen }: { project: Project; screen: number }) {
-  if (project.id === 'practo-redesign') return null
+  if (project.id === 'practo-redesign' || project.id === 'irctc-redesign') return null
   const d = screens[project.id]
   const Mark = brandIcons[project.id]
   return <div className="desktop-ui">
@@ -104,6 +104,24 @@ function Phone({ booking }: { booking: boolean }) {
   </div>
 }
 
+function RailPhone({ status }: { status: boolean }) {
+  return <div className={'phone rail-phone '+(status ? 'booking-phone' : '')}>
+    <div className="phone-status">9:41<span>••• ▰</span></div>
+    {status ? <>
+      <small>CHOOSE SEATS</small><h4>Pick a berth for Priya</h4><p>16209 · Sleeper · Coach S3</p>
+      <div className="rail-who"><span className="r">R</span><span className="p on">P</span><span className="k">K</span></div>
+      <div className="rail-coach"><i className="tk">19</i><i className="tk">22</i><i className="side">24</i><i>18</i><i>21</i><i className="tk">23</i><i className="sg">17</i><i className="pk">20</i></div>
+      <div className="phone-cta">Continue to review <ChevronRight/></div>
+    </> : <>
+      <div className="rail-route"><div><small>From</small><b>AII</b><span>Ajmer Jn</span></div><div><small>To</small><b>SBC</b><span>KSR Bengaluru</span></div></div>
+      <div className="rail-train"><div><b>Ajmer Mysuru Exp</b><small>06:15 → 20:35 <em>+1 day</em></small></div><span className="av ok">SL · Available</span></div>
+      <div className="rail-train"><div><b>Garib Nawaz Exp</b><small>06:15 → 02:30 <em>+2 days</em></small></div><span className="av wl">3A · All classes</span></div>
+      <div className="phone-cta">Continue with Sleeper <ChevronRight/></div>
+    </>}
+    <span className="phone-home"/>
+  </div>
+}
+
 export function ProductArt({ project, full = false, screen = 0 }: { project: Project; full?: boolean; screen?: number }) {
   const Brand = brandIcons[project.id]
   return <div className={'product-art art-'+project.id+(full ? ' full-art' : ' cover-art')} role="img"
@@ -111,7 +129,9 @@ export function ProductArt({ project, full = false, screen = 0 }: { project: Pro
     <div className="art-print" aria-hidden="true">
       <div className="product-brand"><Brand strokeWidth={2.3} /><span>{project.brand}</span>{project.id==='closepilot-ai' && <b>AI</b>}</div>
       <div className="art-outline outline-a"/><div className="art-outline outline-b"/>
-      {project.id === 'practo-redesign' ? <div className={'phone-group'+(full ? ' phone-focus' : '')}>
+      {project.id === 'irctc-redesign' ? <div className={'phone-group'+(full ? ' phone-focus' : '')}>
+        <RailPhone status={full && screen===1}/>{!full && <RailPhone status/>}
+      </div> : project.id === 'practo-redesign' ? <div className={'phone-group'+(full ? ' phone-focus' : '')}>
         <Phone booking={full && screen===1}/>{!full && <Phone booking/>}
       </div> : <div className="ui-plane"><DesktopUI project={project} screen={screen}/></div>}
     </div>

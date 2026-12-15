@@ -30,7 +30,7 @@ export function Work() {
   return <section id="work" className="section" data-nav-section aria-labelledby="work-title">
     <div className="container">
       <SectionHeading id="work-title" index="01" eyebrow="Selected work" title={<>Selected <em>works</em></>}
-        intro="Products where the job was making something complex feel manageable — in finance, hiring and healthcare." />
+        intro="Products where the job was making something complex feel manageable — in finance, hiring, healthcare and travel." />
       <div className="project-grid">{projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}</div>
     </div>
   </section>
