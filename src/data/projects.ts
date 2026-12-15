@@ -48,9 +48,8 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'closepilot-ai', number: '01', name: 'ClosePilot AI', brand: 'ClosePilot',
+    id: 'closepilot-ai', number: '01', name: 'CloseAI', brand: 'Close',
     category: 'AI-powered finance operations SaaS', tags: ['Finance SaaS', 'AI workflows'],
-    comingSoon: true,
     overview: 'An AI-powered platform that helps finance teams identify, prioritize, and resolve month-end closing issues.',
     problem: 'A missing invoice can hold up a close. When exceptions sit in different queues, the team has to work out what is blocking the books, who owns it, and what evidence will clear it.',
     users: ['Finance operations teams', 'Accountants', 'Close managers'],
@@ -65,6 +64,10 @@ export const projects: Project[] = [
     screens: ['Close overview', 'Issue resolution'],
     nextQuestion: 'Can a first-time reviewer trace a priority recommendation back to the transaction that triggered it?',
     researchEvidence: null, verifiedLearning: null,
+    projectType: 'Self-initiated concept',
+    role: 'Product designer',
+    caseStudyUrl: '/case-studies/closeai/',
+    prototypeUrl: '/case-studies/closeai/#proto',
   },
   {
     id: 'recruitai', number: '02', name: 'RecruitAI', brand: 'RecruitAI',
