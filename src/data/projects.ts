@@ -67,7 +67,7 @@ export const projects: Project[] = [
     projectType: 'Self-initiated concept',
     role: 'Product designer',
     caseStudyUrl: '/case-studies/closeai/',
-    prototypeUrl: '/case-studies/closeai/#proto',
+    prototypeUrl: '/case-studies/closeai/prototype.html',
   },
   {
     id: 'recruitai', number: '02', name: 'RecruitAI', brand: 'RecruitAI',
